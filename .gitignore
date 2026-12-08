@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data
+data/
+*.duckdb
+
+# Model artifacts
+models/
+mlruns/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Tests and cache
+.pytest_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
