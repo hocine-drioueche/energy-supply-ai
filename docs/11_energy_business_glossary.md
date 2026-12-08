@@ -114,3 +114,96 @@ Source : Rapport de gestion Viteos 2025, page 12.
 
 Les chapitres seront ajoutés progressivement en fonction
 de l'avancement du projet.
+
+## Chapitre 03 - Production, transport et distribution
+
+### Technologies énergétiques
+
+- Hydroélectricité : production électrique à partir de l'eau.
+- Photovoltaïque : conversion du rayonnement solaire en électricité.
+- Biogaz : gaz issu de la dégradation de matières organiques.
+- Biométhane : biogaz épuré répondant aux spécifications requises.
+- Pompe à chaleur : transfert de chaleur grâce à un apport énergétique.
+- Batterie : stockage et restitution de l'énergie électrique.
+- CAD : chauffage à distance.
+
+### Approvisionnement
+
+Besoin résiduel = Demande prévue - Ressources disponibles.
+
+Les ressources comprennent notamment la production propre
+disponible et les achats contractualisés.
+
+Exemple fictif :
+
+- Demande prévue : 1 200 MWh.
+- Production hydraulique : 150 MWh.
+- Production photovoltaïque : 100 MWh.
+- Achats contractualisés : 700 MWh.
+- Besoin résiduel : 250 MWh.
+
+À un prix hypothétique de 90 CHF/MWh,
+le coût complémentaire est de 22 500 CHF.
+
+### Vocabulaire
+
+- Baseload : puissance constante sur toutes les heures
+  d'une période de livraison.
+- Peakload : livraison pendant des plages de pointe définies.
+- Courbe de charge : évolution temporelle de la puissance.
+- Position longue : ressources supérieures aux besoins.
+- Position courte : ressources inférieures aux besoins.
+- Position ouverte : volume net exposé au marché.
+- Taux de couverture : ressources couvertes / besoins x 100.
+
+## Chapitre 04 - Gestion du court terme
+
+### Marchés et opérations
+
+- Day-Ahead : marché pour une livraison le lendemain.
+- Intraday : marché permettant des ajustements proches
+  de la livraison.
+- Nomination : déclaration d'un programme énergétique.
+- Déséquilibre : écart entre position programmée et
+  volumes effectivement réalisés.
+- Équilibrage : maintien de l'équilibre entre injections
+  et soutirages.
+- Piquet : disponibilité opérationnelle pour intervenir
+  en cas de problème.
+
+### Prévisions et risques
+
+- Forecast Error : écart entre observation et prévision.
+- Backtesting : évaluation sur des données historiques.
+- Risque de volume : incertitude sur les quantités nécessaires.
+- Risque de prix : incertitude sur les prix de marché.
+- Risque de change : incertitude liée aux devises.
+- Hedging : couverture contre les risques financiers.
+
+### Gestion des données énergétiques
+
+EDM signifie Energy Data Management.
+
+Un système EDM centralise, contrôle, historise et met
+à disposition les données énergétiques.
+
+Il peut gérer notamment les courbes de charge,
+les prévisions, les mesures et les programmes énergétiques.
+
+### Exemple opérationnel fictif
+
+Prévision initiale de gaz : 2 500 MWh.
+Nouvelle prévision après une vague de froid : 2 900 MWh.
+Volume déjà acheté : 2 500 MWh.
+
+Besoin complémentaire : 400 MWh.
+Taux de couverture : 86,21 %.
+
+À un prix hypothétique de 45 CHF/MWh,
+le coût complémentaire est de 18 000 CHF.
+
+Cet exemple illustre le lien entre météorologie,
+prévision statistique et gestion de portefeuille.
+
+Les calculs sont simplifiés et ne représentent pas
+les opérations réelles de Viteos.

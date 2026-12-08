@@ -81,12 +81,17 @@ L'eau potable et l'assainissement sont exclus du périmètre.
 
 ## 6. Modules fonctionnels envisagés
 
-1. Prévision de la consommation.
-2. Analyse des marchés énergétiques.
-3. Gestion simulée de portefeuille et des risques.
-4. Analyse tarifaire.
-5. Transition énergétique et garanties d'origine.
-6. Assistant intelligent d'aide à la décision.
+1. Energy Data Management.
+2. Energy Forecasting.
+3. Market Intelligence.
+4. Short-Term Operations.
+5. Portfolio & Risk Management.
+6. Tariff Analytics.
+7. Green Energy & Certificates.
+8. AI Energy Copilot.
+
+Le détail des exigences fonctionnelles est présenté
+dans 02_business_requirements.md.
 
 ## 7. Utilisateurs cibles
 
@@ -136,7 +141,7 @@ Les décisions resteront soumises à une validation humaine.
 
 - Viteos, Rapport de gestion 2025.
 - Offre d'emploi Business Analyst - Service Approvisionnement
-  (texte exact à vérifier lors du cadrage fonctionnel).
+  (texte fourni par l'auteur et analysé à l'étape 1.2).
 - Documentation publique des organismes énergétiques suisses.
 
 L'inventaire détaillé des sources sera présenté dans
