@@ -1,0 +1,113 @@
+[
+  {
+    "ids": {
+      "uuid": "7dfbd1dc-7c9e-49ce-94e8-44aa1b007a7b",
+      "damId": 37071039,
+      "contentId": 36451381,
+      "languageCopyId": 37071035,
+      "gnp": "2026-0060"
+    },
+    "title": "IPC (décembre 2025=100), résultats détaillés depuis 1982, structure du panier-type 2025, y.c. classifications supplémentaires.  [LIK25B25]",
+    "period": "1.12.1982-30.11.2026",
+    "terms": [
+      {
+        "id": 900004,
+        "level": 0,
+        "code": "OPEN-BY",
+        "abbrev": "Utilisation libre - Obligation d’indiquer la source",
+        "name": "Open use - Must provide the source"
+      }
+    ],
+    "embargo": "2026-12-02T07:30:00Z",
+    "provisional": false,
+    "search_total": 1,
+    "history": [
+      {
+        "id": 37071039,
+        "status": "CURRENT"
+      }
+    ]
+  },
+  {
+    "ids": {
+      "uuid": "e014fdd6-14fd-483b-8353-9c6665a6a321",
+      "damId": 37071050,
+      "contentId": 270101,
+      "languageCopyId": 37071047,
+      "gnp": "2026-0060"
+    },
+    "title": "IPC, indice total sur toutes les bases depuis l'introduction de l'IPC  [LONGUES SERIES MULTIBASIS]",
+    "period": "1.6.1914-30.11.2026",
+    "terms": [
+      {
+        "id": 900004,
+        "level": 0,
+        "code": "OPEN-BY",
+        "abbrev": "Utilisation libre - Obligation d’indiquer la source",
+        "name": "Open use - Must provide the source"
+      }
+    ],
+    "embargo": "2026-12-02T07:30:00Z",
+    "provisional": false,
+    "search_total": 4,
+    "history": [
+      {
+        "id": 37071050,
+        "status": "CURRENT"
+      },
+      {
+        "id": 15284646,
+        "status": "NON_CURRENT"
+      },
+      {
+        "id": 12427168,
+        "status": "NON_CURRENT"
+      },
+      {
+        "id": 12107699,
+        "status": "NON_CURRENT"
+      }
+    ]
+  },
+  {
+    "ids": {
+      "uuid": "3cd41ee2-76ec-4ed4-8cfe-70d4cacdc052",
+      "damId": 37071054,
+      "contentId": 335119,
+      "languageCopyId": 37071051,
+      "gnp": "2026-0060"
+    },
+    "title": "IPC, prix moyens de l'énergie et des carburants, valeurs mensuelles (depuis 1993) et annuelles (depuis 1966).",
+    "period": "1.9.1966-30.11.2026",
+    "terms": [
+      {
+        "id": 900004,
+        "level": 0,
+        "code": "OPEN-BY",
+        "abbrev": "Utilisation libre - Obligation d’indiquer la source",
+        "name": "Open use - Must provide the source"
+      }
+    ],
+    "embargo": "2026-12-02T07:30:00Z",
+    "provisional": false,
+    "search_total": 4,
+    "history": [
+      {
+        "id": 37071054,
+        "status": "CURRENT"
+      },
+      {
+        "id": 15284663,
+        "status": "NON_CURRENT"
+      },
+      {
+        "id": 12427174,
+        "status": "NON_CURRENT"
+      },
+      {
+        "id": 12107709,
+        "status": "NON_CURRENT"
+      }
+    ]
+  }
+]

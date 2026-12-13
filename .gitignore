@@ -26,3 +26,19 @@ mlruns/
 # IDE
 .vscode/
 .idea/
+
+# Archives locales de phase 01 et sorties soumises à des droits tiers
+/reports/audit/investing/
+/docs/audit/SRC-12_investing.md
+/reports/audit/ofs/inflation_all_comparisons.csv
+/reports/audit/phase01/*.parquet
+
+# Archives détaillées locales ; seuls les manifestes et preuves synthétiques sont publiés
+/reports/audit/**
+!/reports/audit/phase01/
+!/reports/audit/phase01/raw_manifest.csv
+!/reports/audit/phase01/historical_hash_checks.csv
+!/reports/audit/phase01/parquet.json
+!/reports/audit/phase01/dam_metadata.json
+/reports/phase02/*
+!/reports/phase02/completion/

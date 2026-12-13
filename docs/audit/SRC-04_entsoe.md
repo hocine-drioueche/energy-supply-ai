@@ -1,0 +1,21 @@
+# SRC-04 — ENTSO-E Transparency Platform
+
+**Audit de phase 01 avec réserve sur les prix.** Le token configuré a permis quatre lectures de données suisses le 10 décembre 2026. Le test anonyme sur la même API a renvoyé HTTP 401. Le service utilisé est web-api.tp.entsoe.eu/api. Les preuves conservent les paramètres métier et les métadonnées XML. Aucun historique de production n’a été constitué.
+
+| Produit et article | Sélecteurs | Résultat du 1er déc. 2026, 00–01 UTC |
+|---|---|---|
+| Charge réalisée 6.1.A | A65, processType A16, outBiddingZone_Domain CH | HTTP 200, 1 point, MAW (MW), PT60M |
+| Prévision de charge J−1 6.1.B | A65, processType A01, même zone | HTTP 200, 1 point, MAW, PT60M |
+| Prix day-ahead 12.1.D | A44, in_Domain et out_Domain CH | HTTP 400, accusé de réception 999, 0 point |
+| Production réalisée par filière 16.1.B/C | A75, processType A16, in_Domain CH | HTTP 200, 6 points au total, MAW, PT60M |
+| Flux physique France → Suisse 12.1.G | A11, out_Domain FR, in_Domain CH | HTTP 200, 1 point, MAW, PT60M |
+
+CH correspond à 10YCH-SWISSGRIDZ, FR à 10YFR-RTE------C. periodStart et periodEnd sont transmis en UTC au format AAAAMMJJhhmm. Pour l’autre sens du flux, inverser les zones. La charge réalisée intègre les pertes et se déduit de la production nette et des échanges après déduction de l’énergie absorbée pour le stockage. La prévision J−1 porte sur la même grandeur et a sa propre disponibilité. Lire les identifiants de série, les zones et la filière pour distinguer production et consommation de pompage. [Charge](https://transparencyplatform.zendesk.com/hc/en-us/articles/16647979768084-Actual-Total-Load-Day-ahead-Per-Bidding-Zone-6-1-A-6-1-B) · [Flux](https://transparencyplatform.zendesk.com/hc/en-us/articles/16583889683476-Physical-Flows-12-1-G)
+
+La première tentative sur la journée suisse du 16 janvier 2025 a produit quatre délais dépassés et une réponse 599 inexploitable. Sur décembre, les quatre réponses de données indiquent revisionNumber 1 et curveType A03. Interpréter position et résolution selon le type de courbe. Conserver mRID, révision, horodatage du document, série, période et récupération. createdDateTime des documents renvoyés date du 10 décembre, après la période demandée. Il ne prouve pas l’heure de publication originale de la prévision. La production proche du temps réel peut être révisée à J+1 et J+40. [Production](https://transparencyplatform.zendesk.com/hc/en-us/articles/16648290299284-Actual-Generation-per-Production-Type-16-1-B-C)
+
+Pour les prix, deux contrôles supplémentaires avec contract_MarketAgreement.Type=A01, sur janvier 2025 et décembre 2026, ont renvoyé HTTP 400 avec erreur du service. L’unité documentée est devise/MWh par période de marché. Devise et résolution effectives en Suisse restent à vérifier sur un document de prix. Exiger un XML de prix contenant des points avant d’utiliser ce flux. Le baseload quotidien OFEN reste utilisable à son propre grain. [Définition des prix](https://transparencyplatform.zendesk.com/hc/en-us/articles/16647234190100-Energy-Prices-12-1-D)
+
+La limite documentée est d’un an par requête pour ces cinq produits, et de 400 requêtes/minute par compte. Fractionner les fenêtres, respecter 429 et vérifier la période effectivement renvoyée, susceptible de couvrir une journée entière pour A44. Les fréquences observées sur une heure ne déterminent pas celles de tout l’historique. Vérifier propriétaire et produit dans la liste de réutilisation avant diffusion. [Limites de taille](https://transparencyplatform.zendesk.com/hc/en-us/articles/15854536354964-API-Query-Size-Limit) · [Débit](https://transparencyplatform.zendesk.com/hc/en-us/articles/12783148966036-API-Rate-Limit-Part-1) · [Réponses](https://transparencyplatform.zendesk.com/hc/en-us/articles/15727773247124-Query-Response)
+
+Reproduction du sondage réussi depuis la racine avec `.venv/bin/python scripts/audit/check_entsoe.py --start 202612010000 --end 202612010100 --timeout 60`. Comparer les métadonnées sans présumer l’immuabilité des résultats. [Première fenêtre](../../reports/audit/phase01/entsoe.jsonl) · [Deuxième fenêtre](../../reports/audit/phase01/entsoe_retry.jsonl) · [Prix avec filtre de contrat](../../reports/audit/phase01/entsoe_price.jsonl)

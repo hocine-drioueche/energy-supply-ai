@@ -1,0 +1,8 @@
+# Ingestion et contrôle des premiers lots de phase 02, Python 3.12
+duckdb==2.0.1
+numpy==2.5.5
+openpyxl==3.1.5
+pyarrow==26.0.1
+python-calamine==0.10.0
+requests==2.34.2
+pandas==3.1.2

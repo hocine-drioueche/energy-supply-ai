@@ -1,0 +1,23 @@
+path,inventory,match
+data/raw/snb/snb-data-devkum-fr-all-20261201_1430.csv,reports/audit/snb/file_inventory.csv,True
+data/raw/snb/snb-data-devkum-fr-all-20261201_1430.xlsx,reports/audit/snb/file_inventory.csv,True
+data/raw/snb/snb-data-devkum-fr-selection-20261201_1430 (1).csv,reports/audit/snb/file_inventory.csv,True
+data/raw/snb/snb-data-devkum-fr-selection-20261201_1430.csv,reports/audit/snb/file_inventory.csv,True
+data/raw/snb/snb-data-devkum-fr-selection-20261201_1430.xlsx,reports/audit/snb/file_inventory.csv,True
+data/raw/ecb/data (2).csv,reports/audit/ecb/file_inventory.csv,True
+data/raw/ecb/data (3).csv,reports/audit/ecb/file_inventory.csv,True
+data/raw/investing/Download Data - FUTURE_US_XNYM_TTFC00.csv,reports/audit/investing/file_inventory.csv,True
+data/raw/investing/Dutch TTF Natural Gas Futures Historical Data.csv,reports/audit/investing/file_inventory.csv,True
+data/raw/investing/ttf-gas-price.csv,reports/audit/investing/file_inventory.csv,True
+data/raw/ofs/su-f-05.02.67.xlsx,reports/audit/ofs/file_inventory.csv,True
+data/raw/ofs/su-f-05.02.67.xlsx,reports/audit/ofs/energy_business_source_integrity.csv,True
+data/raw/ofs/su-f-05.02.66_LIK25B25_2026-11.xlsx,reports/audit/ofs/energy_business_source_integrity.csv,True
+data/raw/ofs/su-f-05.02.10_multibase_2026-11.xlsx,reports/audit/ofs/energy_business_source_integrity.csv,True
+data/raw/ofs/su-f-05.02.91_energy_prices_2026-11.xlsx,reports/audit/ofs/energy_business_source_integrity.csv,True
+data/raw/ofs/su-f-05.02.66_LIK25B25_2026-11.xlsx,reports/audit/ofs/updated_source_download_inventory.csv,True
+data/raw/ofs/su-f-05.02.91_energy_prices_2026-11.xlsx,reports/audit/ofs/updated_source_download_inventory.csv,True
+data/raw/ofs/su-f-05.02.10_multibase_2026-11.xlsx,reports/audit/ofs/updated_source_download_inventory.csv,True
+data/raw/ofs/su-f-05.02.67.xlsx,reports/audit/ofs/v2025_physical_inventory.csv,True
+data/raw/ofs/su-f-05.02.66_LIK25B25_2026-11.xlsx,reports/audit/ofs/v2025_physical_inventory.csv,True
+data/raw/ofs/su-f-05.02.91_energy_prices_2026-11.xlsx,reports/audit/ofs/v2025_physical_inventory.csv,True
+data/raw/ofs/su-f-05.02.10_multibase_2026-11.xlsx,reports/audit/ofs/v2025_physical_inventory.csv,True

@@ -1,0 +1,7 @@
+{
+  "command": ".venv/bin/python -m unittest discover -s tests -v",
+  "tests": 40,
+  "failures": 0,
+  "status": "passed",
+  "log_sha256": "902953eecd39160cc3547c674a9d2bec4d015c4836944e3d870338163494a641"
+}

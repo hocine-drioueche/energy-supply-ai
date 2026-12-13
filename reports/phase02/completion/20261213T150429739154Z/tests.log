@@ -1,0 +1,45 @@
+test_backfill_leap_windows_contiguous (test_entsoe_load.LoadTests.test_backfill_leap_windows_contiguous) ... ok
+test_curves_and_leading_gap (test_entsoe_load.LoadTests.test_curves_and_leading_gap) ... ok
+test_invalid_point_and_zone (test_entsoe_load.LoadTests.test_invalid_point_and_zone) ... ok
+test_network_failure_does_not_expose_request_or_publish (test_entsoe_load.LoadTests.test_network_failure_does_not_expose_request_or_publish) ... ok
+test_newer_snapshot_replaces_whole_window_at_reception (test_entsoe_load.LoadTests.test_newer_snapshot_replaces_whole_window_at_reception) ... ok
+test_numeric_contract (test_fx_ingestion.FxTests.test_numeric_contract) ... ok
+test_versions_preserve_availability_and_cross_rate_direction (test_fx_ingestion.FxTests.test_versions_preserve_availability_and_cross_rate_direction) ... ok
+test_wrong_denominator_and_multiplier (test_fx_ingestion.FxTests.test_wrong_denominator_and_multiplier) ... ok
+test_calendar_and_source_values (test_ofen_baseload.BaseloadTests.test_calendar_and_source_values) ... ok
+test_refuses_missing_day_duplicate_and_invalid_values (test_ofen_baseload.BaseloadTests.test_refuses_missing_day_duplicate_and_invalid_values) ... ok
+test_spring_day_and_incomplete_series (test_ofen_consumption.ConsumptionTests.test_spring_day_and_incomplete_series) ... ok
+test_invalid_calendar_and_values (test_ofen_demand_outlook.OutlookTests.test_invalid_calendar_and_values) ... ok
+test_traceability_and_unknown_availability (test_ofen_demand_outlook.OutlookTests.test_traceability_and_unknown_availability) ... ok
+test_rounding_and_signed_zero (test_ofen_electricity_flows.ElectricityFlowTests.test_rounding_and_signed_zero) ... ok
+test_unqualified_precision_is_refused (test_ofen_electricity_flows.ElectricityFlowTests.test_unqualified_precision_is_refused) ... ok
+test_gap_is_not_materialized_as_zero (test_ofen_gas_flows.GasFlowTests.test_gap_is_not_materialized_as_zero) ... ok
+test_missing_component_propagates_only_to_dependent_totals (test_ofen_gas_flows.GasFlowTests.test_missing_component_propagates_only_to_dependent_totals) ... ok
+test_signed_import_and_published_balance (test_ofen_gas_flows.GasFlowTests.test_signed_import_and_published_balance) ... ok
+test_comparison_requires_every_day_once_with_value (test_ofen_gas_monthly.MonthlyGasTests.test_comparison_requires_every_day_once_with_value) ... ok
+test_rejects_month_gap_and_unrepresentable_precision (test_ofen_gas_monthly.MonthlyGasTests.test_rejects_month_gap_and_unrepresentable_precision) ... ok
+test_fill_rates_scopes_and_missing_cells (test_ofen_gas_storage.GasStorageTests.test_fill_rates_scopes_and_missing_cells) ... ok
+test_rejects_missing_region_duplicate_and_invalid_measure (test_ofen_gas_storage.GasStorageTests.test_rejects_missing_region_duplicate_and_invalid_measure) ... ok
+test_leap_month_keeps_negative_price (test_ofen_reference.ReferencePriceTests.test_leap_month_keeps_negative_price) ... ok
+test_quarterly_price_uses_volume_and_handles_zero_denominator (test_ofen_reference.ReferencePriceTests.test_quarterly_price_uses_volume_and_handles_zero_denominator) ... ok
+test_duplicate_gap_invalid_date_and_nonfinite_fail (test_phase02_completion.ProductionTests.test_duplicate_gap_invalid_date_and_nonfinite_fail) ... ok
+test_future_and_missing_never_become_observed_or_zero (test_phase02_completion.ProductionTests.test_future_and_missing_never_become_observed_or_zero) ... ok
+test_signed_corrections_country_codes_and_no_transaction_deduplication (test_phase02_completion.PronovoTests.test_signed_corrections_country_codes_and_no_transaction_deduplication) ... ok
+test_coordinates_and_native_types_in_shifted_sheet (test_phase02_completion.StagingTests.test_coordinates_and_native_types_in_shifted_sheet) ... ok
+test_csv_codes_empty_cells_and_signed_corrections (test_phase02_completion.StagingTests.test_csv_codes_empty_cells_and_signed_corrections) ... ok
+test_excel_errors_preserved_with_cell_type (test_phase02_completion.StagingTests.test_excel_errors_preserved_with_cell_type) ... ok
+test_interrupted_stream_does_not_publish_partial_file (test_phase02_completion.StagingTests.test_interrupted_stream_does_not_publish_partial_file) ... ok
+test_error_cell_keeps_marker_and_missing_status (test_phase02_completion.WorldBankTests.test_error_cell_keeps_marker_and_missing_status) ... ok
+test_archive_replay_revision_and_corruption (test_phase02_ingestion.IngestionTests.test_archive_replay_revision_and_corruption) ... ok
+test_autumn_legacy_transition (test_phase02_ingestion.IngestionTests.test_autumn_legacy_transition) ... ok
+test_interrupted_grid_batch_stays_unpublished (test_phase02_ingestion.IngestionTests.test_interrupted_grid_batch_stays_unpublished) ... ok
+test_spring_end_and_autumn_start (test_phase02_ingestion.IngestionTests.test_spring_end_and_autumn_start) ... ok
+test_as_of_uses_only_latest_available_forecast (test_weather_ingestion.ForecastTests.test_as_of_uses_only_latest_available_forecast) ... ok
+test_failed_third_station_never_publishes_partial_batch (test_weather_ingestion.ForecastTests.test_failed_third_station_never_publishes_partial_batch) ... ok
+test_rejects_corrupted_payload_and_retains_missing_values (test_weather_ingestion.ForecastTests.test_rejects_corrupted_payload_and_retains_missing_values) ... ok
+test_rejects_repeated_hour_and_changed_unit (test_weather_ingestion.ForecastTests.test_rejects_repeated_hour_and_changed_unit) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.789s
+
+OK

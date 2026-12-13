@@ -1,0 +1,842 @@
+{
+  "created_at": "2026-12-13T15:04:29.733545+00:00",
+  "status": "passed_with_documented_reservations",
+  "raw_files_preserved": 115,
+  "deterministic_replay": true,
+  "staging": [
+    {
+      "source_id": "SRC-12",
+      "kind": "source_rows",
+      "raw_path": "data/raw/investing/Download Data - FUTURE_US_XNYM_TTFC00.csv",
+      "rows": 23,
+      "parquet_sha256": "b9de477fbbf27bf0e46a1cc26e4b5c64b614f6d0913288de538ddef27653083c",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-12",
+      "kind": "source_rows",
+      "raw_path": "data/raw/investing/Dutch TTF Natural Gas Futures Historical Data.csv",
+      "rows": 2306,
+      "parquet_sha256": "d236e1bc6624a9b56fcbc9782eb9486b93557815ab656fbb219c03239de757ff",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-12",
+      "kind": "source_rows",
+      "raw_path": "data/raw/investing/ttf-gas-price.csv",
+      "rows": 420,
+      "parquet_sha256": "94e4f6c99ed456ab5dd6abb9c0b5d92f6b3aab0162584258ba9dd747c1aa5e74",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-07",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/ofen/reference_prices/11515-rapport_rmp_FR.pdf",
+      "rows": 5,
+      "parquet_sha256": "ff7e62fa4fd5c3a5799aa67c5a2c6e3225d88acf4d9bccbe3c66fd88ebd38497",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-05",
+      "kind": "source_rows",
+      "raw_path": "data/raw/ofen/statistics/11835-Mtl_Zeitreihe_Gas_Importe_Biogaseinspeisung_2026-11-23.xlsx",
+      "rows": 225,
+      "parquet_sha256": "5119ffbbdec3c5188bce5e844152ee351218ce9e5eccfd79162cd1c0a6a01635",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-05",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/ofen/statistics/12682-GESTAT_2025_LR_Druck-Web.pdf",
+      "rows": 72,
+      "parquet_sha256": "ef5a925ef75a566208decf5bfbd03b0521d65ac3b0de74345ef80c889781606e",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-05",
+      "kind": "source_rows",
+      "raw_path": "data/raw/ofen/statistics/7519-GEST_2025_Tabellen.xlsx",
+      "rows": 3454,
+      "parquet_sha256": "83ad8ab5c24c8bf6308b173717c683cbe1969f90639c6f02ad814110a1852925",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-15",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/ofs/documentation/ofs_pxweb_api_help_en.pdf",
+      "rows": 3,
+      "parquet_sha256": "953d6fce5c95d7fcae27289c4d4c0332af11c4d8738177ed4bb4e23f8736f051",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-15",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/ofs/documentation/ofs_sse_api_documentation_en.pdf",
+      "rows": 10,
+      "parquet_sha256": "ca8ad3d2358b26600da276bdc41a090fb683663b57c92d090128e85edb62361b",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-15",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/ofs/documentation/ofs_sse_user_guide_fr.pdf",
+      "rows": 12,
+      "parquet_sha256": "054d5af6ab307e8c49d25431477aa2b718902c7465af5d50d9a73360ce25f40c",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-15",
+      "kind": "source_rows",
+      "raw_path": "data/raw/ofs/su-f-05.02.10_multibase_2026-11.xlsx",
+      "rows": 2577,
+      "parquet_sha256": "eff932f61248cb1123c08af9c71015eaf85ceefd15407fab8d9fe40dd6301d26",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-15",
+      "kind": "source_rows",
+      "raw_path": "data/raw/ofs/su-f-05.02.66_LIK25B25_2026-11.xlsx",
+      "rows": 4476,
+      "parquet_sha256": "d412dfa9d438e591f762fb4a48f853320317f79173d8dc88af213d9b871e6a8d",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-15",
+      "kind": "source_rows",
+      "raw_path": "data/raw/ofs/su-f-05.02.67.xlsx",
+      "rows": 3395,
+      "parquet_sha256": "e353143c3678ce5e1f00df3814bcfa2282f7981ede25eefe53a0fb5f77a97892",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-15",
+      "kind": "source_rows",
+      "raw_path": "data/raw/ofs/su-f-05.02.91_energy_prices_2026-11.xlsx",
+      "rows": 545,
+      "parquet_sha256": "5f2dd47e4a17a56cf869cfc9772912006470d6d77793c3207323528cc2455227",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/pronovo/documentation/2024_Cockpit_Marquage_electricite_FR.pdf",
+      "rows": 3,
+      "parquet_sha256": "0204ae1d5977d348fc976946aaf8e31cf803649cbedb9bc86c59a7ccea483a85",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/pronovo/documentation/2025_06_Guide-relatif-à-la-certification_FR.pdf",
+      "rows": 33,
+      "parquet_sha256": "d8b30672f2d28cb4c3e23e766d7b8be9a45b3aed3810926525853d52712f5ede",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/pronovo/documentation/2025_SKZ_Cockpit_FR.pdf",
+      "rows": 3,
+      "parquet_sha256": "78ce0dc4c3e415b4eceee434d6b572c8bed4803307caf8739c670dadd075e3c8",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/pronovo/documentation/24_T4_GO-Cockpit_IT.pdf",
+      "rows": 4,
+      "parquet_sha256": "29694df735e5279f7777b812812bf260ffefc46e98f69d72fff776eeb62ef24a",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/pronovo/documentation/933-Leitfaden_Stromkennzeichnung_2026_FR.pdf",
+      "rows": 27,
+      "parquet_sha256": "f7b517e0165e6d4147d0f6f94faff2deec9640e9bd27b4b4df3619a69cf3a1df",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "source_rows",
+      "raw_path": "data/raw/pronovo/environmental/260219_Valeurs-CO2-applicables-pour-le-marquage-de-lélectricité_F.xlsx",
+      "rows": 332,
+      "parquet_sha256": "7f58c4d9d42bbc5ce6b90bee935e2bb53484b9a8af24ffab1f7eb143e6754dbd",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "source_rows",
+      "raw_path": "data/raw/pronovo/guarantees_of_origin/260708_2025 Q1 Download F.csv",
+      "rows": 952007,
+      "parquet_sha256": "5ec710583a6718531344aa370fe209f8da00be187a619046f12022757646784b",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "source_rows",
+      "raw_path": "data/raw/pronovo/guarantees_of_origin/260708_2025 Q2 Download F.csv",
+      "rows": 1007519,
+      "parquet_sha256": "1e3770607acd9240c5ce16aa1b2451cf0edc04e4b74e24cc11f6091339b32463",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "source_rows",
+      "raw_path": "data/raw/pronovo/guarantees_of_origin/260708_2025 Q3 Download F.csv",
+      "rows": 905665,
+      "parquet_sha256": "16e8ae53a999f6a97f1040043bdd209b21c979860d11b4a100072bc6e4674e97",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "source_rows",
+      "raw_path": "data/raw/pronovo/guarantees_of_origin/260708_2025 Q4 Download F.csv",
+      "rows": 996957,
+      "parquet_sha256": "92145dd9728a08b4dac8a63791eea49a320afacacb1d0a5082aa9e9cea4e579f",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-10",
+      "kind": "source_rows",
+      "raw_path": "data/raw/pronovo/supplier_mix/260810_Lieferantenixe fr.xlsx",
+      "rows": 8845,
+      "parquet_sha256": "5ddb5b6f051dc4d3d29dbae4541c15cfbe7f68bffdebeb5b6af1de36e01c1ee2",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/contracting/2025_Fiche-Contracting-PV_web.pdf",
+      "rows": 2,
+      "parquet_sha256": "f38a667b790c02d3c02aee963ee00efb59901e7f63ec23307b1e15ce69a3c6f2",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/contracting/Contracting-energetique.pdf",
+      "rows": 4,
+      "parquet_sha256": "3e1c2b9314909097eb0da1665aa39382b0cc8a0616bb0b69200280187c759790",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/corporate/Communique-de-presse-31.08.2026.pdf",
+      "rows": 2,
+      "parquet_sha256": "bdb65c0f1485f5e80c90be56dc4ea4e5d5b9c07c1d661d011929cbb31d2f73ad",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/electrical_installations/web_2025_12_installation-elec-.pdf",
+      "rows": 2,
+      "parquet_sha256": "6a76640df67990abaae260a735dc22860d649f13c924cae877426e7b4f97b9aa",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/heat_pumps/web_2025_PAC_2025.pdf",
+      "rows": 2,
+      "parquet_sha256": "3436f7b0c7323872ce4c90528f292b17de717da8b3b9cd6d008fcf599262278d",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/metering/Releve-dindex-AM550.pdf",
+      "rows": 1,
+      "parquet_sha256": "4bd7d748d72aacab0ebfed22ae4b23f9ee619b1c71389d329aadf4521e4602eb",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/metering/Releve-dindex-E350-bidirectionnel.pdf",
+      "rows": 1,
+      "parquet_sha256": "f366f750fe2b5173a969cc3783cde8b71710533ac6c409e54cd8f55f92ffb292",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/metering/Releve-dindex-E350-unidirectionnel.pdf",
+      "rows": 1,
+      "parquet_sha256": "0f1fb64e00c03875c1ac9321e09402d273d91081ee372bf2fa1067aedcfaa5bb",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/metering/Releve-dindex-E450-bidirectionnel.pdf",
+      "rows": 1,
+      "parquet_sha256": "d09f65b9f6699417d06b827d1c298de0c4f070623c17edc02797f5761deb3575",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/metering/Releve-dindex-ZMD310-410-bidirectionnel.pdf",
+      "rows": 5,
+      "parquet_sha256": "d9c86f41c87450b15218e049df8a14f02483708d26c27a020c01306dd7fa275c",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/metering/Releve-dindex-ZMD310-410-unidirectionnel.pdf",
+      "rows": 3,
+      "parquet_sha256": "8031c9215e08674dc9fc9002e8ceaa753e52a7611631d5251d2aa08f32d070f5",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/documentation/mobility/Borne-pour-parking-collectif-2025-.pdf",
+      "rows": 2,
+      "parquet_sha256": "c1880ccf94ec37afa6137d584b6c5c20ae8924a5c62d15b117df84970df8a91a",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/reports/Rapport-dactivites-2020.pdf",
+      "rows": 31,
+      "parquet_sha256": "dd809f2d4b0bd45ceee485afff0b053a6a35da3b9666f901d30e76649fbd16ed",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/reports/Rapport-dactivites-2021.pdf",
+      "rows": 27,
+      "parquet_sha256": "f5fc8336410356376fbaf727002e971372af387638222668bb334072709efeb0",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/reports/Rapport-dactivites-2022.pdf",
+      "rows": 56,
+      "parquet_sha256": "a46bb228977ae9fc78358026f73472217fbd66bc72c8282f1da247fe8a94c2e9",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/reports/Rapport_activite_vfinale_light.pdf",
+      "rows": 31,
+      "parquet_sha256": "bbf482d574c9a6f67b9b054ce94e0e2c5a414c7f59f9b3107bbe6042316b8371",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/reports/VITEOS_rapport_activites_2024_web-leger.pdf",
+      "rows": 56,
+      "parquet_sha256": "355d712775fad5da66f4adada4146ce407c3ea3459a6862100d0da5cc1ff00ad",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-01",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/reports/rapport_gestion2025_vf.pdf",
+      "rows": 92,
+      "parquet_sha256": "29be620293ab8bba9f35f6f3175b44f88015812a1291f81bc50cf2de0ef5a26d",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/administrative/Frais-administratifs-multienergie.pdf",
+      "rows": 2,
+      "parquet_sha256": "6ebaeb3864b1fd1f1a67e88ffa6c1e695241b5989e3964d5a0785d84910a9d39",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/administrative/Frais-administratifs-multienergie_2026.pdf",
+      "rows": 2,
+      "parquet_sha256": "65259177cc717907563f819edd460a53c781eda7d7c537cd137fb134b9ce3f1d",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/administrative/Tarifs_frais_admin_2027.pdf",
+      "rows": 2,
+      "parquet_sha256": "477d31f049fb9627792f6aeebc3165901eed3e7bd866d090078f6e3378b0c859",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/connection/Liste-prix-raccordement-reseau-electrique.pdf",
+      "rows": 1,
+      "parquet_sha256": "30fb4d3c1a2002991819475099d31fc4a5fc66c47175ceb1cdaab19637cc6441",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/electricity/Tarfis-electriques-2027.pdf",
+      "rows": 12,
+      "parquet_sha256": "26ddab563f4f408c051d733646e4fb79b31454baa51c6f614f4ad01821841101",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/electricity/Tarifs-electricite-2024.pdf",
+      "rows": 9,
+      "parquet_sha256": "76e34721c07d5236024029944e159cdbba945b6d6ca0ac82b0e447e0c94a6eeb",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/electricity/Tarifs-electriques-2023.pdf",
+      "rows": 9,
+      "parquet_sha256": "baee0755ce27a7356bf3370eb68b9d6f9b353416420d839ff9415f70a1028ed5",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/electricity/Tarifs-electriques_2025.pdf",
+      "rows": 8,
+      "parquet_sha256": "f1c9c56695f2d460f3a88d572d88694bb5644eaaa98b4e65a3c6746d5e79f596",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/electricity/Tarifs-electriques_2026.pdf",
+      "rows": 12,
+      "parquet_sha256": "4186c6820f55fcfacbc52b16e95d55053d2f737c8bf76f542b65f4e912886df8",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/E_ProductionERPI_2024-V2.pdf",
+      "rows": 3,
+      "parquet_sha256": "32ebdf22fa5cbc8846262035f654d4578e2fdd2ffc37a1d3da2a78bd1e100c94",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/E_ProductionERPI_2025.pdf",
+      "rows": 3,
+      "parquet_sha256": "de6cc92b4bff46c40cbebff48fdf1fb3223758bafb8263f4af571d4657d3f2ba",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/E_ProductionERPI_2026.pdf",
+      "rows": 3,
+      "parquet_sha256": "cff1100e63e757889dce2644f47aae8a66cd6d943404286d6396ff2f332ab24a",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/E_ProductionERPI_2027.pdf",
+      "rows": 3,
+      "parquet_sha256": "31d13eb4abb4110574eed9b80ad43aede54d0850a54a4c37b585d0fc5b858246",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/E_ProductionNR_2024_v2.pdf",
+      "rows": 3,
+      "parquet_sha256": "2df6daf28d460e9730425f6b9c225c3cc6502516fc772a72d913817c640aad37",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/E_ProductionNR_2025.pdf",
+      "rows": 3,
+      "parquet_sha256": "3200736a6292daf2255d8bc1a13affd57dc1714c343d8da713fc7fe0b47d55a5",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/E_ProductionNR_2026.pdf",
+      "rows": 3,
+      "parquet_sha256": "84b0813af78aa965d2ba287b107a21ee367fd0913d2a5f7ce877cd64e74602b2",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/E_ProductionNR_2027.pdf",
+      "rows": 3,
+      "parquet_sha256": "182e14f2f2f74dcaf31d5938572bc90c78712d5c66c04c0243f6fc6210ab4a45",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/Tarifs-de-reprise-non-renouvelable-2022.pdf",
+      "rows": 1,
+      "parquet_sha256": "b75ce10f14cfa230c56b72b376a0ed866da1dc4c55e7f2fd0d8fc9724e897858",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/Tarifs-de-reprise-non-renouvelable-2023.pdf",
+      "rows": 2,
+      "parquet_sha256": "4d2b570d7a8e6d25094f5f595844f70d44d1ca97c09adb9921b233c92223ffe8",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/Tarifs-de-reprise-renouvelable-2022.pdf",
+      "rows": 3,
+      "parquet_sha256": "d624ef395a53fb465423d6ec5c042b1a95240c1175e786d545c051f1cd603ff5",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/feed_in/Tarifs-de-reprise-renouvelable-2023.pdf",
+      "rows": 5,
+      "parquet_sha256": "d299b4010999db3f46bf582c571f0aa7f2cebd82a1625dca5e55e44db7f34ea2",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/gas/Fiche-tarifaire-GAZ-2023-octobre.pdf",
+      "rows": 2,
+      "parquet_sha256": "d5835e2ad02cd080f76eaa7a6edcb1e1872e2bc4085f192617346e3ef84cbc40",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/gas/Fiche-tarifaire-GAZ-2023.pdf",
+      "rows": 2,
+      "parquet_sha256": "4b068c994bc2fccedaceb2dbe34585713a9e0196a25aef2752aeb58933e15e7e",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/gas/Tarifs-gaz_2024.pdf",
+      "rows": 2,
+      "parquet_sha256": "4382b861c8267b7e9f3b94b0488e0ef3ae327415c08e4b5dcf952a55c095bbb6",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/gas/Tarifs-gaz_2025.pdf",
+      "rows": 2,
+      "parquet_sha256": "6cba30f39e7e11ac391078a11cf0a045422ede76e7952f1eff6ef887b3d2cc8f",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/gas/Tarifs-gaz_2026.pdf",
+      "rows": 3,
+      "parquet_sha256": "9131f4907347faa9809506f2f0eae750619124712790d0f31d5de544e3387f07",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/gas/Tarifs-gaz_2026_vNovembre.pdf",
+      "rows": 3,
+      "parquet_sha256": "a916a763cd8d9d63715e7fc1a3bed9b8ae6cb397642894241dc512f7d0c19580",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/gas/Tarifs-gaz_2027.pdf",
+      "rows": 2,
+      "parquet_sha256": "055f0d1b633f3e7a75e7fa0d200895ed1739ff8f588ddb68912931a46f1d9c3b",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-02",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/viteos/tariffs/mobility/Tarifs-bornes_abo_2026.pdf",
+      "rows": 2,
+      "parquet_sha256": "ceb896d60e5c79965f65830475081bf87b6710d1fd67bdacf0d7411d018154ba",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-11",
+      "kind": "source_rows",
+      "raw_path": "data/raw/world_bank/CMO-Historical-Data-Monthly.xlsx",
+      "rows": 2655,
+      "parquet_sha256": "ef10290083c8aee8bbe0ffa472d56a1f19464c64b38ecf540d246dbd8969e226",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-11",
+      "kind": "source_rows",
+      "raw_path": "data/raw/world_bank/CMO-Historical-Data-Monthly_2026-12.xlsx",
+      "rows": 2832,
+      "parquet_sha256": "d88ff8980a9176fdf9fef0eb8067562d70034aadf7464f2fd80fbbd3a1dff31a",
+      "reconciliation": true
+    },
+    {
+      "source_id": "SRC-11",
+      "kind": "pdf_pages",
+      "raw_path": "data/raw/world_bank/documentation/CMO-Pink-Sheet-December-2026.pdf",
+      "rows": 3,
+      "parquet_sha256": "1201571dd9d6cc67c63e9491839513b6e4831d18c79c77e9fe7c7dfbc805446b",
+      "reconciliation": true
+    }
+  ],
+  "new_products": {
+    "world_bank": [
+      {
+        "raw_path": "data/raw/world_bank/CMO-Historical-Data-Monthly.xlsx",
+        "rows": 68904,
+        "series": 87,
+        "missing": 6405,
+        "source_errors": 0,
+        "first": "1960-01-01",
+        "last": "2025-12-01",
+        "parquet_sha256": "60f2d7d274c3a6618e6ba55c7c82dc593779924895be0f9c66804b65eb040c02",
+        "cell_reconciliation": true
+      },
+      {
+        "raw_path": "data/raw/world_bank/CMO-Historical-Data-Monthly_2026-12.xlsx",
+        "rows": 69861,
+        "series": 87,
+        "missing": 6426,
+        "source_errors": 4,
+        "first": "1960-01-01",
+        "last": "2026-11-01",
+        "parquet_sha256": "b939aa55f847f09b1ba7bd08062d9953a889e4325686cc6d56f9931d04055505",
+        "cell_reconciliation": true
+      }
+    ],
+    "ofs": {
+      "ofs_energy_indices": {
+        "rows": 3861,
+        "missing": 131,
+        "parquet_sha256": "35b60780f20ba856a521f9f1e71c8ac9d97922fdf2e700158a6f005900a458ff",
+        "cell_reconciliation": true
+      },
+      "ofs_energy_weights": {
+        "rows": 260,
+        "missing": 183,
+        "parquet_sha256": "8724b9a601e194360c30d590cc434a43c41a3cc3c220de8bc8793ee74d7085ab",
+        "cell_reconciliation": true
+      },
+      "ofs_energy_contributions": {
+        "rows": 899,
+        "missing": 27,
+        "parquet_sha256": "71b95994cbde4889a79ade91b6580772417819a1fb91d8798ec603be435c6c8f",
+        "cell_reconciliation": true
+      }
+    },
+    "production": {
+      "rows": 26208,
+      "missing": 11,
+      "after_audit_reference": 42,
+      "reference_date": "2026-12-09",
+      "parquet_sha256": "33bd9cd4165993a840c9d651856aa3a1945e222951aef9eb30565e8dad35b0db",
+      "cell_reconciliation": true
+    },
+    "pronovo": {
+      "transaction_rows": 3862132,
+      "numeric_fields_checked": 6,
+      "unknown_availability": 3862132,
+      "evaluated_on": "2026-07-08",
+      "supplier_rows": 8844,
+      "indicator_rows": 229944,
+      "signed_corrections_preserved": true
+    }
+  },
+  "catalog_rows": {
+    "ecb_chf_per_usd": 3058,
+    "ecb_fx": 6116,
+    "ecb_fx_calendar": 4359,
+    "ecb_fx_versions": 12226,
+    "entsoe_actual_load": 104688,
+    "entsoe_day_ahead_load": 104688,
+    "entsoe_load_versions": 210866,
+    "fx_monthly_comparison": 572,
+    "investing_source_rows_local": 2749,
+    "meteosuisse_hourly": 313821,
+    "meteosuisse_nbcn_daily": 45656,
+    "ofen_baseload_daily": 3627,
+    "ofen_consumption_swissgrid_comparison": 7182,
+    "ofen_electricity_balance_daily": 3626,
+    "ofen_electricity_border_flows_daily": 29008,
+    "ofen_electricity_consumption_daily": 7182,
+    "ofen_electricity_production_published": 26208,
+    "ofen_final_consumption_forecast": 4689,
+    "ofen_gas_balance_daily": 1464,
+    "ofen_gas_border_flows_daily": 11712,
+    "ofen_gas_monthly_comparison": 47,
+    "ofen_gas_net_import_monthly": 322,
+    "ofen_gas_storage_daily": 29090,
+    "ofen_national_consumption_estimated": 97,
+    "ofen_reference_prices": 208,
+    "ofen_reference_quarterly_check": 52,
+    "ofen_statistics_source_rows": 3679,
+    "ofs_energy_contributions": 899,
+    "ofs_energy_indices": 3861,
+    "ofs_energy_weights": 260,
+    "ofs_monthly_energy_prices": 3289,
+    "ofs_source_rows": 10993,
+    "open_meteo_hourly": 432,
+    "pronovo_go_transactions": 3862132,
+    "pronovo_source_rows": 3871325,
+    "pronovo_supplier_annual_mix": 8844,
+    "pronovo_supplier_indicators": 229944,
+    "snb_fx": 858,
+    "snb_fx_dictionary": 54,
+    "snb_fx_versions": 1716,
+    "source_document_pages": 604,
+    "source_table_rows": 3894233,
+    "swissgrid_dictionary": 780,
+    "swissgrid_quarter_hour": 414912,
+    "viteos_tariff_pages": 110,
+    "world_bank_monthly": 69861,
+    "world_bank_monthly_versions": 138765
+  },
+  "covered_sources": {
+    "SRC-01": {
+      "view": "source_document_pages",
+      "rows": 319
+    },
+    "SRC-02": {
+      "view": "viteos_tariff_pages",
+      "rows": 110
+    },
+    "SRC-03": {
+      "view": "swissgrid_quarter_hour",
+      "rows": 414912
+    },
+    "SRC-04": {
+      "view": "entsoe_load_versions",
+      "rows": 210866
+    },
+    "SRC-05": {
+      "view": "ofen_statistics_source_rows",
+      "rows": 3679
+    },
+    "SRC-06": {
+      "view": "ofen_electricity_production_published",
+      "rows": 26208
+    },
+    "SRC-07": {
+      "view": "ofen_reference_prices",
+      "rows": 208
+    },
+    "SRC-08": {
+      "view": "meteosuisse_hourly",
+      "rows": 313821
+    },
+    "SRC-09": {
+      "view": "open_meteo_hourly",
+      "rows": 432
+    },
+    "SRC-10": {
+      "view": "pronovo_go_transactions",
+      "rows": 3862132
+    },
+    "SRC-11": {
+      "view": "world_bank_monthly",
+      "rows": 69861
+    },
+    "SRC-12": {
+      "view": "investing_source_rows_local",
+      "rows": 2749
+    },
+    "SRC-13": {
+      "view": "snb_fx",
+      "rows": 858
+    },
+    "SRC-14": {
+      "view": "ecb_fx",
+      "rows": 6116
+    },
+    "SRC-15": {
+      "view": "ofs_energy_indices",
+      "rows": 3861
+    }
+  },
+  "modules": 8,
+  "requirements": 69,
+  "previous_evidence": [
+    {
+      "path": "reports/phase02/entsoe_load_20261211.json",
+      "sha256": "a8535834d1ad254a142ead60a806a671c99f11e1d7fd7e1955d67545cd0feedb"
+    },
+    {
+      "path": "reports/phase02/fx_20261211.json",
+      "sha256": "f33da4bdf068bc38df76475086b7f61009b4d2b8391f6ed3892ef438f38a6227"
+    },
+    {
+      "path": "reports/phase02/initial_batches.json",
+      "sha256": "6f97acb8f8d28a36c84fca17562863e530223ad9c0776951411e0e09687869b1"
+    },
+    {
+      "path": "reports/phase02/ofen_baseload_20261212.json",
+      "sha256": "a3d8afb06c510e93cf8de0fad4df6882a1456abf6fc1ad059861c86f3422f40e"
+    },
+    {
+      "path": "reports/phase02/ofen_consumption_20261212.json",
+      "sha256": "4e44147e5cb4132a5db4e4592fcff33ce93b4b9764f13e97ed0663c3f1563a8c"
+    },
+    {
+      "path": "reports/phase02/ofen_demand_outlook_20261213.json",
+      "sha256": "3b96369abe8ca945591c8c6feb0cf6fb97561ce1d766e0cc9e0548cdce5d89cd"
+    },
+    {
+      "path": "reports/phase02/ofen_electricity_flows_20261212.json",
+      "sha256": "1e8482edf992d5d0ed7fef44e7fd919de69c7e6bc87d790a687aeb643b77802a"
+    },
+    {
+      "path": "reports/phase02/ofen_gas_flows_20261212.json",
+      "sha256": "99eb7bc8663b5b3770dcefa8a3ca0bedac15175f9dda6f0bb0437d9021b1baa3"
+    },
+    {
+      "path": "reports/phase02/ofen_gas_monthly_20261212.json",
+      "sha256": "80980e0cae2b387c1b763d41d48cf57b5f87b49435d0611de1249d8168898edc"
+    },
+    {
+      "path": "reports/phase02/ofen_gas_storage_20261212.json",
+      "sha256": "a33792936f04bda9de68435627e21ca4818da85debe3ecfdefa2dc837e204b72"
+    },
+    {
+      "path": "reports/phase02/ofen_reference_20261211.json",
+      "sha256": "5228ccffd5e4d5c2c5fa6a2ad804d5aa3c01712207c127a3b6eb86f8ab6b4e3c"
+    },
+    {
+      "path": "reports/phase02/weather_20261211.json",
+      "sha256": "24d1613cfe10ec8036347947d08c2ac49d48c8956a281a1322cecab0f57bf86e"
+    }
+  ],
+  "restrictions": [
+    "Usage local des archives et dérivés ; droits par fournisseur",
+    "A44 non intégré : réserve héritée de phase 01",
+    "Staging ne vaut pas qualification des unités, dates d'effet ou règles réglementaires",
+    "Disponibilité inconnue : pas de backtest opérationnel point-in-time",
+    "Production OFEN : statut réalisé/estimé non qualifié",
+    "Portefeuilles et positions Viteos exclusivement simulés"
+  ]
+}
