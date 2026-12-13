@@ -1,4 +1,4 @@
-# Ingestion, analyses et modélisation locales des phases 02 à 04, Python 3.12
+# Ingestion, analyses, modélisation et risques locaux des phases 02 à 05, Python 3.12
 duckdb==2.0.1
 numpy==2.5.5
 openpyxl==3.1.5

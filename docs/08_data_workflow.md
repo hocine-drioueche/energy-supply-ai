@@ -65,3 +65,18 @@ Le réentraînement autonome conserve la recette du verrou de sélection :
 ```
 
 Adapter les chemins au lot à utiliser. Le candidat nécessite une évaluation future distincte ; il ne remplace aucun modèle évalué. Les sorties et modèles restent locaux et exclus de Git. [Clôture](handover/PHASE_04_COMPLETION_REPORT.md) · [Réserves](handover/PHASE_04_REMAINING.md)
+
+## Portefeuille et risques simulés de phase 05
+
+```bash
+.venv/bin/python -m scripts.portfolio.run_phase05
+.venv/bin/python -m scripts.portfolio.run_phase05 --replay-from reports/phase05/20261213T174948681145Z
+.venv/bin/python -m scripts.audit.check_phase05 --run reports/phase05/20261213T174948681145Z --replay reports/phase05/20261213T175225810050Z
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Le catalogue reste en lecture seule. La construction conserve un nouveau dossier horodaté sous `reports/phase05/` : hypothèses, contrats et positions fictifs, traces de blocs, distributions de coût, VaR/ES, stress, figures et classeur. Les prix fixes et volumes simulés sont distingués des indices publics historiques. Aucune transaction ou nomination. Adapter les chemins au lot à reproduire.
+
+Le rejeu compare toutes les empreintes, y compris le classeur Excel : métadonnées ZIP et propriétés temporelles Excel normalisées, date réelle du lot dans le manifeste. La recette vérifie séparément comptabilité, quantiles par masse de queue, contributions des facteurs et cellules des onze feuilles de données. Les tests incluent réconciliation Decimal, signes, devises, surcouverture et jours DST. Les résultats restent locaux et exclus de Git.
+
+[Rapport visuel](../reports/phase05/20261213T174948681145Z/index.html) · [Classeur local](../reports/phase05/20261213T174948681145Z/simulated_portfolio_risk.xlsx) · [Clôture et réserves](handover/PHASE_05_COMPLETION_REPORT.md)

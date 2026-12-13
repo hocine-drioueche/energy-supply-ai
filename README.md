@@ -31,16 +31,17 @@ Les sources, licences, hypothèses et limites seront documentées.
 
 ## État du projet
 
-La phase 04 est livrée en recherche rétrospective : six choix de modèles, trois horizons, intervalles, surveillance et réentraînement contrôlé. Les 72 tests passent et le rejeu est identique. Les intervalles sous-couvrent et aucun modèle n’est promu. La phase 05 n’est pas engagée.
+La phase 05 est livrée en simulation : cinq contrats fictifs, quatre stratégies, 10 000 scénarios, risques de budget et stress tests. Les 92 tests passent et le rejeu est identique, y compris le classeur Excel. Aucune transaction réelle ; la phase 06 n’est pas engagée.
 
 | Phase | Livraison et preuves |
 |---|---|
 | 00–01 | Initialisation, cadrage et audits terminés. |
 | 02 | 47 vues DuckDB, quinze familles de sources. [Clôture et réserves](docs/handover/PHASE_02_COMPLETION_REPORT.md) |
 | 03 | 32 tables, dix figures et analyse exploratoire. [Clôture et réserves](docs/handover/PHASE_03_COMPLETION_REPORT.md) |
-| 04 | Modèles, intervalles, huit figures et recette indépendante. [Clôture et réserves](docs/handover/PHASE_04_COMPLETION_REPORT.md) |
+| 04 | Modèles rétrospectifs et intervalles non qualifiés opérationnellement. [Clôture et réserves](docs/handover/PHASE_04_COMPLETION_REPORT.md) |
+| 05 | Portefeuille fictif, VaR/ES de budget, huit figures et Excel. [Clôture et réserves](docs/handover/PHASE_05_COMPLETION_REPORT.md) |
 
-Reprendre par [l’état du projet](docs/handover/PROJECT_STATE.md) et la [procédure hors ligne](docs/08_data_workflow.md). Le [rapport visuel de phase 04](reports/phase04/20261213T171851501627Z/index.html), les données et les modèles sont conservés localement et exclus de Git.
+Reprendre par [l’état du projet](docs/handover/PROJECT_STATE.md) et la [procédure hors ligne](docs/08_data_workflow.md). Le [rapport visuel de phase 05](reports/phase05/20261213T174948681145Z/index.html), le [classeur Excel](reports/phase05/20261213T174948681145Z/simulated_portfolio_risk.xlsx), les données et les modèles sont conservés localement et exclus de Git.
 
 ## Auteur
 
