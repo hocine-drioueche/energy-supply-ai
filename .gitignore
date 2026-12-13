@@ -42,3 +42,6 @@ mlruns/
 !/reports/audit/phase01/dam_metadata.json
 /reports/phase02/*
 !/reports/phase02/completion/
+
+# Analyses et figures dérivées conservées localement
+/reports/phase03/

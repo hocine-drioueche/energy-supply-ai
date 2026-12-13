@@ -33,7 +33,7 @@ Les sources, licences, hypothèses et limites seront documentées.
 
 En cours de développement.
 
-Les phases 00 et 01 sont terminées. La phase 02 est livrée techniquement avec réserves documentées : 47 vues DuckDB couvrent les quinze familles de sources, avec séries qualifiées et archives préparatoires séparées. La recette confirme l’intégrité des 115 bruts initiaux, le rejeu et 40 tests réussis. [Rapport de clôture](docs/handover/PHASE_02_COMPLETION_REPORT.md) · [Catalogue local et reproduction](docs/handover/PHASE_02_STATE.md) · [Réserves d’exploitation](docs/handover/PHASE_02_REMAINING.md). La phase 03 n’est pas engagée.
+Les phases 00 et 01 sont terminées. La phase 02 est livrée techniquement avec réserves documentées : 47 vues DuckDB couvrent les quinze familles de sources, avec séries qualifiées et archives préparatoires séparées. La recette confirme l’intégrité des 115 bruts initiaux, le rejeu et 40 tests réussis. [Rapport de clôture](docs/handover/PHASE_02_COMPLETION_REPORT.md) · [Catalogue local et reproduction](docs/handover/PHASE_02_STATE.md) · [Réserves d’exploitation](docs/handover/PHASE_02_REMAINING.md). La phase 03 est également livrée techniquement : 32 tables, dix figures exportables et un rapport visuel local, avec 53 tests réussis et rejeu identique. [Clôture de phase 03](docs/handover/PHASE_03_COMPLETION_REPORT.md) · [Rapport visuel local](reports/phase03/20261213T165031751961Z/index.html) · [Préparation de phase 04](docs/handover/PHASE_04_PREPARATION.md). La phase 04 n’est pas engagée.
 
 ## Auteur
 

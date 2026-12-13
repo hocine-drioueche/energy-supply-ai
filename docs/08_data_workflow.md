@@ -23,3 +23,16 @@ La recette relit les nouveaux tableaux et leurs cellules sources, confronte les 
 Chaque recette réussie crée un nouveau dossier horodaté sous `reports/phase02/completion/`. Les erreurs détaillées restent dans les journaux locaux de l’exécution ; un échec ne produit pas de rapport de réussite. Les cotations et exports Investing restent dans les répertoires exclus de Git. La recette ne publie que leurs effectifs et empreintes.
 
 Pour explorer le staging, rechercher d’abord la source, la feuille ou le document, puis limiter la requête. Éviter les extractions intégrales de `source_table_rows` et de `pronovo_go_transactions`. Une page extraite n’est pas une grille tarifaire structurée ; une ligne de statistique n’est pas une série dont les unités sont déjà qualifiées. [Réserves et conditions d’exploitation](handover/PHASE_02_REMAINING.md)
+
+## Analyse exploratoire de phase 03
+
+```bash
+.venv/bin/python -m scripts.analysis.phase03
+.venv/bin/python -m scripts.analysis.phase03 --replay-from reports/phase03/20261213T165031751961Z
+.venv/bin/python -m scripts.audit.check_phase03 --run reports/phase03/20261213T165031751961Z --replay reports/phase03/20261213T165251982048Z
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+La première commande crée un nouveau dossier horodaté sans téléchargement, avec un catalogue ouvert en lecture seule. La seconde compare les dépendances et toutes les empreintes des sorties au lot indiqué ; adapter les chemins au lot à reproduire. La troisième confronte les nouveaux calculs à SQL/NumPy et conserve un reçu dans `reports/phase03/validation/`. Une dépendance ou un code différent impose une nouvelle analyse, sans écrasement de l’ancienne. La reproductibilité bit à bit est vérifiée dans le même environnement local, dont les versions sont conservées dans le dossier de validation.
+
+Les rapports HTML, CSV et figures PNG/SVG restent locaux et exclus de Git. Les tableaux détaillés sont destinés à une interrogation bornée ; préférer le [rapport visuel](../reports/phase03/20261213T165031751961Z/index.html), le [rapport de clôture](handover/PHASE_03_COMPLETION_REPORT.md) et les [réserves](handover/PHASE_03_REMAINING.md) pour reprendre les travaux.

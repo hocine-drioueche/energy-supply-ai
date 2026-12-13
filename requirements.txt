@@ -1,4 +1,4 @@
-# Ingestion et contrôle des premiers lots de phase 02, Python 3.12
+# Ingestion et analyses locales des phases 02 et 03, Python 3.12
 duckdb==2.0.1
 numpy==2.5.5
 openpyxl==3.1.5
@@ -6,3 +6,5 @@ pyarrow==26.0.1
 python-calamine==0.10.0
 requests==2.34.2
 pandas==3.1.2
+# Figures exploratoires locales, sans service externe
+matplotlib==3.11.2
