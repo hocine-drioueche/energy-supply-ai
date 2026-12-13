@@ -1,4 +1,4 @@
-# Ingestion et analyses locales des phases 02 et 03, Python 3.12
+# Ingestion, analyses et modélisation locales des phases 02 à 04, Python 3.12
 duckdb==2.0.1
 numpy==2.5.5
 openpyxl==3.1.5
@@ -8,3 +8,8 @@ requests==2.34.2
 pandas==3.1.2
 # Figures exploratoires locales, sans service externe
 matplotlib==3.11.2
+# Modélisation déterministe locale, phase 04
+scikit-learn==1.10.0
+lightgbm==4.7.0
+scipy==1.18.1
+threadpoolctl==3.8.0

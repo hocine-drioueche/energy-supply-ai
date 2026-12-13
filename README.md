@@ -31,9 +31,16 @@ Les sources, licences, hypothèses et limites seront documentées.
 
 ## État du projet
 
-En cours de développement.
+La phase 04 est livrée en recherche rétrospective : six choix de modèles, trois horizons, intervalles, surveillance et réentraînement contrôlé. Les 72 tests passent et le rejeu est identique. Les intervalles sous-couvrent et aucun modèle n’est promu. La phase 05 n’est pas engagée.
 
-Les phases 00 et 01 sont terminées. La phase 02 est livrée techniquement avec réserves documentées : 47 vues DuckDB couvrent les quinze familles de sources, avec séries qualifiées et archives préparatoires séparées. La recette confirme l’intégrité des 115 bruts initiaux, le rejeu et 40 tests réussis. [Rapport de clôture](docs/handover/PHASE_02_COMPLETION_REPORT.md) · [Catalogue local et reproduction](docs/handover/PHASE_02_STATE.md) · [Réserves d’exploitation](docs/handover/PHASE_02_REMAINING.md). La phase 03 est également livrée techniquement : 32 tables, dix figures exportables et un rapport visuel local, avec 53 tests réussis et rejeu identique. [Clôture de phase 03](docs/handover/PHASE_03_COMPLETION_REPORT.md) · [Rapport visuel local](reports/phase03/20261213T165031751961Z/index.html) · [Préparation de phase 04](docs/handover/PHASE_04_PREPARATION.md). La phase 04 n’est pas engagée.
+| Phase | Livraison et preuves |
+|---|---|
+| 00–01 | Initialisation, cadrage et audits terminés. |
+| 02 | 47 vues DuckDB, quinze familles de sources. [Clôture et réserves](docs/handover/PHASE_02_COMPLETION_REPORT.md) |
+| 03 | 32 tables, dix figures et analyse exploratoire. [Clôture et réserves](docs/handover/PHASE_03_COMPLETION_REPORT.md) |
+| 04 | Modèles, intervalles, huit figures et recette indépendante. [Clôture et réserves](docs/handover/PHASE_04_COMPLETION_REPORT.md) |
+
+Reprendre par [l’état du projet](docs/handover/PROJECT_STATE.md) et la [procédure hors ligne](docs/08_data_workflow.md). Le [rapport visuel de phase 04](reports/phase04/20261213T171851501627Z/index.html), les données et les modèles sont conservés localement et exclus de Git.
 
 ## Auteur
 

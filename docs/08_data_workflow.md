@@ -36,3 +36,32 @@ Pour explorer le staging, rechercher d’abord la source, la feuille ou le docum
 La première commande crée un nouveau dossier horodaté sans téléchargement, avec un catalogue ouvert en lecture seule. La seconde compare les dépendances et toutes les empreintes des sorties au lot indiqué ; adapter les chemins au lot à reproduire. La troisième confronte les nouveaux calculs à SQL/NumPy et conserve un reçu dans `reports/phase03/validation/`. Une dépendance ou un code différent impose une nouvelle analyse, sans écrasement de l’ancienne. La reproductibilité bit à bit est vérifiée dans le même environnement local, dont les versions sont conservées dans le dossier de validation.
 
 Les rapports HTML, CSV et figures PNG/SVG restent locaux et exclus de Git. Les tableaux détaillés sont destinés à une interrogation bornée ; préférer le [rapport visuel](../reports/phase03/20261213T165031751961Z/index.html), le [rapport de clôture](handover/PHASE_03_COMPLETION_REPORT.md) et les [réserves](handover/PHASE_03_REMAINING.md) pour reprendre les travaux.
+
+## Modélisation de phase 04
+
+```bash
+.venv/bin/python -m scripts.forecasting.run_phase04
+.venv/bin/python -m scripts.forecasting.run_phase04 --replay-from reports/phase04/20261213T171851501627Z
+.venv/bin/python -m scripts.audit.check_phase04 --run reports/phase04/20261213T171851501627Z --replay reports/phase04/20261213T172014006544Z
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Chaque construction crée un nouveau dossier horodaté sous `reports/phase04/`, sans téléchargement ni activation de vue. Le verrou de sélection est écrit avant calibrage/test. Les modèles et prétraitements sont sauvegardés en JSON et texte natif LightGBM, sans pickle. Le registre conserve références, modèles choisis et candidats de réentraînement séparés, avec empreintes et absence de promotion. Le rejeu contrôle code, entrées et totalité des sorties ; la recette compare notamment scores, dates et modèles rechargés. Les anciens audits ne sont pas répétés.
+
+L’inférence de recherche doit être demandée explicitement :
+
+```bash
+.venv/bin/python -m scripts.forecasting.predict --run reports/phase04/20261213T171851501627Z --target ne --horizon 1 --delivery-date 2025-03-30 --mode retrospective
+.venv/bin/python -m scripts.forecasting.predict --run reports/phase04/20261213T171851501627Z --target ne --horizon 1 --delivery-date 2025-03-30
+```
+
+La seconde commande utilise le mode opérationnel par défaut et retourne un statut de refus, sans prévision chiffrée, lorsque les disponibilités ne sont pas prouvées ou le modèle non promu. Un historique récent incomplet ou un calibrage postérieur à la décision provoquent également un refus. Le statut JSON doit être vérifié avant tout usage du résultat.
+
+Le réentraînement autonome conserve la recette du verrou de sélection :
+
+```bash
+.venv/bin/python -m scripts.forecasting.retrain --source-run reports/phase04/20261213T171851501627Z --calibration-start 2026-05-01 --calibration-end-exclusive 2026-11-01
+.venv/bin/python -m scripts.forecasting.predict --run reports/phase04/retraining/20261213T172320475381Z --target ne --horizon 1 --delivery-date 2026-11-02 --family retraining_candidate --mode retrospective
+```
+
+Adapter les chemins au lot à utiliser. Le candidat nécessite une évaluation future distincte ; il ne remplace aucun modèle évalué. Les sorties et modèles restent locaux et exclus de Git. [Clôture](handover/PHASE_04_COMPLETION_REPORT.md) · [Réserves](handover/PHASE_04_REMAINING.md)
