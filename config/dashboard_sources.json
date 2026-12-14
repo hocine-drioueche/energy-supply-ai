@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "03": {
+      "run": "reports/phase03/20261213T165031751961Z",
+      "manifest_sha256": "8ddff785244fe60ef4c397343655d99409082a5353933597e0ea8fbd99ce414d"
+    },
+    "04": {
+      "run": "reports/phase04/20261213T171851501627Z",
+      "manifest_sha256": "afe1e95aacf39d47569444a14f3be54f75071d751998c2a056c5de29f6b8b280"
+    },
+    "05": {
+      "run": "reports/phase05/20261213T174948681145Z",
+      "manifest_sha256": "eaff424590f437aeef070c77054611183887de9bd57af05af18726d9cb67355c"
+    },
+    "06": {
+      "run": "reports/phase06/20261214T132131283110Z",
+      "manifest_sha256": "fe3e6dd534ed8b8cb15b0edf4bcaa9f3203c9d60d200f3b386134d7433f5148c"
+    },
+    "07": {
+      "run": "reports/phase07/20261214T134310621773Z",
+      "manifest_sha256": "b952a2363cdb136f16c558a9897905b91428587ce1dee1a82328958d48537bd1"
+    }
+  }
+}
