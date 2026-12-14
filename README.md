@@ -31,7 +31,7 @@ Les sources, licences, hypothèses et limites seront documentées.
 
 ## État du projet
 
-La phase 05 est livrée en simulation : cinq contrats fictifs, quatre stratégies, 10 000 scénarios, risques de budget et stress tests. Les 92 tests passent et le rejeu est identique, y compris le classeur Excel. Aucune transaction réelle ; la phase 06 n’est pas engagée.
+Les phases 06 et 07 sont validées avec leurs réserves : production publiée CH, mix fournisseurs, 3,86 millions de lignes GO et scénarios fictifs pour la phase 07. Les 127 tests passent ; vingt tables, sept figures et un classeur Excel sont reproduits à l’identique. Le propriétaire a autorisé la publication des phases 06–07, puis le dashboard de phase 08 selon la feuille de route. Aucune transaction réelle.
 
 | Phase | Livraison et preuves |
 |---|---|
@@ -40,8 +40,10 @@ La phase 05 est livrée en simulation : cinq contrats fictifs, quatre stratégie
 | 03 | 32 tables, dix figures et analyse exploratoire. [Clôture et réserves](docs/handover/PHASE_03_COMPLETION_REPORT.md) |
 | 04 | Modèles rétrospectifs et intervalles non qualifiés opérationnellement. [Clôture et réserves](docs/handover/PHASE_04_COMPLETION_REPORT.md) |
 | 05 | Portefeuille fictif, VaR/ES de budget, huit figures et Excel. [Clôture et réserves](docs/handover/PHASE_05_COMPLETION_REPORT.md) |
+| 06 | Tarifs publics, factures et reprise simulées, huit figures et Excel. [Clôture et réserves](docs/handover/PHASE_06_COMPLETION_REPORT.md) |
+| 07 | Production, mix, garanties d’origine et transition fictive. [Clôture et réserves](docs/handover/PHASE_07_COMPLETION_REPORT.md) |
 
-Reprendre par [l’état du projet](docs/handover/PROJECT_STATE.md) et la [procédure hors ligne](docs/08_data_workflow.md). Le [rapport visuel de phase 05](reports/phase05/20261213T174948681145Z/index.html), le [classeur Excel](reports/phase05/20261213T174948681145Z/simulated_portfolio_risk.xlsx), les données et les modèles sont conservés localement et exclus de Git.
+Reprendre par [l’état du projet](docs/handover/PROJECT_STATE.md) et la [procédure hors ligne](docs/08_data_workflow.md). Le [rapport visuel de phase 07](reports/phase07/20261214T134310621773Z/index.html), le [classeur Excel](reports/phase07/20261214T134310621773Z/green_energy_simulations.xlsx), les rapports antérieurs, les données et les modèles sont conservés localement et exclus de Git.
 
 ## Auteur
 
