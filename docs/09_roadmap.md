@@ -17,3 +17,7 @@
 | 12 | Tests, documentation et livraison finale |
 
 Les phases 02 à 08 sont livrées et validées avec leurs réserves. Le 14 décembre 2026, le propriétaire autorise le commit/push de phase 08, puis la réalisation complète de la phase 09 « API et MCP ». La publication de phase 09 et le passage en phase 10 « RAG et agents IA » nécessitent une nouvelle validation. [Clôture de phase 08](handover/PHASE_08_COMPLETION_REPORT.md) · [Réserves de phase 08](handover/PHASE_08_REMAINING.md) · [État courant](handover/PROJECT_STATE.md)
+
+La phase 08 est publiée dans `3ca17e4` sur `origin/main`. La phase 09 est terminée techniquement : API locale et MCP stdio, 154 tests réussis et 67 artefacts identiques au rejeu. Sa [clôture technique](handover/PHASE_09_COMPLETION_REPORT.md) reste soumise au propriétaire avec ses [réserves](handover/PHASE_09_REMAINING.md). Aucun passage en phase 10 effectué.
+
+Le propriétaire valide ensuite la clôture et la publication de phase 09, ainsi que la réalisation complète de phase 10 « RAG et agents IA ». Publication de phase 10 et passage en phase 11 restent soumis à sa validation explicite.

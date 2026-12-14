@@ -18,3 +18,14 @@
 | Production OFEN publiée non qualifiée | L’horodatage cible ne prouve ni le réalisé ni la disponibilité. Les six filières conservent leurs libellés, les absences restent nulles et le signalement futur utilise le repère d’audit fixé au 09.12.2026. |
 | Précision et identité des GO | Décimaux (38,9) avec refus des formats ou précisions hors contrat. Identité technique par source/ligne, corrections signées et lignes identiques conservées. Pas d’identifiant de transaction individuelle inventé. |
 | Reprise et conservation | Archives complémentaires par contenu et version du transformateur, reçus immuables, blocs CSV de 25 000 lignes, activation transactionnelle des vues. Une nouvelle recette écrit un nouveau dossier horodaté. |
+
+## Compléments de phase 09
+
+| Décision | Motif et conséquence |
+|---|---|
+| Service commun REST/MCP | Réutiliser les vingt tables du contrat de phase 08 et les cinq manifestes épinglés. Aucune requête SQL ou lecture de chemin arbitraire ; filtres et populations explicités avant agrégation. |
+| API locale et MCP stdio | FastAPI 0.168.1 et FastMCP 4.2.9, versions directes épinglées ; HTTP lié à 127.0.0.1 et MCP au processus local. Pas d’OAuth ni d’authentification multiutilisateur revendiqués, aucun secret réutilisé. Télémétrie FastMCP et lecture automatique de .env désactivées. |
+| Bornes et erreurs publiques | Pages au plus de 500 lignes, corps de 16 Kio, exports complets au plus de 10 000 lignes ; exports vides refusés. Dates civiles ISO et paramètres supplémentaires refusés ; erreurs sans entrées brutes ni chemins absolus. |
+| Absences et calculs | Métriques de positions absentes si un nombre requis manque ; scores calculés sur les couples complets avec comptes explicites. Courts/longs séparés et couverture pondérée non plafonnée ; aucun report d’excédent GO entre trimestres. |
+| Journal local et rejeu | Appels métier ajoutés en fin de journal, UUID/temps UTC, preuves et comptes ; aucun corps refusé, filtre brut ou secret journalisé. Appel suspendu si le journal échoue. Résultats/exports déterministes comparés hors UUID/temps ; pas de garantie d’inviolabilité système. |
+| Validation des interfaces | Comparaison indépendante aux CSV canoniques, cellules d’export et calculs décimaux ; REST et MCP comparés, transport stdio et HTTP local réels testés. Aucun client LLM externe utilisé ; RAG et agents réservés à la phase 10. |

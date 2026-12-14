@@ -35,6 +35,8 @@ Les phases 06 et 07 sont validées avec leurs réserves : production publiée CH
 
 La phase 08 est validée avec ses réserves : huit vues locales Streamlit/Plotly, vingt tables, filtres et exports CSV/Excel. Les 138 tests passent et quarante exports sont identiques au rejeu. L’inspection visuelle dans un navigateur reste à effectuer. [Guide du dashboard](docs/12_dashboard.md) · [Clôture technique et preuves](docs/handover/PHASE_08_COMPLETION_REPORT.md). Lancement : `.venv/bin/python -m streamlit run app/dashboard.py`. Le propriétaire autorise sa publication puis la phase 09 API/MCP.
 
+La phase 08 est publiée dans `3ca17e4`. La phase 09 est validée avec réserves : API FastAPI locale, cinq outils et deux ressources MCP stdio, vingt tables en lecture seule et calculs sourcés. Les **154 tests** passent ; **67 artefacts** sont identiques au rejeu. Lancement REST : `.venv/bin/python -m app.api`. [Guide API/MCP](docs/13_api_mcp.md) · [Clôture technique et preuves](docs/handover/PHASE_09_COMPLETION_REPORT.md). Le propriétaire autorise sa publication et la réalisation de phase 10.
+
 | Phase | Livraison et preuves |
 |---|---|
 | 00–01 | Initialisation, cadrage et audits terminés. |
@@ -45,6 +47,7 @@ La phase 08 est validée avec ses réserves : huit vues locales Streamlit/Plotly
 | 06 | Tarifs publics, factures et reprise simulées, huit figures et Excel. [Clôture et réserves](docs/handover/PHASE_06_COMPLETION_REPORT.md) |
 | 07 | Production, mix, garanties d’origine et transition fictive. [Clôture et réserves](docs/handover/PHASE_07_COMPLETION_REPORT.md) |
 | 08 | Dashboard local et exports ; validé avec réserves. [Clôture technique et réserves](docs/handover/PHASE_08_COMPLETION_REPORT.md) |
+| 09 | API locale et MCP stdio ; validé avec réserves. [Clôture technique et réserves](docs/handover/PHASE_09_COMPLETION_REPORT.md) |
 
 Reprendre par [l’état du projet](docs/handover/PROJECT_STATE.md) et la [procédure hors ligne](docs/08_data_workflow.md). Le [rapport visuel de phase 07](reports/phase07/20261214T134310621773Z/index.html), le [classeur Excel](reports/phase07/20261214T134310621773Z/green_energy_simulations.xlsx), les rapports antérieurs, les données et les modèles sont conservés localement et exclus de Git.
 
