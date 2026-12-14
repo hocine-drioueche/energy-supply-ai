@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "distribution": "local_only",
+  "documents": [
+    {
+      "path": "docs/07_methodology.md",
+      "sha256": "2edf3c353544dbd5c4de1ed1443c8588fc7cbefa406f174968b4418853ea5372",
+      "domains": [
+        "edm",
+        "forecast",
+        "markets",
+        "operations",
+        "risk",
+        "tariffs",
+        "green"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/11_energy_business_glossary.md",
+      "sha256": "f6313abeaa745ff9b673b8253f9292791fd0d1172bf5afde60c1d2eb973b5501",
+      "domains": [
+        "edm",
+        "forecast",
+        "markets",
+        "operations",
+        "risk",
+        "tariffs",
+        "green"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/05_project_limitations.md",
+      "sha256": "fc9b630e5ab87feb3e9810ae0eafeb1279ac4342847819b4c342d23829022ff0",
+      "domains": [
+        "edm",
+        "forecast",
+        "markets",
+        "operations",
+        "risk",
+        "tariffs",
+        "green"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/handover/QUALITY_STANDARDS.md",
+      "sha256": "f9a71a64aa21406da4146905d99f8e75fae0a90e0117569fc99112b04c5fe237",
+      "domains": [
+        "edm",
+        "forecast",
+        "markets",
+        "operations",
+        "risk",
+        "tariffs",
+        "green"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/handover/PHASE_03_COMPLETION_REPORT.md",
+      "sha256": "0b8c959e9fa8fbb69eef14887e3d98e38d883b3da7ae2db7bd7dc87e05ea209e",
+      "domains": [
+        "edm",
+        "markets"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/handover/PHASE_04_REMAINING.md",
+      "sha256": "cbd86b89bc154e92d2b60b5d0aecd834b93d129e1bb58c9bc72e987ecb3690aa",
+      "domains": [
+        "forecast"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/handover/PHASE_05_COMPLETION_REPORT.md",
+      "sha256": "d423286037451edcdfd68b27a5080566dabd3b2ae0469ca1727c9f41ea415877",
+      "domains": [
+        "risk",
+        "operations"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/handover/PHASE_05_REMAINING.md",
+      "sha256": "000c448c0be020970a2118e9e0e55452e21826e64629a9a982298635577b041c",
+      "domains": [
+        "risk",
+        "operations"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/handover/PHASE_06_COMPLETION_REPORT.md",
+      "sha256": "6f516d19f0fbc61731873b7f8fc937ff97ae65f5a16ac4e258c9120b3680f54c",
+      "domains": [
+        "tariffs"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/handover/PHASE_06_REMAINING.md",
+      "sha256": "f02668ebb1562f31dbee3eaff4de541822149caf217c7ed2a4c44352482a0de4",
+      "domains": [
+        "tariffs"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/handover/PHASE_07_COMPLETION_REPORT.md",
+      "sha256": "209693619713e32bf9e8a2809c09ca1532e8146f2180357957107c45bfaccfed",
+      "domains": [
+        "green"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/handover/PHASE_07_REMAINING.md",
+      "sha256": "c129ffe3d661e9e10097616c8467a00b33a683e7d559397bd0da7e8ad3f2c2fa",
+      "domains": [
+        "green"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/knowledge/ofs/energy_indices.md",
+      "sha256": "e8aaab6478bc98e9efb1775c42efdb700555b465e8613fa69354a7d4ed7b143d",
+      "domains": [
+        "edm",
+        "markets",
+        "tariffs"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/knowledge/ofs/energy_weights_contributions.md",
+      "sha256": "2e0969860bc97065662bdde90278ea9e9e518a5fe4f17fcd8a99a63a997f979f",
+      "domains": [
+        "edm",
+        "markets",
+        "tariffs"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/knowledge/ofs/energy_average_prices.md",
+      "sha256": "bce96f5a327017abfdc0f138ff08cea9260ef5e462e7ed5ee0559a0c399187e9",
+      "domains": [
+        "edm",
+        "markets",
+        "tariffs"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/knowledge/ofs/methodological_rules.md",
+      "sha256": "873791f28d73a4e9ce1e0fe8e0ce2bdf8c6580c6aaf6006e0a805af3fb5787ef",
+      "domains": [
+        "edm",
+        "markets",
+        "tariffs"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/knowledge/ofs/energy_business_synthesis.md",
+      "sha256": "c004b3178cff54309c804df55987a4fabaa1ad021758a97e9e86c258a65ed6ca",
+      "domains": [
+        "edm",
+        "markets",
+        "tariffs"
+      ],
+      "scope": "Documentation du prototype ; limites sources conservées",
+      "index_allowed": true,
+      "remote_allowed": false
+    },
+    {
+      "path": "docs/knowledge/copilot_methods.md",
+      "sha256": "12265aded778fd1e1af4be5401ebee8da05258d8899792d3f5b1be253ce24e75",
+      "domains": [
+        "edm",
+        "forecast",
+        "markets",
+        "operations",
+        "risk",
+        "tariffs",
+        "green"
+      ],
+      "scope": "Méthodes générales originales ; aucun chiffre de portefeuille",
+      "index_allowed": true,
+      "remote_allowed": true
+    }
+  ]
+}

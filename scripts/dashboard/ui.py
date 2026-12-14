@@ -122,7 +122,7 @@ def overview(repo):
         ['M05 · Risques', 'Budget fictif et risques simulés', 'Portefeuille & risques'],
         ['M06 · Tarifs', 'Tarifs publics et factures fictives', 'Tarifs'],
         ['M07 · Énergie verte', 'Production publiée, mix déclaré, GO fictives', 'Énergie verte'],
-        ['M08 · Copilot', 'Prévu en phases 09–10 : API/MCP, RAG et agents IA', 'À venir'],
+        ['M08 · Copilot', 'Documentation locale, agents et outils MCP sourcés', 'Application Copilot dédiée'],
     ], columns=['Module', 'Périmètre', 'Vue']), hide_index=True, width='stretch')
     st.subheader('Demande électrique · Suisse')
     frame = repo.table('demand')
@@ -354,7 +354,7 @@ def main():
         st.divider()
         st.caption('Projet indépendant, sans affiliation officielle à Viteos. Huit modules · 69 exigences.')
         st.caption('Données historiques, prévisions rétrospectives et simulations. Aucun accès aux systèmes internes.')
-        st.caption('Copilot : prévu en phases 09–10.')
+        st.caption('Copilot local disponible dans l’application dédiée.')
     st.caption('PHASE 08 · CONSULTATION LOCALE · AUCUNE TRANSACTION RÉELLE')
     try:
         repo = Repository()

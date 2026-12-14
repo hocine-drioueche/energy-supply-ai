@@ -37,6 +37,8 @@ La phase 08 est validée avec ses réserves : huit vues locales Streamlit/Plotly
 
 La phase 08 est publiée dans `3ca17e4`. La phase 09 est validée avec réserves : API FastAPI locale, cinq outils et deux ressources MCP stdio, vingt tables en lecture seule et calculs sourcés. Les **154 tests** passent ; **67 artefacts** sont identiques au rejeu. Lancement REST : `.venv/bin/python -m app.api`. [Guide API/MCP](docs/13_api_mcp.md) · [Clôture technique et preuves](docs/handover/PHASE_09_COMPLETION_REPORT.md). Le propriétaire autorise sa publication et la réalisation de phase 10.
 
+La phase 09 est publiée dans `1e66893`. La phase 10 est validée avec réserves : corpus local de dix-huit documents, sept spécialistes LangGraph, outils MCP et rapports sourcés. Les **175 tests** passent ; les 43 contrats évalués sont vérifiés, avec document cible dans les trois premiers résultats pour 8/10 questions mesurées. OpenAI est optionnel et non promu ; les essais réels aboutis et le dernier besoin de clarification sont conservés. [Guide du copilot](docs/14_copilot.md) · [Clôture technique et réserves](docs/handover/PHASE_10_COMPLETION_REPORT.md). Lancement : `.venv/bin/python -m streamlit run app/copilot.py --server.port 8502`.
+
 | Phase | Livraison et preuves |
 |---|---|
 | 00–01 | Initialisation, cadrage et audits terminés. |
@@ -48,6 +50,7 @@ La phase 08 est publiée dans `3ca17e4`. La phase 09 est validée avec réserves
 | 07 | Production, mix, garanties d’origine et transition fictive. [Clôture et réserves](docs/handover/PHASE_07_COMPLETION_REPORT.md) |
 | 08 | Dashboard local et exports ; validé avec réserves. [Clôture technique et réserves](docs/handover/PHASE_08_COMPLETION_REPORT.md) |
 | 09 | API locale et MCP stdio ; validé avec réserves. [Clôture technique et réserves](docs/handover/PHASE_09_COMPLETION_REPORT.md) |
+| 10 | Copilot local, RAG et spécialistes ; validé avec réserves. [Clôture technique et réserves](docs/handover/PHASE_10_COMPLETION_REPORT.md) |
 
 Reprendre par [l’état du projet](docs/handover/PROJECT_STATE.md) et la [procédure hors ligne](docs/08_data_workflow.md). Le [rapport visuel de phase 07](reports/phase07/20261214T134310621773Z/index.html), le [classeur Excel](reports/phase07/20261214T134310621773Z/green_energy_simulations.xlsx), les rapports antérieurs, les données et les modèles sont conservés localement et exclus de Git.
 

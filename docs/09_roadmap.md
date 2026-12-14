@@ -21,3 +21,7 @@ Les phases 02 à 08 sont livrées et validées avec leurs réserves. Le 14 déce
 La phase 08 est publiée dans `3ca17e4` sur `origin/main`. La phase 09 est terminée techniquement : API locale et MCP stdio, 154 tests réussis et 67 artefacts identiques au rejeu. Sa [clôture technique](handover/PHASE_09_COMPLETION_REPORT.md) reste soumise au propriétaire avec ses [réserves](handover/PHASE_09_REMAINING.md). Aucun passage en phase 10 effectué.
 
 Le propriétaire valide ensuite la clôture et la publication de phase 09, ainsi que la réalisation complète de phase 10 « RAG et agents IA ». Publication de phase 10 et passage en phase 11 restent soumis à sa validation explicite.
+
+La phase 09 est publiée dans `1e66893`. La phase 10 est terminée techniquement : copilot local, dix-huit documents, sept spécialistes, 175 tests et 96 artefacts locaux identiques au rejeu. Sa [clôture](handover/PHASE_10_COMPLETION_REPORT.md) est soumise au propriétaire avec ses [réserves](handover/PHASE_10_REMAINING.md), notamment la recherche documentaire à 8/10 et la variabilité du mode OpenAI non promu. Aucun passage en phase 11 effectué.
+
+Le propriétaire valide ensuite la phase 10 avec ses réserves, son commit/push et la réalisation complète de phase 11 « MLOps, DevOps et Kubernetes ». Publication de phase 11 et passage en phase 12 nécessitent une nouvelle validation.

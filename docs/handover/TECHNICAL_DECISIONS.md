@@ -29,3 +29,15 @@
 | Absences et calculs | Métriques de positions absentes si un nombre requis manque ; scores calculés sur les couples complets avec comptes explicites. Courts/longs séparés et couverture pondérée non plafonnée ; aucun report d’excédent GO entre trimestres. |
 | Journal local et rejeu | Appels métier ajoutés en fin de journal, UUID/temps UTC, preuves et comptes ; aucun corps refusé, filtre brut ou secret journalisé. Appel suspendu si le journal échoue. Résultats/exports déterministes comparés hors UUID/temps ; pas de garantie d’inviolabilité système. |
 | Validation des interfaces | Comparaison indépendante aux CSV canoniques, cellules d’export et calculs décimaux ; REST et MCP comparés, transport stdio et HTTP local réels testés. Aucun client LLM externe utilisé ; RAG et agents réservés à la phase 10. |
+
+## Compléments de phase 10
+
+| Décision | Motif et conséquence |
+|---|---|
+| Corpus fermé et index local | Dix-huit documents épinglés, 98 segments avec lignes/empreintes et TF-IDF local. Questions d’évaluation, refus d’indexation et Investing exclus ; aucune base vectorielle ou embedding distant. |
+| Spécialistes LangGraph | Sept nœuds de domaine, un spécialiste par demande, graphe acyclique borné et sans mémoire persistante. Données via client MCP et fonctions de phase 09, sans SQL ou calcul LLM. |
+| Routage et périmètre | Paramètres requis sans valeur implicite ; dates/périmètres explicites reconnus localement ne peuvent pas être modifiés ou omis par le plan OpenAI. Demandes en temps réel, consommation interne Viteos, secrets et actions sensibles refusées. |
+| OpenAI optionnel | SDK 3.69.0, modèle gpt-6-luna vérifié dans la documentation officielle. Deux appels au maximum, sorties structurées, pas de nouvelles tentatives automatiques. Seule sa clé est utilisée ; aucun appel Anthropic. Activation explicite par l’opérateur ou l’utilisateur local. |
+| RAG vérifié et transfert limité | Seul le document original copilot_methods.md, sans chiffres de portefeuille, est autorisé à accompagner la question distante. Citations exactes de segments connus, au plus deux, de 20 à 1 200 caractères ; aucun tableau ou rapport métier transmis. Les extraits et résultats chiffrés sont composés localement. |
+| Traçabilité sans question brute | UUID partagé entre étapes, horodatage UTC, mode, corpus et identifiant de l’appel MCP. Pas de stockage automatique des questions ou de télémétrie LangSmith ; échec du journal suspendant l’appel. |
+| Rejeu et validation LLM séparés | Rejeu du mode local, code/sources/versions identiques ; UUID, temps et réponses LLM exclus. Essais distants concluants puis clarification conservée après renforcement final : aucune promotion du mode LLM ni succès général inféré. |
