@@ -1,0 +1,28 @@
+name: Quality
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MLFLOW_DISABLE_TELEMETRY: 'true'
+      MLFLOW_DISABLE_AGENT_HINT: 'true'
+      DVC_NO_ANALYTICS: 'true'
+      DO_NOT_TRACK: '1'
+      LANGSMITH_TRACING: 'false'
+      LANGCHAIN_TRACING_V2: 'false'
+      FASTMCP_CHECK_FOR_UPDATES: 'off'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements.lock -r requirements-dev.txt
+      - run: .venv/bin/python -m pip check
+      - run: .venv/bin/python -m ruff check app/api.py app/copilot_api.py scripts/operations scripts/audit/check_phase11.py scripts/audit/check_phase11_deployment.py tests/test_phase11_operations.py tests/conftest.py
+      - run: .venv/bin/python -m pytest -q -m 'not local_data'

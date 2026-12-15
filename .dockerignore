@@ -1,0 +1,9 @@
+# Les constructions utilisent le contexte fermé de scripts.operations.delivery.
+**
+!Dockerfile
+!requirements.txt
+!requirements.lock
+!app/
+!app/**/*.py
+!scripts/
+!scripts/**/*.py

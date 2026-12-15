@@ -51,6 +51,7 @@ La phase 09 est publiée dans `1e66893`. La phase 10 est validée avec réserves
 | 08 | Dashboard local et exports ; validé avec réserves. [Clôture technique et réserves](docs/handover/PHASE_08_COMPLETION_REPORT.md) |
 | 09 | API locale et MCP stdio ; validé avec réserves. [Clôture technique et réserves](docs/handover/PHASE_09_COMPLETION_REPORT.md) |
 | 10 | Copilot local, RAG et spécialistes ; validé avec réserves. [Clôture technique et réserves](docs/handover/PHASE_10_COMPLETION_REPORT.md) |
+| 11 | MLflow/DVC locaux, surveillance et livraison Docker/Kubernetes ; 190 tests, trente artefacts identiques au rejeu. [Clôture validée avec réserves](docs/handover/PHASE_11_COMPLETION_REPORT.md) · [Exploitation](docs/15_operations.md) |
 
 Reprendre par [l’état du projet](docs/handover/PROJECT_STATE.md) et la [procédure hors ligne](docs/08_data_workflow.md). Le [rapport visuel de phase 07](reports/phase07/20261214T134310621773Z/index.html), le [classeur Excel](reports/phase07/20261214T134310621773Z/green_energy_simulations.xlsx), les rapports antérieurs, les données et les modèles sont conservés localement et exclus de Git.
 

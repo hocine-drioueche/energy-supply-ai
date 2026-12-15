@@ -25,3 +25,7 @@ uvicorn==0.57.0
 # Copilot local et planification structurée optionnelle, phase 10
 openai==3.69.0
 langgraph==1.3.3
+# Registre et versionnement strictement locaux, phase 11
+mlflow-skinny==3.18.1
+dvc==3.67.1
+PyYAML==6.0.5

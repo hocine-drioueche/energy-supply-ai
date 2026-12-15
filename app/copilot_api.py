@@ -8,9 +8,9 @@ from scripts.copilot.engine import Copilot
 from scripts.copilot.planning import Question
 
 
-def create_app(engine=None, *, enable_openai=False):
+def create_app(engine=None, *, enable_openai=False, guard_options=None):
     engine = engine or Copilot()
-    app = create_business_app(engine.service)
+    app = create_business_app(engine.service, guard_options=guard_options)
     app.title = 'EnergySupply AI — API et copilot locaux'
     app.version = '1.1.0'
 

@@ -1,5 +1,6 @@
 """API REST locale de phase 09 ; lancer avec .venv/bin/python -m app.api."""
 import re
+from ipaddress import ip_address, ip_network
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -31,8 +32,10 @@ def rejection(service, code):
 
 class LocalGuard:
     """Hôtes locaux, refus des origines distantes et corps borné avant validation."""
-    def __init__(self, app, service):
+    def __init__(self, app, service, client_cidrs=(), internal_hosts=()):
         self.app, self.service = app, service
+        self.client_networks = tuple(ip_network(value, strict=True) for value in client_cidrs)
+        self.internal_hosts = frozenset(internal_hosts)
 
     async def __call__(self, scope, receive, send):
         if scope['type'] != 'http':
@@ -45,6 +48,13 @@ class LocalGuard:
         allowed = (peer in ('127.0.0.1', '::1') and len(hosts) == 1 and
                    re.fullmatch(r'(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?', hosts[0]) and
                    (not origins or origins == [f'http://{hosts[0]}']))
+        # Activation explicite uniquement dans le runtime isolé de phase 11.
+        try:
+            internal_peer = any(ip_address(peer) in network for network in self.client_networks)
+        except ValueError:
+            internal_peer = False
+        allowed = allowed or (internal_peer and len(hosts) == 1 and not origins
+                              and hosts[0] in self.internal_hosts)
         if not allowed:
             await rejection(self.service, 'local_access_only')(scope, receive, send)
             return
@@ -81,13 +91,13 @@ class LocalGuard:
         await self.app(scope, replay, protected_send)
 
 
-def create_app(service=None):
+def create_app(service=None, *, guard_options=None):
     service = service or EnergyService()
     app = FastAPI(title='EnergySupply AI — API locale', version='1.0.0',
                   description='Prototype indépendant, lecture seule. Portefeuille 2025 et GO 2027 fictifs.',
                   docs_url=None, redoc_url=None)
     app.state.energy_service = service
-    app.add_middleware(LocalGuard, service=service)
+    app.add_middleware(LocalGuard, service=service, **(guard_options or {}))
 
     @app.exception_handler(ServiceError)
     async def service_error(request: Request, error: ServiceError):

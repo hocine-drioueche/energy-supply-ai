@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "bundle_id": "2120995a389abe0b00144574ecd2f0341cc5d249d5ca7938a22016041fa2140a",
+  "files": 45,
+  "distribution": "local_only",
+  "promotion_allowed": false,
+  "dvc_pointer": {
+    "outs": [
+      {
+        "hash": "md5",
+        "md5": "a77cc107499e017db4c270de764b91a6.dir",
+        "nfiles": 46,
+        "path": "snapshot",
+        "size": 4127217
+      }
+    ]
+  }
+}

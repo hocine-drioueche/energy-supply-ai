@@ -41,3 +41,15 @@
 | RAG vérifié et transfert limité | Seul le document original copilot_methods.md, sans chiffres de portefeuille, est autorisé à accompagner la question distante. Citations exactes de segments connus, au plus deux, de 20 à 1 200 caractères ; aucun tableau ou rapport métier transmis. Les extraits et résultats chiffrés sont composés localement. |
 | Traçabilité sans question brute | UUID partagé entre étapes, horodatage UTC, mode, corpus et identifiant de l’appel MCP. Pas de stockage automatique des questions ou de télémétrie LangSmith ; échec du journal suspendant l’appel. |
 | Rejeu et validation LLM séparés | Rejeu du mode local, code/sources/versions identiques ; UUID, temps et réponses LLM exclus. Essais distants concluants puis clarification conservée après renforcement final : aucune promotion du mode LLM ni succès général inféré. |
+
+## Compléments de phase 11
+
+| Décision | Motif et conséquence |
+|---|---|
+| Paquet fermé et local | Quarante-cinq fichiers sélectionnés par contrats, SHA-256 externe du manifeste, refus des ajouts et liens ; groupe propriétaire lisible explicitement dans le conteneur. Aucun brut, secret ou Investing transféré. |
+| DVC sans remote | Dépôt autonome `--no-scm`, cache copie, première copie conservée et restauration réelle. Petit identifiant/pointeur dans Git, octets et caches locaux ; aucun stockage distant provisionné. |
+| MLflow sans promotion | SQLite et artefacts locaux ; 24 versions JSON importées sans exécution, paramètres courts et métriques du test des seules versions gelées. Empreinte interne du modèle distincte du fichier enveloppe ; aucun alias ni réentraînement automatique. |
+| Vie et disponibilité séparées | `/livez` conserve le diagnostic du processus si le paquet ou le journal de contrôle échoue ; autres appels soumis à intégrité et écriture. Journaux sous verrou interprocessus, segments bornés et archives conservées ; compteurs HTTP sans texte brut. |
+| Livraison isolée | Image Python 3.12 par digest, UID 10001, contexte fermé sans données, racine et paquet en lecture seule ; état séparé. Variante officielle slim exécutée après échec de la base Bookworm préexistante. |
+| Kubernetes local uniquement | Profil et kubeconfig dédiés, Calico, service ClusterIP et PVC ; paramètres explicites CIDR/hôtes internes sans Origin. Redémarrage, persistance, refus réseau et Pod Security vérifiés ; pas d’authentification multiutilisateur ou de déploiement distant revendiqué. |
+| CI et recette distinctes | 142 tests dans une copie sans données privées, 48 tests locaux conservés dans la suite complète ; pas de clé, livraison ni publication automatique. Trente résultats déterministes identiques au rejeu ; SQLite, UUID, temps et couches d’image exclus. |
