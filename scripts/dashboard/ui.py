@@ -1,6 +1,5 @@
 """Vues du dashboard métier local, sans transaction ni outil externe."""
 from datetime import date
-import json
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -170,7 +169,8 @@ def forecasts(repo):
         return
     selected = select(base, date_column='delivery_date', start=dates[0], end=dates[1])
     if selected.empty:
-        st.info('Aucune observation pour cette sélection.'); return
+        st.info('Aucune observation pour cette sélection.')
+        return
     scores = forecast_scores(selected)
     metrics([('MAE de la sélection', scores['mae_mwh'], 'MWh'), ('Biais prévision − observé', scores['bias_mwh'], 'MWh'),
              ('Couverture intervalle nominal 90 %', 100 * scores['empirical_coverage'], '%')])
@@ -225,7 +225,8 @@ def short_term(repo):
         return
     selected = select(base, date_column='date', start=dates[0], end=dates[1])
     if selected.empty:
-        st.info('Aucune position pour cette sélection.'); return
+        st.info('Aucune position pour cette sélection.')
+        return
     totals = position_totals(selected)
     metrics([('Besoin fictif', totals['demand_mwh'], 'MWh'), ('Besoin résiduel brut à l’achat', totals['short_mwh'], 'MWh'),
              ('Excédent brut', totals['long_mwh'], 'MWh'), ('Couverture pondérée', totals['coverage_pct'], '%')])
@@ -342,7 +343,7 @@ def green(repo):
 def main():
     st.set_page_config(page_title='EnergySupply AI · Dashboard', page_icon='⚡', layout='wide')
     st.markdown('''<style>
-      .block-container {padding-top:2rem; max-width:1420px;}
+      .block-container {padding-top:4rem; max-width:1420px;}
       h1 {letter-spacing:-0.035em;} h2,h3 {letter-spacing:-0.02em;}
       [data-testid="stMetric"] {background:white; border:1px solid #DDE6EB; border-radius:12px; padding:16px;}
       [data-testid="stSidebar"] {border-right:1px solid #DDE6EB;}
@@ -355,7 +356,7 @@ def main():
         st.caption('Projet indépendant, sans affiliation officielle à Viteos. Huit modules · 69 exigences.')
         st.caption('Données historiques, prévisions rétrospectives et simulations. Aucun accès aux systèmes internes.')
         st.caption('Copilot local disponible dans l’application dédiée.')
-    st.caption('PHASE 08 · CONSULTATION LOCALE · AUCUNE TRANSACTION RÉELLE')
+    st.caption('CONSULTATION LOCALE · DONNÉES PUBLIQUES ET SIMULATIONS · AUCUNE TRANSACTION RÉELLE')
     try:
         repo = Repository()
         view = dict(zip(PAGES, [overview, data_quality, forecasts, markets, short_term, portfolio, tariffs, green]))[page]

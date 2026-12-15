@@ -1,0 +1,1074 @@
+{
+  "schema_version": 1,
+  "modules": 8,
+  "requirements": [
+    {
+      "id": "EDM-01",
+      "module": "M01",
+      "title": "Collecter les données historiques",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/ingestion/build_catalog.py",
+        "scripts/ingestion/build_source_staging.py"
+      ],
+      "tests": [
+        "tests/test_phase02_ingestion.py",
+        "tests/test_phase02_completion.py"
+      ],
+      "evidence": "phase02",
+      "limits": "Données publiques versionnées ; actualisations explicites, sans accès EDM interne ni ordonnanceur distant."
+    },
+    {
+      "id": "EDM-02",
+      "module": "M01",
+      "title": "Automatiser la récupération par API",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/ingestion/build_catalog.py",
+        "scripts/ingestion/build_source_staging.py"
+      ],
+      "tests": [
+        "tests/test_phase02_ingestion.py",
+        "tests/test_phase02_completion.py"
+      ],
+      "evidence": "phase02",
+      "limits": "Collectes API explicites et réceptions archivées ; pas d’ordonnanceur de production ni accès aux systèmes internes."
+    },
+    {
+      "id": "EDM-03",
+      "module": "M01",
+      "title": "Harmoniser les unités de mesure",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/ingestion/build_catalog.py",
+        "scripts/ingestion/build_source_staging.py"
+      ],
+      "tests": [
+        "tests/test_phase02_ingestion.py",
+        "tests/test_phase02_completion.py"
+      ],
+      "evidence": "phase02",
+      "limits": "Données publiques versionnées ; actualisations explicites, sans accès EDM interne ni ordonnanceur distant."
+    },
+    {
+      "id": "EDM-04",
+      "module": "M01",
+      "title": "Harmoniser les dates et fuseaux horaires",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/ingestion/build_catalog.py",
+        "scripts/ingestion/build_source_staging.py"
+      ],
+      "tests": [
+        "tests/test_phase02_ingestion.py",
+        "tests/test_phase02_completion.py"
+      ],
+      "evidence": "phase02",
+      "limits": "Données publiques versionnées ; actualisations explicites, sans accès EDM interne ni ordonnanceur distant."
+    },
+    {
+      "id": "EDM-05",
+      "module": "M01",
+      "title": "Détecter les valeurs manquantes",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/ingestion/build_catalog.py",
+        "scripts/ingestion/build_source_staging.py"
+      ],
+      "tests": [
+        "tests/test_phase02_ingestion.py",
+        "tests/test_phase02_completion.py"
+      ],
+      "evidence": "phase02",
+      "limits": "Données publiques versionnées ; actualisations explicites, sans accès EDM interne ni ordonnanceur distant."
+    },
+    {
+      "id": "EDM-06",
+      "module": "M01",
+      "title": "Détecter les anomalies et doublons",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/ingestion/build_catalog.py",
+        "scripts/ingestion/build_source_staging.py"
+      ],
+      "tests": [
+        "tests/test_phase02_ingestion.py",
+        "tests/test_phase02_completion.py"
+      ],
+      "evidence": "phase02",
+      "limits": "Données publiques versionnées ; actualisations explicites, sans accès EDM interne ni ordonnanceur distant."
+    },
+    {
+      "id": "EDM-07",
+      "module": "M01",
+      "title": "Historiser les données",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/ingestion/build_catalog.py",
+        "scripts/ingestion/build_source_staging.py"
+      ],
+      "tests": [
+        "tests/test_phase02_ingestion.py",
+        "tests/test_phase02_completion.py"
+      ],
+      "evidence": "phase02",
+      "limits": "Données publiques versionnées ; actualisations explicites, sans accès EDM interne ni ordonnanceur distant."
+    },
+    {
+      "id": "EDM-08",
+      "module": "M01",
+      "title": "Produire des rapports de qualité",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/ingestion/build_catalog.py",
+        "scripts/ingestion/build_source_staging.py"
+      ],
+      "tests": [
+        "tests/test_phase02_ingestion.py",
+        "tests/test_phase02_completion.py"
+      ],
+      "evidence": "phase02",
+      "limits": "Données publiques versionnées ; actualisations explicites, sans accès EDM interne ni ordonnanceur distant."
+    },
+    {
+      "id": "EDM-09",
+      "module": "M01",
+      "title": "Assurer la traçabilité des sources",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/ingestion/build_catalog.py",
+        "scripts/ingestion/build_source_staging.py"
+      ],
+      "tests": [
+        "tests/test_phase02_ingestion.py",
+        "tests/test_phase02_completion.py"
+      ],
+      "evidence": "phase02",
+      "limits": "Données publiques versionnées ; actualisations explicites, sans accès EDM interne ni ordonnanceur distant."
+    },
+    {
+      "id": "FOR-01",
+      "module": "M02",
+      "title": "Prévision de consommation électrique",
+      "status": "retrospective_only",
+      "implementation": [
+        "scripts/forecasting/pipeline.py",
+        "scripts/forecasting/predict.py"
+      ],
+      "tests": [
+        "tests/test_phase04_forecasting.py"
+      ],
+      "evidence": "phase04",
+      "limits": "Recherche rétrospective CH/NE ; disponibilité historique non prouvée, intervalles sous-couvrants, modèles non promus."
+    },
+    {
+      "id": "FOR-02",
+      "module": "M02",
+      "title": "Prévision du gaz selon les données disponibles",
+      "status": "conditional",
+      "implementation": [
+        "scripts/forecasting/pipeline.py",
+        "scripts/forecasting/predict.py"
+      ],
+      "tests": [
+        "tests/test_phase04_forecasting.py"
+      ],
+      "evidence": "phase04",
+      "limits": "Consommation finale de gaz non qualifiée ; les importations nettes ne sont pas rebaptisées consommation."
+    },
+    {
+      "id": "FOR-03",
+      "module": "M02",
+      "title": "Prévisions à différents horizons",
+      "status": "retrospective_only",
+      "implementation": [
+        "scripts/forecasting/pipeline.py",
+        "scripts/forecasting/predict.py"
+      ],
+      "tests": [
+        "tests/test_phase04_forecasting.py"
+      ],
+      "evidence": "phase04",
+      "limits": "Recherche rétrospective CH/NE ; disponibilité historique non prouvée, intervalles sous-couvrants, modèles non promus."
+    },
+    {
+      "id": "FOR-04",
+      "module": "M02",
+      "title": "Intégration des variables météorologiques",
+      "status": "retrospective_only",
+      "implementation": [
+        "scripts/forecasting/pipeline.py",
+        "scripts/forecasting/predict.py"
+      ],
+      "tests": [
+        "tests/test_phase04_forecasting.py"
+      ],
+      "evidence": "phase04",
+      "limits": "Recherche rétrospective CH/NE ; disponibilité historique non prouvée, intervalles sous-couvrants, modèles non promus."
+    },
+    {
+      "id": "FOR-05",
+      "module": "M02",
+      "title": "Analyse de la saisonnalité",
+      "status": "retrospective_only",
+      "implementation": [
+        "scripts/forecasting/pipeline.py",
+        "scripts/forecasting/predict.py"
+      ],
+      "tests": [
+        "tests/test_phase04_forecasting.py"
+      ],
+      "evidence": "phase04",
+      "limits": "Recherche rétrospective CH/NE ; disponibilité historique non prouvée, intervalles sous-couvrants, modèles non promus."
+    },
+    {
+      "id": "FOR-06",
+      "module": "M02",
+      "title": "Comparaison des modèles statistiques et ML",
+      "status": "retrospective_only",
+      "implementation": [
+        "scripts/forecasting/pipeline.py",
+        "scripts/forecasting/predict.py"
+      ],
+      "tests": [
+        "tests/test_phase04_forecasting.py"
+      ],
+      "evidence": "phase04",
+      "limits": "Recherche rétrospective CH/NE ; disponibilité historique non prouvée, intervalles sous-couvrants, modèles non promus."
+    },
+    {
+      "id": "FOR-07",
+      "module": "M02",
+      "title": "Intervalles de prévision",
+      "status": "retrospective_only",
+      "implementation": [
+        "scripts/forecasting/pipeline.py",
+        "scripts/forecasting/predict.py"
+      ],
+      "tests": [
+        "tests/test_phase04_forecasting.py"
+      ],
+      "evidence": "phase04",
+      "limits": "Recherche rétrospective CH/NE ; disponibilité historique non prouvée, intervalles sous-couvrants, modèles non promus."
+    },
+    {
+      "id": "FOR-08",
+      "module": "M02",
+      "title": "Backtesting temporel",
+      "status": "retrospective_only",
+      "implementation": [
+        "scripts/forecasting/pipeline.py",
+        "scripts/forecasting/predict.py"
+      ],
+      "tests": [
+        "tests/test_phase04_forecasting.py"
+      ],
+      "evidence": "phase04",
+      "limits": "Recherche rétrospective CH/NE ; disponibilité historique non prouvée, intervalles sous-couvrants, modèles non promus."
+    },
+    {
+      "id": "FOR-09",
+      "module": "M02",
+      "title": "Surveillance des performances",
+      "status": "retrospective_only",
+      "implementation": [
+        "scripts/forecasting/monitoring.py",
+        "scripts/forecasting/retrain.py",
+        "scripts/operations/registry.py"
+      ],
+      "tests": [
+        "tests/test_phase04_forecasting.py"
+      ],
+      "evidence": "phase04",
+      "limits": "Recherche rétrospective CH/NE ; disponibilité historique non prouvée, intervalles sous-couvrants, modèles non promus."
+    },
+    {
+      "id": "FOR-10",
+      "module": "M02",
+      "title": "Réentraînement contrôlé des modèles",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/forecasting/monitoring.py",
+        "scripts/forecasting/retrain.py",
+        "scripts/operations/registry.py"
+      ],
+      "tests": [
+        "tests/test_phase04_forecasting.py"
+      ],
+      "evidence": "phase04",
+      "limits": "Six candidats reproductibles avec recette gelée ; sans évaluation future, remplacement automatique ou promotion."
+    },
+    {
+      "id": "MKT-01",
+      "module": "M03",
+      "title": "Analyse des prix spot électriques disponibles",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/analysis/phase03.py",
+        "scripts/analysis/core.py"
+      ],
+      "tests": [
+        "tests/test_phase03_analysis.py"
+      ],
+      "evidence": "phase03",
+      "limits": "Historiques publics rétrospectifs ; calendriers, unités, disponibilité et droits conservés."
+    },
+    {
+      "id": "MKT-02",
+      "module": "M03",
+      "title": "Analyse des contrats futures TTF",
+      "status": "conditional",
+      "implementation": [
+        "scripts/analysis/phase03.py",
+        "scripts/analysis/core.py"
+      ],
+      "tests": [
+        "tests/test_phase03_analysis.py"
+      ],
+      "evidence": "phase03",
+      "limits": "Contrats futures TTF, maturités, unités et rollover non qualifiés. Investing en staging local ; aucun prix futures homogène promu."
+    },
+    {
+      "id": "MKT-03",
+      "module": "M03",
+      "title": "Analyse de la volatilité",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/analysis/phase03.py",
+        "scripts/analysis/core.py"
+      ],
+      "tests": [
+        "tests/test_phase03_analysis.py"
+      ],
+      "evidence": "phase03",
+      "limits": "Historiques publics rétrospectifs ; calendriers, unités, disponibilité et droits conservés."
+    },
+    {
+      "id": "MKT-04",
+      "module": "M03",
+      "title": "Analyse des taux de change",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/analysis/phase03.py",
+        "scripts/analysis/core.py"
+      ],
+      "tests": [
+        "tests/test_phase03_analysis.py"
+      ],
+      "evidence": "phase03",
+      "limits": "Historiques publics rétrospectifs ; calendriers, unités, disponibilité et droits conservés."
+    },
+    {
+      "id": "MKT-05",
+      "module": "M03",
+      "title": "Analyse des importations et exportations",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/analysis/phase03.py",
+        "scripts/analysis/core.py"
+      ],
+      "tests": [
+        "tests/test_phase03_analysis.py"
+      ],
+      "evidence": "phase03",
+      "limits": "Historiques publics rétrospectifs ; calendriers, unités, disponibilité et droits conservés."
+    },
+    {
+      "id": "MKT-06",
+      "module": "M03",
+      "title": "Suivi du stockage européen du gaz",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/analysis/phase03.py",
+        "scripts/analysis/core.py"
+      ],
+      "tests": [
+        "tests/test_phase03_analysis.py"
+      ],
+      "evidence": "phase03",
+      "limits": "Historiques publics rétrospectifs ; calendriers, unités, disponibilité et droits conservés."
+    },
+    {
+      "id": "MKT-07",
+      "module": "M03",
+      "title": "Analyse des facteurs météorologiques",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/analysis/phase03.py",
+        "scripts/analysis/core.py"
+      ],
+      "tests": [
+        "tests/test_phase03_analysis.py"
+      ],
+      "evidence": "phase03",
+      "limits": "Historiques publics rétrospectifs ; calendriers, unités, disponibilité et droits conservés."
+    },
+    {
+      "id": "MKT-08",
+      "module": "M03",
+      "title": "Détection des variations inhabituelles",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/analysis/phase03.py",
+        "scripts/analysis/core.py"
+      ],
+      "tests": [
+        "tests/test_phase03_analysis.py"
+      ],
+      "evidence": "phase03",
+      "limits": "Historiques publics rétrospectifs ; calendriers, unités, disponibilité et droits conservés."
+    },
+    {
+      "id": "OPS-01",
+      "module": "M04",
+      "title": "Prévision de la demande du lendemain",
+      "status": "retrospective_only",
+      "implementation": [
+        "scripts/portfolio/analysis.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Horizon un jour testé rétrospectivement ; demande de demain refusée en exploitation, fraîcheur et disponibilité non qualifiées."
+    },
+    {
+      "id": "OPS-02",
+      "module": "M04",
+      "title": "Comparaison des prévisions et observations",
+      "status": "retrospective_only",
+      "implementation": [
+        "scripts/portfolio/analysis.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Comparaisons historiques prévisions/observations ; aucune performance opérationnelle point-in-time démontrée."
+    },
+    {
+      "id": "OPS-03",
+      "module": "M04",
+      "title": "Calcul du besoin résiduel d'achat",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/analysis.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Portefeuille fictif 2025 ; aucune transaction ni service de piquet."
+    },
+    {
+      "id": "OPS-04",
+      "module": "M04",
+      "title": "Identification des positions longues et courtes",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/analysis.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Portefeuille fictif 2025 ; aucune transaction ni service de piquet."
+    },
+    {
+      "id": "OPS-05",
+      "module": "M04",
+      "title": "Simulation des ajustements d'approvisionnement",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/analysis.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Portefeuille fictif 2025 ; aucune transaction ni service de piquet."
+    },
+    {
+      "id": "OPS-06",
+      "module": "M04",
+      "title": "Alertes sur les écarts de consommation",
+      "status": "partial",
+      "implementation": [
+        "scripts/portfolio/analysis.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Signaux historiques disponibles ; pas de flux de consommation courant ni d’alerte opérationnelle qualifiée."
+    },
+    {
+      "id": "OPS-07",
+      "module": "M04",
+      "title": "Rapport opérationnel quotidien",
+      "status": "partial",
+      "implementation": [
+        "scripts/portfolio/analysis.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Positions quotidiennes fictives et exports disponibles ; pas de rapport opérationnel quotidien automatisé sur demande réelle."
+    },
+    {
+      "id": "OPS-08",
+      "module": "M04",
+      "title": "Simulation d'incidents et procédures de diagnostic",
+      "status": "partial",
+      "implementation": [
+        "scripts/operations/runtime.py",
+        "scripts/operations/journal.py"
+      ],
+      "tests": [
+        "tests/test_phase11_operations.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Diagnostics de preuves, journaux et reprise testés ; guide d’incident local, sans simulation complète d’un service de piquet métier."
+    },
+    {
+      "id": "RSK-01",
+      "module": "M05",
+      "title": "Construction d'un portefeuille fictif",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/risk.py",
+        "scripts/portfolio/scenarios.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Contrats et volumes simulés ; VaR/ES de dépassement de budget, sans recommandation automatique."
+    },
+    {
+      "id": "RSK-02",
+      "module": "M05",
+      "title": "Calcul du coût moyen pondéré",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/risk.py",
+        "scripts/portfolio/scenarios.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Contrats et volumes simulés ; VaR/ES de dépassement de budget, sans recommandation automatique."
+    },
+    {
+      "id": "RSK-03",
+      "module": "M05",
+      "title": "Calcul du taux de couverture",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/risk.py",
+        "scripts/portfolio/scenarios.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Contrats et volumes simulés ; VaR/ES de dépassement de budget, sans recommandation automatique."
+    },
+    {
+      "id": "RSK-04",
+      "module": "M05",
+      "title": "Calcul des positions ouvertes",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/risk.py",
+        "scripts/portfolio/scenarios.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Contrats et volumes simulés ; VaR/ES de dépassement de budget, sans recommandation automatique."
+    },
+    {
+      "id": "RSK-05",
+      "module": "M05",
+      "title": "Analyse du risque de prix",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/risk.py",
+        "scripts/portfolio/scenarios.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Contrats et volumes simulés ; VaR/ES de dépassement de budget, sans recommandation automatique."
+    },
+    {
+      "id": "RSK-06",
+      "module": "M05",
+      "title": "Analyse du risque de volume",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/risk.py",
+        "scripts/portfolio/scenarios.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Contrats et volumes simulés ; VaR/ES de dépassement de budget, sans recommandation automatique."
+    },
+    {
+      "id": "RSK-07",
+      "module": "M05",
+      "title": "Analyse du risque de change",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/risk.py",
+        "scripts/portfolio/scenarios.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Contrats et volumes simulés ; VaR/ES de dépassement de budget, sans recommandation automatique."
+    },
+    {
+      "id": "RSK-08",
+      "module": "M05",
+      "title": "Calcul de la VaR et de la CVaR",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/risk.py",
+        "scripts/portfolio/scenarios.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Contrats et volumes simulés ; VaR/ES de dépassement de budget, sans recommandation automatique."
+    },
+    {
+      "id": "RSK-09",
+      "module": "M05",
+      "title": "Simulations Monte-Carlo",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/risk.py",
+        "scripts/portfolio/scenarios.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Contrats et volumes simulés ; VaR/ES de dépassement de budget, sans recommandation automatique."
+    },
+    {
+      "id": "RSK-10",
+      "module": "M05",
+      "title": "Stress tests et stratégies de couverture",
+      "status": "simulated",
+      "implementation": [
+        "scripts/portfolio/risk.py",
+        "scripts/portfolio/scenarios.py",
+        "scripts/portfolio/ledger.py"
+      ],
+      "tests": [
+        "tests/test_phase05_portfolio.py"
+      ],
+      "evidence": "phase05",
+      "limits": "Contrats et volumes simulés ; VaR/ES de dépassement de budget, sans recommandation automatique."
+    },
+    {
+      "id": "TAR-01",
+      "module": "M06",
+      "title": "Historisation des tarifs publics Viteos",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/tariffs/engine.py",
+        "scripts/tariffs/sources.py"
+      ],
+      "tests": [
+        "tests/test_phase06_tariffs.py"
+      ],
+      "evidence": "phase06",
+      "limits": "Tarifs publics et factures fictives ; anomalies GC-MT 2026 et désaccord gaz 2027 conservés."
+    },
+    {
+      "id": "TAR-02",
+      "module": "M06",
+      "title": "Comparaison des tarifs annuels",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/tariffs/engine.py",
+        "scripts/tariffs/sources.py"
+      ],
+      "tests": [
+        "tests/test_phase06_tariffs.py"
+      ],
+      "evidence": "phase06",
+      "limits": "Tarifs publics et factures fictives ; anomalies GC-MT 2026 et désaccord gaz 2027 conservés."
+    },
+    {
+      "id": "TAR-03",
+      "module": "M06",
+      "title": "Décomposition des composantes tarifaires",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/tariffs/engine.py",
+        "scripts/tariffs/sources.py"
+      ],
+      "tests": [
+        "tests/test_phase06_tariffs.py"
+      ],
+      "evidence": "phase06",
+      "limits": "Tarifs publics et factures fictives ; anomalies GC-MT 2026 et désaccord gaz 2027 conservés."
+    },
+    {
+      "id": "TAR-04",
+      "module": "M06",
+      "title": "Simulation de factures",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/tariffs/engine.py",
+        "scripts/tariffs/sources.py"
+      ],
+      "tests": [
+        "tests/test_phase06_tariffs.py"
+      ],
+      "evidence": "phase06",
+      "limits": "Tarifs publics et factures fictives ; anomalies GC-MT 2026 et désaccord gaz 2027 conservés."
+    },
+    {
+      "id": "TAR-05",
+      "module": "M06",
+      "title": "Analyse par profil de consommateur",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/tariffs/engine.py",
+        "scripts/tariffs/sources.py"
+      ],
+      "tests": [
+        "tests/test_phase06_tariffs.py"
+      ],
+      "evidence": "phase06",
+      "limits": "Tarifs publics et factures fictives ; anomalies GC-MT 2026 et désaccord gaz 2027 conservés."
+    },
+    {
+      "id": "TAR-06",
+      "module": "M06",
+      "title": "Analyse des tarifs de reprise d'électricité",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/tariffs/engine.py",
+        "scripts/tariffs/sources.py"
+      ],
+      "tests": [
+        "tests/test_phase06_tariffs.py"
+      ],
+      "evidence": "phase06",
+      "limits": "Tarifs publics et factures fictives ; anomalies GC-MT 2026 et désaccord gaz 2027 conservés."
+    },
+    {
+      "id": "GRE-01",
+      "module": "M07",
+      "title": "Analyse de la production photovoltaïque",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/green/analysis.py",
+        "scripts/green/engine.py"
+      ],
+      "tests": [
+        "tests/test_phase07_green.py"
+      ],
+      "evidence": "phase07",
+      "limits": "Production publiée CH non qualifiée comme réalisée ; GO simulées, aucune annulation réelle ni conformité certifiée."
+    },
+    {
+      "id": "GRE-02",
+      "module": "M07",
+      "title": "Analyse de la production hydroélectrique",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/green/analysis.py",
+        "scripts/green/engine.py"
+      ],
+      "tests": [
+        "tests/test_phase07_green.py"
+      ],
+      "evidence": "phase07",
+      "limits": "Production publiée CH non qualifiée comme réalisée ; GO simulées, aucune annulation réelle ni conformité certifiée."
+    },
+    {
+      "id": "GRE-03",
+      "module": "M07",
+      "title": "Analyse du mix énergétique",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/green/analysis.py",
+        "scripts/green/engine.py"
+      ],
+      "tests": [
+        "tests/test_phase07_green.py"
+      ],
+      "evidence": "phase07",
+      "limits": "Production publiée CH non qualifiée comme réalisée ; GO simulées, aucune annulation réelle ni conformité certifiée."
+    },
+    {
+      "id": "GRE-04",
+      "module": "M07",
+      "title": "Analyse des données Pronovo",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/green/analysis.py",
+        "scripts/green/engine.py"
+      ],
+      "tests": [
+        "tests/test_phase07_green.py"
+      ],
+      "evidence": "phase07",
+      "limits": "Production publiée CH non qualifiée comme réalisée ; GO simulées, aucune annulation réelle ni conformité certifiée."
+    },
+    {
+      "id": "GRE-05",
+      "module": "M07",
+      "title": "Simulation de couverture en garanties d'origine",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/green/analysis.py",
+        "scripts/green/engine.py"
+      ],
+      "tests": [
+        "tests/test_phase07_green.py"
+      ],
+      "evidence": "phase07",
+      "limits": "Production publiée CH non qualifiée comme réalisée ; GO simulées, aucune annulation réelle ni conformité certifiée."
+    },
+    {
+      "id": "GRE-06",
+      "module": "M07",
+      "title": "Indicateurs environnementaux",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/green/analysis.py",
+        "scripts/green/engine.py"
+      ],
+      "tests": [
+        "tests/test_phase07_green.py"
+      ],
+      "evidence": "phase07",
+      "limits": "Production publiée CH non qualifiée comme réalisée ; GO simulées, aucune annulation réelle ni conformité certifiée."
+    },
+    {
+      "id": "GRE-07",
+      "module": "M07",
+      "title": "Suivi des exigences réglementaires",
+      "status": "documentary_only",
+      "implementation": [
+        "scripts/green/analysis.py",
+        "scripts/green/engine.py"
+      ],
+      "tests": [
+        "tests/test_phase07_green.py"
+      ],
+      "evidence": "phase07",
+      "limits": "Veille étayée par documents datés ; aucune certification de conformité ou actualisation juridique automatique."
+    },
+    {
+      "id": "GRE-08",
+      "module": "M07",
+      "title": "Scénarios de transition énergétique",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/green/analysis.py",
+        "scripts/green/engine.py"
+      ],
+      "tests": [
+        "tests/test_phase07_green.py"
+      ],
+      "evidence": "phase07",
+      "limits": "Production publiée CH non qualifiée comme réalisée ; GO simulées, aucune annulation réelle ni conformité certifiée."
+    },
+    {
+      "id": "AI-01",
+      "module": "M08",
+      "title": "Interrogation des données en langage naturel",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/copilot/engine.py",
+        "scripts/copilot/corpus.py"
+      ],
+      "tests": [
+        "tests/test_phase10_copilot.py"
+      ],
+      "evidence": "phase10",
+      "limits": "Corpus fermé, routage lexical local et outils déterministes ; OpenAI optionnel non promu."
+    },
+    {
+      "id": "AI-02",
+      "module": "M08",
+      "title": "RAG sur la documentation énergétique",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/copilot/engine.py",
+        "scripts/copilot/corpus.py"
+      ],
+      "tests": [
+        "tests/test_phase10_copilot.py"
+      ],
+      "evidence": "phase10",
+      "limits": "Corpus fermé, routage lexical local et outils déterministes ; OpenAI optionnel non promu."
+    },
+    {
+      "id": "AI-03",
+      "module": "M08",
+      "title": "Agents spécialisés par domaine",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/copilot/engine.py",
+        "scripts/copilot/corpus.py"
+      ],
+      "tests": [
+        "tests/test_phase10_copilot.py"
+      ],
+      "evidence": "phase10",
+      "limits": "Corpus fermé, routage lexical local et outils déterministes ; OpenAI optionnel non promu."
+    },
+    {
+      "id": "AI-04",
+      "module": "M08",
+      "title": "Connexion aux outils via MCP",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/copilot/engine.py",
+        "scripts/copilot/corpus.py",
+        "scripts/interfaces/service.py",
+        "app/mcp_server.py",
+        "app/api.py"
+      ],
+      "tests": [
+        "tests/test_phase10_copilot.py",
+        "tests/test_phase09_interfaces.py"
+      ],
+      "evidence": "phase10",
+      "limits": "MCP métier et copilot testés en stdio/local ; aucun client externe enregistré automatiquement."
+    },
+    {
+      "id": "AI-05",
+      "module": "M08",
+      "title": "Exposition des fonctionnalités via API",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/copilot/engine.py",
+        "scripts/copilot/corpus.py",
+        "scripts/interfaces/service.py",
+        "app/mcp_server.py",
+        "app/api.py"
+      ],
+      "tests": [
+        "tests/test_phase10_copilot.py",
+        "tests/test_phase09_interfaces.py"
+      ],
+      "evidence": "phase10",
+      "limits": "REST local et runtime interne contrôlé ; aucune API publique ni authentification multiutilisateur."
+    },
+    {
+      "id": "AI-06",
+      "module": "M08",
+      "title": "Génération de rapports analytiques",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/copilot/engine.py",
+        "scripts/copilot/corpus.py"
+      ],
+      "tests": [
+        "tests/test_phase10_copilot.py"
+      ],
+      "evidence": "phase10",
+      "limits": "Corpus fermé, routage lexical local et outils déterministes ; OpenAI optionnel non promu."
+    },
+    {
+      "id": "AI-07",
+      "module": "M08",
+      "title": "Explication des résultats statistiques",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/copilot/engine.py",
+        "scripts/copilot/corpus.py"
+      ],
+      "tests": [
+        "tests/test_phase10_copilot.py"
+      ],
+      "evidence": "phase10",
+      "limits": "Explications extractives et méthodes sourcées ; aucune interprétation causale autonome des résultats."
+    },
+    {
+      "id": "AI-08",
+      "module": "M08",
+      "title": "Citation des sources",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/copilot/engine.py",
+        "scripts/copilot/corpus.py"
+      ],
+      "tests": [
+        "tests/test_phase10_copilot.py"
+      ],
+      "evidence": "phase10",
+      "limits": "Corpus fermé, routage lexical local et outils déterministes ; OpenAI optionnel non promu."
+    },
+    {
+      "id": "AI-09",
+      "module": "M08",
+      "title": "Traçabilité des appels aux outils",
+      "status": "implemented_with_limits",
+      "implementation": [
+        "scripts/copilot/engine.py",
+        "scripts/copilot/corpus.py",
+        "scripts/interfaces/service.py",
+        "app/mcp_server.py",
+        "app/api.py"
+      ],
+      "tests": [
+        "tests/test_phase10_copilot.py",
+        "tests/test_phase09_interfaces.py"
+      ],
+      "evidence": "phase10",
+      "limits": "Corpus fermé, routage lexical local et outils déterministes ; OpenAI optionnel non promu."
+    },
+    {
+      "id": "AI-10",
+      "module": "M08",
+      "title": "Validation humaine des actions sensibles",
+      "status": "execution_guard_only",
+      "implementation": [
+        "scripts/copilot/engine.py",
+        "scripts/copilot/corpus.py"
+      ],
+      "tests": [
+        "tests/test_phase10_copilot.py"
+      ],
+      "evidence": "phase10",
+      "limits": "Actions sensibles refusées avant outil ; aucun exécuteur métier ni workflow d’approbation transactionnelle complet."
+    }
+  ]
+}

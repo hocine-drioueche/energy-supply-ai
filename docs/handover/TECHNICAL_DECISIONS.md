@@ -53,3 +53,14 @@
 | Livraison isolée | Image Python 3.12 par digest, UID 10001, contexte fermé sans données, racine et paquet en lecture seule ; état séparé. Variante officielle slim exécutée après échec de la base Bookworm préexistante. |
 | Kubernetes local uniquement | Profil et kubeconfig dédiés, Calico, service ClusterIP et PVC ; paramètres explicites CIDR/hôtes internes sans Origin. Redémarrage, persistance, refus réseau et Pod Security vérifiés ; pas d’authentification multiutilisateur ou de déploiement distant revendiqué. |
 | CI et recette distinctes | 142 tests dans une copie sans données privées, 48 tests locaux conservés dans la suite complète ; pas de clé, livraison ni publication automatique. Trente résultats déterministes identiques au rejeu ; SQLite, UUID, temps et couches d’image exclus. |
+
+## Compléments de phase 12
+
+| Décision | Motif et conséquence |
+|---|---|
+| Traçabilité sans surqualification | 69 identifiants reliés au code, aux tests de domaine et aux preuves. Gaz/TTF conditionnels, court terme opérationnel partiel et absence de workflow transactionnel explicités ; aucune couverture opérationnelle totale revendiquée. |
+| Réutilisation des preuves | Douze recettes antérieures et 72 empreintes source de phase 11 relues, sans relancer les anciens calculs. Code antérieur modifié uniquement pour l’espacement/libellé du dashboard, Pytest et le workflow qualité. |
+| Navigateur local | Chromium via Playwright, requêtes externes bloquées, huit vues et exports réels rapprochés, session mobile indépendante. Bibliothèque audio extraite localement faute de sudo ; aucune modification système. Serveurs arrêtés par la recette. |
+| Archive sans données ni Git | Sélection fermée des sources autorisées, ZIP déterministe et manifeste SHA-256 ; données métier, Investing et credentials exclus. Manifeste utilisé hors checkout Git pour reconstruction identique et diagnostic `source_only`. Pas de signature d’authenticité revendiquée. |
+| Collecte Pytest bornée | `testpaths = ["tests"]` évite les collisions avec les copies archivées sous reports ; aucun ancien rapport ou cache supprimé. |
+| Autorisation finale | Phase 12 autorisée initialement jusqu’au push, puis périmètre annoncé jusqu’au commit après nouvelle précision du propriétaire. Commit réalisé dans ce périmètre ; push et CI distante finale différés. CI de phase 11 observée verte via credentials réservés à GitHub. |

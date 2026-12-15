@@ -1,4 +1,5 @@
 [tool.pytest.ini_options]
+testpaths = ["tests"]
 markers = ["local_data: nécessite les artefacts canoniques locaux, exclus de Git"]
 
 [tool.ruff]

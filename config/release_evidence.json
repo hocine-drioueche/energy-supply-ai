@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "evidence": [
+    {
+      "id": "phase02",
+      "path": "reports/phase02/completion/20261213T150429739154Z/report.json",
+      "sha256": "56d9a51c664be60cba135cd814e8ee549dfd349df174e7845c1c89eb88f6fb05",
+      "status": "passed_with_documented_reservations",
+      "local_only": true
+    },
+    {
+      "id": "phase03",
+      "path": "reports/phase03/validation/20261213T165343576820Z/report.json",
+      "sha256": "4d23ecb1caa91f6a5915aef3181246dfcb8af3cfbb9d63131b4362ed5e1ab4a0",
+      "status": "passed_with_documented_reservations",
+      "local_only": true
+    },
+    {
+      "id": "phase04",
+      "path": "reports/phase04/validation/20261213T172324345128Z/report.json",
+      "sha256": "a7ebf7fdc1822242e4a9b12301cdb12aac4e3bffc9afbba9e30dacbfd2429ea9",
+      "status": "passed_with_documented_reservations",
+      "local_only": true
+    },
+    {
+      "id": "phase05",
+      "path": "reports/phase05/validation/20261213T175635296578Z/report.json",
+      "sha256": "3a7ea67037bd4a49573e16cd2e18b070f89cfa4dd9ae570c5f9e673dc5eab808",
+      "status": "passed_with_documented_assumptions",
+      "local_only": true
+    },
+    {
+      "id": "phase06",
+      "path": "reports/phase06/validation/20261214T132204543934Z/report.json",
+      "sha256": "8ed3597d9760b67c1d65302ef667fa3e45789f47cc0af985c8decb77a18c2b03",
+      "status": "passed_with_documented_limits",
+      "local_only": true
+    },
+    {
+      "id": "phase07",
+      "path": "reports/phase07/validation/20261214T134801821364Z/report.json",
+      "sha256": "9162a01d6b2a3506995fe41949f1875b84acac2726b5753fee441f4ec6175e20",
+      "status": "passed_with_documented_limits",
+      "local_only": true
+    },
+    {
+      "id": "phase08",
+      "path": "reports/phase08/20261214T192459914556Z/report.json",
+      "sha256": "100f14e5da4c0428e2af1cedfbf893a3cb21d5f0db4d8cb64e68e00eacc11198",
+      "status": "passed_with_documented_limits",
+      "local_only": true
+    },
+    {
+      "id": "phase09",
+      "path": "reports/phase09/20261214T200707539786Z/report.json",
+      "sha256": "ed0378c259f6c048df25b5aa7fd2b15c1a77a08604e8250296d36779999853cf",
+      "status": "passed_with_documented_limits",
+      "local_only": true
+    },
+    {
+      "id": "phase10",
+      "path": "reports/phase10/20261214T204858107485Z/report.json",
+      "sha256": "3c90705b89aab79bce2c4a824c58c9ca134523210b00aa5e596d259a4d761949",
+      "status": "passed_with_documented_limits",
+      "local_only": true
+    },
+    {
+      "id": "phase11",
+      "path": "reports/phase11/20261215T174011611583Z/report.json",
+      "sha256": "3251b32b9f1d3bd5cf978fcb6d27d223f683a26f96d48ec6683ae4316fe7cc39",
+      "status": "passed_with_documented_limits",
+      "local_only": true
+    },
+    {
+      "id": "docker",
+      "path": "reports/phase11/deployment/20261215T173856561103Z/report.json",
+      "sha256": "f2adb5da5feab380a629903be159ff899910aa231f162dcd64fde3120de37466",
+      "status": "passed",
+      "local_only": true
+    },
+    {
+      "id": "kubernetes",
+      "path": "reports/phase11/deployment/20261215T173858995949Z/report.json",
+      "sha256": "20fdd658a03118896c3927e13a0e3175cb632f365d5bb0b7dea3aaf8ee67df7b",
+      "status": "passed",
+      "local_only": true
+    }
+  ]
+}
