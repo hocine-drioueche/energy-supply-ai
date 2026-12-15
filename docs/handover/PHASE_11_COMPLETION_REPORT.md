@@ -1,6 +1,6 @@
 # Clôture technique de phase 11 — 15 décembre 2026
 
-La phase 11 est terminée techniquement et validée par le propriétaire avec ses [réserves](PHASE_11_REMAINING.md). Le 15 décembre 2026, son instruction « ok commit et push » autorise sa publication. La phase 10 est publiée dans `f0bea3f`. Le passage en phase 12 reste soumis à une nouvelle validation. Les huit modules, les 69 exigences et les limites métier sont préservés.
+La phase 11 est terminée techniquement avec ses [réserves](PHASE_11_REMAINING.md) et publiée dans `a8636ac`. Elle prolonge le copilot de phase 10, publié dans `f0bea3f`. Les huit modules, les 69 exigences et les limites métier sont préservés.
 
 ## Livraisons et preuves
 

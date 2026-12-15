@@ -1,8 +1,8 @@
 # Phase 07 — Transition énergétique et certificats
 
-Le 14 décembre 2026, le propriétaire valide la phase 06 et autorise toute la phase 07 jusqu’à sa fin. Aucun commit/push ni passage en phase 08 autorisé.
+L’analyse de transition et de certificats prolonge la tarification publique de phase 06. Les scénarios restent fictifs et les données publiques gardent leur périmètre.
 
-**Clôture validée par le propriétaire le 14 décembre 2026.** Les huit exigences sont livrées avec [rapport de clôture](PHASE_07_COMPLETION_REPORT.md) et [réserves](PHASE_07_REMAINING.md). Le protocole ci-dessous reste celui fixé avant les résultats. Les 127 tests passent ; vingt tables, sept figures et un Excel de vingt et une feuilles sont produits, avec rejeu identique. Le propriétaire a ensuite autorisé le commit/push des phases précédentes, puis le dashboard de phase 08 selon la feuille de route. L’API/MCP et le copilot restent en phases 09–10.
+**Clôture technique au 14 décembre 2026.** Les huit exigences sont livrées avec [rapport de clôture](PHASE_07_COMPLETION_REPORT.md) et [réserves](PHASE_07_REMAINING.md). Le protocole ci-dessous reste celui fixé avant les résultats. Les 127 tests passent ; vingt tables, sept figures et un Excel de vingt et une feuilles sont produits, avec rejeu identique. Le code des phases 06–07 est publié dans `e3258ce` ; le dashboard est livré en phase 08. L’API/MCP et le copilot restent en phases 09–10.
 
 ## Protocole avant résultats
 

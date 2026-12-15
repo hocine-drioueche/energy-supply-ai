@@ -4,4 +4,4 @@
 2. Pour la phase autorisée, dresser la liste des critères et des preuves existantes. Reprendre au dernier journal pertinent.
 3. Exécuter un contrôle borné et reproductible. Écrire ses résultats dans un nouvel emplacement, garder les versions antérieures et comparer les empreintes des entrées.
 4. Diagnostiquer les échecs réversibles, reprendre avec une fenêtre plus petite ou une source officielle documentée. Qualifier toute absence de résultat.
-5. Mettre à jour PROJECT_STATE.md et les réserves après chaque lot. Soumettre le rapport global au propriétaire. Solliciter une décision intermédiaire seulement pour un blocage réel, une décision métier majeure ou un acte sensible.
+5. Mettre à jour PROJECT_STATE.md et les réserves après chaque lot. Consolider les résultats dans le rapport global. Conserver un contrôle humain sur les décisions métier majeures, les actions sensibles et la publication.

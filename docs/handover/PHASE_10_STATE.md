@@ -1,6 +1,6 @@
 # Phase 10 — RAG et agents IA
 
-Le propriétaire valide la publication de phase 09 et le passage en phase 10 en répondant « ok je valide ». La phase 09 est publiée dans `1e66893` sur `origin/main`, après 154 tests et 67 artefacts identiques au rejeu. L’autorisation couvre la réalisation complète locale de phase 10 ; aucun commit/push de phase 10 ni passage en phase 11 autorisé.
+Le copilot prolonge les interfaces de phase 09, publiées dans `1e66893`, après 154 tests et 67 artefacts identiques au rejeu. Le protocole couvre corpus local, spécialistes, outils et réponses sourcées.
 
 ## Protocole avant résultats
 
@@ -19,4 +19,4 @@ Les dix exigences AI sont évaluées explicitement, avec limites sur les intenti
 
 ## Recette terminée
 
-La [clôture technique](PHASE_10_COMPLETION_REPORT.md) est validée avec réserves par le propriétaire : dix-huit documents/98 segments, sept spécialistes, 43 contrats de questions vérifiés, 175 tests réussis et 96 artefacts locaux identiques au rejeu. Rappel du document cible à trois résultats : 8/10. Les transports MCP/HTTP et Streamlit AppTest sont vérifiés. Des essais réels OpenAI ont abouti avant le dernier renforcement ; le dernier contrôle a demandé une clarification sans outil ni chiffre, réserve conservée sans promotion LLM. Voir le [guide](../14_copilot.md) et les [réserves](PHASE_10_REMAINING.md). Le propriétaire autorise ensuite le commit/push de phase 10 et la réalisation complète de phase 11.
+La [clôture technique](PHASE_10_COMPLETION_REPORT.md) est livrée avec réserves : dix-huit documents/98 segments, sept spécialistes, 43 contrats de questions vérifiés, 175 tests réussis et 96 artefacts locaux identiques au rejeu. Rappel du document cible à trois résultats : 8/10. Les transports MCP/HTTP et Streamlit AppTest sont vérifiés. Des essais réels OpenAI ont abouti avant le dernier renforcement ; le dernier contrôle a demandé une clarification sans outil ni chiffre, réserve conservée sans promotion LLM. Voir le [guide](../14_copilot.md) et les [réserves](PHASE_10_REMAINING.md). Le code de phase 10 est publié dans `f0bea3f`.

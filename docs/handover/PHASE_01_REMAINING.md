@@ -6,7 +6,7 @@
 | Droits | Attribution OFS confirmée pour trois assets. Plusieurs jeux et publications ont des droits non établis. | Avant toute redistribution ou indexation partagée, archiver la notice du produit, examiner les tiers et les exports dérivés. Investing reste local. |
 | Temps et révisions | Historiques actuels, millésimes partiels et disponibilités inconnues. | Avant backtest, prouver disponibilité et version à l’origine ou étiqueter explicitement l’analyse rétrospective. |
 | Sémantique métier | Identité des contrats TTF, hiérarchie IPC, équivalence entre certaines bases et volumes d’achat Viteos non établis. | Garder les séries séparées, conserver les simulations identifiées et demander une revue métier avant tout rapprochement. |
-| Passage de phase | Phase 01 validée par le propriétaire le 10 décembre 2026 avec la réserve A44. | La qualification du prix reste nécessaire avant son utilisation. La phase 02 a démarré le 10 décembre. La réserve A44 reste suivie. |
+| Passage de phase | Clôture documentaire de phase 01 le 10 décembre 2026, avec la réserve A44. | La qualification du prix reste nécessaire avant son utilisation. La phase 02 a démarré le 10 décembre. La réserve A44 reste suivie. |
 
 Au 11 décembre 2026, le lot SRC-07 confirme les agrégats OFEN sur 13 trimestres. La date de publication effective par édition et les droits de redistribution demeurent à établir. Le catalogue conserve les références pour analyse rétrospective locale. [Recette SRC-07](PHASE_02_STATE.md)
 

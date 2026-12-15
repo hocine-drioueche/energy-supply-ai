@@ -63,4 +63,8 @@
 | Navigateur local | Chromium via Playwright, requêtes externes bloquées, huit vues et exports réels rapprochés, session mobile indépendante. Bibliothèque audio extraite localement faute de sudo ; aucune modification système. Serveurs arrêtés par la recette. |
 | Archive sans données ni Git | Sélection fermée des sources autorisées, ZIP déterministe et manifeste SHA-256 ; données métier, Investing et credentials exclus. Manifeste utilisé hors checkout Git pour reconstruction identique et diagnostic `source_only`. Pas de signature d’authenticité revendiquée. |
 | Collecte Pytest bornée | `testpaths = ["tests"]` évite les collisions avec les copies archivées sous reports ; aucun ancien rapport ou cache supprimé. |
-| Autorisation finale | Phase 12 autorisée initialement jusqu’au push, puis périmètre annoncé jusqu’au commit après nouvelle précision du propriétaire. Commit réalisé dans ce périmètre ; push et CI distante finale différés. CI de phase 11 observée verte via credentials réservés à GitHub. |
+| Publication finale | Livraison de phase 12 publiée dans `4e6740a`, avec CI distante réussie. Recettes et archive attachées au commit de livraison ; identifiants réservés à GitHub, sans valeur dans les journaux. |
+
+## Présentation et version documentaire
+
+La présentation du projet adopte une voix d’auteur et les bilans décrivent les résultats techniques, sans transcription de dialogue. Les anciens documents sont conservés dans les archives locales. La révision de six documents du corpus entraîne de nouvelles empreintes et un nouveau paquet de service, avec restauration DVC vérifiée ; les calculs, les données métier et les réserves sont conservés. Les anciennes recettes restent attachées à leur version documentaire.

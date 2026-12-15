@@ -1,6 +1,6 @@
 # Phase 05 — Portefeuille et risques simulés
 
-Le propriétaire autorise le commit/push de phase 04 puis toute la phase 05. La phase 04 est publiée par `6be619d` sur `origin/main`. Le portefeuille, les contrats et les couvertures de cette phase sont entièrement fictifs, sans transaction ni nomination réelle.
+La phase 04 est publiée par `6be619d` sur `origin/main`. Le portefeuille, les contrats et les couvertures de cette phase sont entièrement fictifs, sans transaction ni nomination réelle.
 
 ## Protocole fixé avant résultats
 
@@ -37,4 +37,4 @@ Les 40 artefacts sont identiques au rejeu ; 151 dépendances inchangées, recett
 
 [Rapport de clôture](PHASE_05_COMPLETION_REPORT.md) · [Rapport visuel local](../../reports/phase05/20261213T174948681145Z/index.html) · [Classeur Excel](../../reports/phase05/20261213T174948681145Z/simulated_portfolio_risk.xlsx) · [Recette](../../reports/phase05/validation/20261213T175635296578Z/report.json) · [Réserves](PHASE_05_REMAINING.md)
 
-La phase 05 est livrée techniquement avec hypothèses documentées. Phase 06 non engagée ; aucun commit ni push de phase 05. Les sorties et dérivés restent locaux.
+La phase 05 est livrée techniquement avec hypothèses documentées. Le code est publié dans `f997ada`. Les sorties et dérivés restent locaux.

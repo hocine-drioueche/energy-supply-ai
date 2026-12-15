@@ -1,6 +1,6 @@
 # EnergySupply AI
 
-Prototype indépendant de Data Science, Business Intelligence, IA et MLOps pour l’approvisionnement énergétique suisse, réalisé par Hocine DRIOUECHE. Le cas d’usage est inspiré de Viteos, sans affiliation officielle ni accès à ses systèmes internes.
+J’ai conçu EnergySupply AI comme un prototype indépendant de Data Science, Business Intelligence, IA et MLOps pour l’approvisionnement énergétique suisse. Le cas d’usage est inspiré de Viteos, sans affiliation officielle ni accès à ses systèmes internes.
 
 Les huit modules et les 69 exigences sont conservés dans le [cahier des charges](docs/02_business_requirements.md) et la [matrice de traçabilité](docs/16_requirements_coverage.md). Les portefeuilles, factures et GO sont simulés ; les séries publiques CH/NE gardent leur périmètre. Les modèles et le LLM ne sont pas promus pour l’exploitation.
 
@@ -49,4 +49,4 @@ Phase 12 terminée techniquement : 209 tests locaux, 161 tests sans données pri
 - [Matrice des 69 exigences](docs/16_requirements_coverage.md), [clôture finale](docs/handover/PHASE_12_COMPLETION_REPORT.md), [réserves finales](docs/handover/PHASE_12_REMAINING.md).
 - [État courant](docs/handover/PROJECT_STATE.md), [feuille de route](docs/09_roadmap.md) et [décisions techniques](docs/handover/TECHNICAL_DECISIONS.md).
 
-Les clôtures et rapports de phases antérieures sont conservés. Les résultats détaillés sont locaux ; le code, la configuration et la documentation autorisée sont versionnés. Tout transfert de données, toute promotion ou tout nouveau déploiement exigent une qualification et une décision explicites du propriétaire.
+Les clôtures et rapports de phases antérieures sont conservés. Les résultats détaillés sont locaux ; le code, la configuration et la documentation autorisée sont versionnés. L’exploitation, la promotion des modèles et le transfert des données restent conditionnés par leur qualification métier, statistique et juridique.

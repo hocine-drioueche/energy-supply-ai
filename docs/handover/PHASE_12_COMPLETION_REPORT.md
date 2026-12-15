@@ -1,6 +1,6 @@
 # Livraison finale — phase 12
 
-Le propriétaire autorise le 15 décembre 2026 la phase suivante jusqu’à sa publication, puis précise à nouveau « jusqu'a commit ». La réalisation technique et le commit de phase 12 sont couverts ; conformément au dernier périmètre annoncé, le push est différé. La phase 11 est publiée dans `a8636ac`.
+J’ai réuni dans cette phase les tests, les parcours utilisateur et les preuves de livraison finale. Le code de phase 12 est publié dans `4e6740a`, après la phase 11 (`a8636ac`).
 
 ## Résultat livré
 
@@ -30,10 +30,10 @@ La [recette finale](../../reports/phase12/20261215T190749878432Z/report.json) et
 
 Les modifications intentionnelles de code antérieur concernent uniquement l’interface Streamlit, la collecte Pytest et l’extension du workflow qualité. Les versions et l’inventaire complet des sources livrées sont enregistrés. Les rapports historiques et la preuve navigateur ne sont pas recalculés ; leurs empreintes sont vérifiées. Horodatages des recettes et journaux de contrôle ne font pas partie du rejeu déterministe.
 
-Tous les bruts, modèles, anciennes recettes et cotations Investing sont préservés localement. Les modèles et le LLM restent non promus, les séries publiques gardent leur périmètre, les portefeuilles/factures/GO restent simulés. Aucune transaction, notification externe, exposition publique ou infrastructure cloud n’a été créée. Aucun push de phase 12 n’est effectué dans le dernier périmètre annoncé au propriétaire.
+Tous les bruts, modèles, anciennes recettes et cotations Investing sont préservés localement. Les modèles et le LLM restent non promus, les séries publiques gardent leur périmètre, les portefeuilles/factures/GO restent simulés. Aucune transaction, notification externe, exposition publique ou infrastructure cloud n’a été créée.
 
 ## Publication ultérieure
 
-Sur nouvelle instruction explicite « commit et push », le commit de livraison `4e6740a` est publié sur `origin/main`. Les résultats de recette et l’archive ci-dessus correspondent à ce commit, avant la présente note documentaire de publication. Les réserves métier restent applicables.
+Le commit de livraison `4e6740a` est publié sur `origin/main`. Les résultats de recette et l’archive ci-dessus correspondent à ce commit, avant la présente note documentaire de publication. Les réserves métier restent applicables.
 
 La [CI GitHub de `4e6740a`](https://github.com/hocine-drioueche/energy-supply-ai/actions/runs/49626035430) est réussie : installation, dépendances, Ruff et tests synthétiques. Observation conservée localement dans `reports/phase12/ci/20261215T192228995925Z/report.json`.

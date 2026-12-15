@@ -1,6 +1,6 @@
 # Clôture technique — phase 06
 
-**14 décembre 2026 · Tarification publique et factures simulées livrées avec réserves.** Le propriétaire a autorisé l’exécution intégrale après publication de la phase 05 (`f997ada`), puis demandé de poursuivre jusqu’à la fin de la phase. Les huit modules et les 69 exigences restent inchangés. Aucun commit, push ni passage en phase 07 effectué ; validation de clôture attendue.
+**14 décembre 2026 · Tarification publique et factures simulées livrées avec réserves.** L’analyse tarifaire prolonge le portefeuille simulé de phase 05 (`f997ada`) en distinguant tarifs publics et coûts fictifs. Les huit modules et les 69 exigences restent inchangés. Le code de phase 06 est publié avec la phase 07 dans `e3258ce`.
 
 ## Livrables et preuves
 
@@ -10,7 +10,7 @@ La [recette indépendante](../../reports/phase06/validation/20261214T13220454393
 
 Les [112 tests](../../reports/phase06/validation/20261214T132138877809Z/tests.log) passent, dont vingt tarifaires : frontières horaires et de puissance, changements d’heure et année bissextile, arrondi au centime, TVA, abonnements à consommation nulle, éditions gaz et refus d’entrées hors périmètre. Les figures de décomposition annuelle et d’éligibilité de reprise ont été inspectées visuellement.
 
-La génération et le rejeu du code courant n’ont détecté aucune modification concurrente. Cette recette qualifie le lot courant après le point de reprise bloqué de la session précédente, sans modifier ses rapports ni ses preuves historiques. Les audits antérieurs validés ne sont pas répétés.
+La génération et le rejeu du code courant n’ont détecté aucune modification concurrente. Cette recette qualifie le lot courant après l’essai antérieur interrompu, sans modifier ses rapports ni ses preuves historiques. Les audits antérieurs validés ne sont pas répétés.
 
 ## Couverture des exigences M06
 
@@ -58,4 +58,4 @@ Depuis la racine du dépôt, avec les données et le catalogue locaux conservés
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Chaque génération et recette écrit un nouveau dossier horodaté. Le rejeu exige le même code, les mêmes entrées et les mêmes hypothèses. Les sorties sont exclues de Git. La décision de clôture et toute publication ou phase suivante restent à valider explicitement par le propriétaire.
+Chaque génération et recette écrit un nouveau dossier horodaté. Le rejeu exige le même code, les mêmes entrées et les mêmes hypothèses. Les sorties sont exclues de Git. Les limites de qualification restent attachées aux résultats et aux exports.

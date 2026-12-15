@@ -1,6 +1,6 @@
 # Rapport de clôture technique — phase 02
 
-**13 décembre 2026 · Phase 02 livrée techniquement avec réserves d’exploitation documentées.** Le propriétaire a autorisé la poursuite de tous les lots jusqu’à la fin de cette phase. Les huit modules et les 69 exigences restent le périmètre de référence ; leur implémentation applicative ne fait pas partie de cette clôture. La phase 03 n’est pas engagée.
+**13 décembre 2026 · Phase 02 livrée techniquement avec réserves d’exploitation documentées.** Les huit modules et les 69 exigences restent le périmètre de référence ; leur implémentation applicative ne fait pas partie de cette clôture. La phase 03 n’est pas engagée.
 
 ## Résultat
 
@@ -37,8 +37,8 @@ Les [réserves détaillées](PHASE_02_REMAINING.md) conditionnent les usages ult
 
 Les actualisations STAC, l’historique des runs météo, l’ordonnancement complet et le stockage distant ne sont pas industrialisés. Aucun modèle, portefeuille réel, transaction énergétique ou service applicatif n’est livré par cette phase. Les portefeuilles futurs seront simulés ; les séries nationales et cantonales gardent leur périmètre.
 
-Toutes les données et archives dérivées restent locales. Les droits doivent être qualifiés avant redistribution, indexation partagée ou déploiement. Aucun commit ni push n’a été réalisé. Tout démarrage de phase 03 exige une nouvelle validation explicite du propriétaire.
+Toutes les données et archives dérivées restent locales. Les droits doivent être qualifiés avant redistribution, indexation partagée ou déploiement. Le code de phase 02 est publié dans `1703555` ; les résultats détaillés restent locaux.
 
 ## Reprise
 
-La [procédure hors ligne](../08_data_workflow.md) décrit les trois commandes de construction, tests et recette. Partir de [PROJECT_STATE.md](PROJECT_STATE.md), puis consulter seulement les sources nécessaires à la mission suivante. Le prochain objectif de la feuille de route est l’analyse exploratoire, après autorisation de la phase 03 et dans les limites documentées.
+La [procédure hors ligne](../08_data_workflow.md) décrit les trois commandes de construction, tests et recette. Partir de [PROJECT_STATE.md](PROJECT_STATE.md), puis consulter seulement les sources nécessaires à la mission suivante. La phase 03 prolonge ce travail par une analyse exploratoire dans les limites documentées.

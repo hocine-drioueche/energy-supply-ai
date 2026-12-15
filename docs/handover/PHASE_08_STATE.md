@@ -1,6 +1,6 @@
 # Phase 08 — Business Intelligence et dashboard
 
-Le 14 décembre 2026, le propriétaire demande d’abord le commit/push des phases précédentes, puis la phase 08 selon la feuille de route. Les phases 06–07 sont publiées sur `origin/main` dans `e3258ce`, après 127 tests réussis. L’autorisation couvre toute la réalisation locale de phase 08 ; aucun commit/push de phase 08 ni passage en phase 09 autorisé.
+Le dashboard restitue les lots analytiques des phases précédentes. Les phases 06–07 sont publiées dans `e3258ce`, après 127 tests réussis ; les données et exports restent locaux.
 
 ## Protocole avant résultats
 
@@ -17,4 +17,4 @@ Les séries publiques et résultats rétrospectifs restent dans leur périmètre
 
 ## Recette terminée
 
-La [clôture technique](PHASE_08_COMPLETION_REPORT.md) est validée avec réserves le 14 décembre 2026 : huit vues, vingt tables, quarante exports identiques au rejeu et 138 tests réussis. Le portefeuille fictif est bien daté de 2025 ; les GO fictives de 2027. Le service local répond en HTTP. L’inspection visuelle dans un navigateur reste à effectuer, aucun navigateur n’étant installé dans cet environnement. Voir le [guide](../12_dashboard.md) et les [réserves](PHASE_08_REMAINING.md). Le propriétaire autorise ensuite le commit/push de phase 08 et la réalisation complète de phase 09.
+La [clôture technique](PHASE_08_COMPLETION_REPORT.md) est livrée avec réserves le 14 décembre 2026 : huit vues, vingt tables, quarante exports identiques au rejeu et 138 tests réussis. Le portefeuille fictif est bien daté de 2025 ; les GO fictives de 2027. Le service local répond en HTTP. L’inspection visuelle dans un navigateur reste à effectuer, aucun navigateur n’étant installé dans cet environnement. Voir le [guide](../12_dashboard.md) et les [réserves](PHASE_08_REMAINING.md). Le code de phase 08 est publié dans `3ca17e4`.

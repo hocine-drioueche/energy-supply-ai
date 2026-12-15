@@ -1,18 +1,18 @@
 {
-  "schema_version": 1,
-  "bundle_id": "2120995a389abe0b00144574ecd2f0341cc5d249d5ca7938a22016041fa2140a",
-  "files": 45,
+  "bundle_id": "53759d6eaab6bf76d3c3f1c231537de738848ef481f806d300eee9c221498c42",
   "distribution": "local_only",
-  "promotion_allowed": false,
   "dvc_pointer": {
     "outs": [
       {
         "hash": "md5",
-        "md5": "a77cc107499e017db4c270de764b91a6.dir",
+        "md5": "021e9c9b41529df4caeea5a37bef9a31.dir",
         "nfiles": 46,
         "path": "snapshot",
-        "size": 4127217
+        "size": 4126878
       }
     ]
-  }
+  },
+  "files": 45,
+  "promotion_allowed": false,
+  "schema_version": 1
 }

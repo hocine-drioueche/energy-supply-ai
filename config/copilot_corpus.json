@@ -68,7 +68,7 @@
     },
     {
       "path": "docs/handover/PHASE_03_COMPLETION_REPORT.md",
-      "sha256": "0b8c959e9fa8fbb69eef14887e3d98e38d883b3da7ae2db7bd7dc87e05ea209e",
+      "sha256": "1773be2f871f012959a7ee7037cf3fc2e518bfa1883d262a59b76bf2213082f8",
       "domains": [
         "edm",
         "markets"
@@ -89,7 +89,7 @@
     },
     {
       "path": "docs/handover/PHASE_05_COMPLETION_REPORT.md",
-      "sha256": "d423286037451edcdfd68b27a5080566dabd3b2ae0469ca1727c9f41ea415877",
+      "sha256": "cc9c989f4a5b255c47d6b31fc120a9e83860cb5e33810b2bc8bf3cc6291b5330",
       "domains": [
         "risk",
         "operations"
@@ -100,7 +100,7 @@
     },
     {
       "path": "docs/handover/PHASE_05_REMAINING.md",
-      "sha256": "000c448c0be020970a2118e9e0e55452e21826e64629a9a982298635577b041c",
+      "sha256": "a28d1612f9c980b0fd6a745777d34af533bc819e4f889b77a22cfba04cd34f76",
       "domains": [
         "risk",
         "operations"
@@ -111,7 +111,7 @@
     },
     {
       "path": "docs/handover/PHASE_06_COMPLETION_REPORT.md",
-      "sha256": "6f516d19f0fbc61731873b7f8fc937ff97ae65f5a16ac4e258c9120b3680f54c",
+      "sha256": "5e62f332402b141d749f5610c892578e887ae9fac1f89cb7c30d04aae25b7977",
       "domains": [
         "tariffs"
       ],
@@ -121,7 +121,7 @@
     },
     {
       "path": "docs/handover/PHASE_06_REMAINING.md",
-      "sha256": "f02668ebb1562f31dbee3eaff4de541822149caf217c7ed2a4c44352482a0de4",
+      "sha256": "b7003dfe9d949ba85a696b56935e6e238a8fe99c60ef500e2f7a8ef524f4bf71",
       "domains": [
         "tariffs"
       ],
@@ -131,7 +131,7 @@
     },
     {
       "path": "docs/handover/PHASE_07_COMPLETION_REPORT.md",
-      "sha256": "209693619713e32bf9e8a2809c09ca1532e8146f2180357957107c45bfaccfed",
+      "sha256": "af587c4535b05361e8492077582f06f4572a774f02c72904ef3eb828161f57e9",
       "domains": [
         "green"
       ],

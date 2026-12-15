@@ -1,6 +1,6 @@
 # Réserves de phase 09
 
-La phase 09 API/MCP est terminée techniquement ; sa clôture est validée avec réserves par le propriétaire. Les réserves des phases [04](PHASE_04_REMAINING.md), [05](PHASE_05_REMAINING.md), [06](PHASE_06_REMAINING.md), [07](PHASE_07_REMAINING.md) et [08](PHASE_08_REMAINING.md) restent applicables.
+La phase 09 API/MCP est terminée techniquement avec réserves. Les réserves des phases [04](PHASE_04_REMAINING.md), [05](PHASE_05_REMAINING.md), [06](PHASE_06_REMAINING.md), [07](PHASE_07_REMAINING.md) et [08](PHASE_08_REMAINING.md) restent applicables.
 
 - **Périmètre métier.** Les interfaces restituent les résultats canoniques existants, sans nouveau modèle, recalibrage ou preuve de disponibilité historique. Les prévisions restent rétrospectives et non promues. Le portefeuille fictif est daté de 2025, les GO fictives de 2027 ; les budgets et horizons de risque restent ceux des premiers 1/31/365 jours de 2025.
 - **Qualification des données.** Les séries CH/NE restent publiques, les tarifs ne révèlent pas les coûts internes et la production publiée ne devient pas réalisée. Les absences restent absentes ; 2026 n’est pas annualisée. Les corrections GO, désaccords tarifaires et hypothèses environnementales des phases antérieures ne sont pas levés par l’API.
@@ -10,4 +10,4 @@ La phase 09 API/MCP est terminée techniquement ; sa clôture est validée avec 
 - **Recette.** Les clients REST/MCP, les cellules exportées, les calculs, les refus et les transports locaux réels sont testés. Les contrôles TestClient et socket nécessitent une exécution autorisée hors sandbox ; le blocage a été confirmé sur une application FastAPI vide. La recette de transport ne remplace pas l’inspection visuelle encore réservée du dashboard de phase 08.
 - **M08.** AI-04/05 sont livrés comme interfaces locales. Les sources et traces étayent AI-08/09 ; l’absence d’actions métier sensibles respecte le contrôle humain AI-10 sans livrer un workflow complet d’approbation. Aucun agent, RAG, réponse LLM ou suivi de conversation n’est livré en phase 09 ; ces travaux restent en phase 10.
 
-Tous les bruts et rapports antérieurs sont conservés. Le propriétaire autorise la publication de phase 09 et le passage en phase 10 ; la publication de phase 10 et le passage en phase 11 restent soumis à une nouvelle validation explicite.
+Tous les bruts et rapports antérieurs sont conservés. Le code de phase 09 est publié dans `1e66893`.

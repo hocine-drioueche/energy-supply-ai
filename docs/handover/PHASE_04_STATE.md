@@ -1,6 +1,6 @@
 # Phase 04 — Modélisation et prévisions
 
-Le propriétaire autorise le 13 décembre 2026 l’exécution intégrale de la phase 04 sans validation intermédiaire. Les huit modules et les 69 exigences restent le périmètre de référence. La phase 05 et toute nouvelle publication Git restent distinctes.
+La modélisation conserve les huit modules et les 69 exigences comme périmètre de référence. Le protocole sépare sélection, calibrage, test et suivi rétrospectif.
 
 ## Protocole gelé avant évaluation
 
@@ -31,4 +31,4 @@ Les prévisions ponctuelles améliorent la référence hebdomadaire sur le test 
 
 [Rapport de clôture](PHASE_04_COMPLETION_REPORT.md) · [Rapport visuel local](../../reports/phase04/20261213T171851501627Z/index.html) · [Recette](../../reports/phase04/validation/20261213T172324345128Z/report.json) · [Réserves](PHASE_04_REMAINING.md)
 
-La phase 04 est livrée techniquement avec réserves. La phase 05 n’est pas engagée ; aucun commit ni push de phase 04. Les données, modèles et dérivés restent locaux.
+La phase 04 est livrée techniquement avec réserves. Le code est publié dans `6be619d`. Les données, modèles et dérivés restent locaux.

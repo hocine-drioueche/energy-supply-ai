@@ -21,4 +21,4 @@ Ces limites conservent les huit modules et les 69 exigences. Les [réserves des 
 | Conservation et droits | Bruts, rapports antérieurs et sorties conservés localement. Pas de cotations Investing utilisées ; leurs restrictions restent en vigueur. Droits par fournisseur à vérifier avant transfert. |
 | Validation | Tests, rejeu identique et rapprochements démontrent la cohérence du prototype sous ses hypothèses ; ils ne certifient pas un service de facturation ni la réglementation actuelle. |
 
-La phase 06 est terminée techniquement avec ces réserves. Sa validation, tout commit/push et le passage en phase 07 exigent l’autorisation explicite du propriétaire.
+La phase 06 est terminée techniquement avec ces réserves. Le code est publié avec la phase 07 dans `e3258ce` ; les sorties détaillées restent locales.

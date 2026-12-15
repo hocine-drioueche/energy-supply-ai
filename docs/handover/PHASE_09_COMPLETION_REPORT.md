@@ -1,6 +1,6 @@
 # Clôture technique de phase 09 — 14 décembre 2026
 
-La phase 09 « API et MCP » est terminée techniquement, avec les [réserves](PHASE_09_REMAINING.md), conformément au [protocole](PHASE_09_STATE.md). Le propriétaire valide la clôture avec réserves en répondant « ok je valide » à la demande de publication et de passage en phase 10. La phase 08 a été publiée sur `origin/main` dans `3ca17e4`, comme demandé. Aucun commit/push de phase 09 ni passage en phase 10 effectué ; huit modules et 69 exigences conservés.
+La phase 09 « API et MCP » est terminée techniquement, avec les [réserves](PHASE_09_REMAINING.md), conformément au [protocole](PHASE_09_STATE.md). La phase 08 est publiée dans `3ca17e4` et la phase 09 dans `1e66893` ; huit modules et 69 exigences conservés.
 
 ## Livrables
 
@@ -23,7 +23,7 @@ Chaque appel métier possède un identifiant relié à un événement local : UT
 | Rejeu | [Recette de rejeu](../../reports/phase09/20261214T200707539786Z/report.json) : **67 artefacts identiques**, dont quarante exports, vingt sélections JSON, schéma OpenAPI, descriptions MCP et résultats canoniques. Sources, code, versions enregistrées et comptes identiques. UUID, temps et journaux techniques exclus de cette comparaison. |
 | Tests | [Journal final](../../reports/phase09/validation/20261214T200654200085Z/tests.log) : **154 tests réussis**, dont seize nouveaux. Refus d’accès/intégrité, limites et dates, filtres, absences, export vide/volumineux, journal défaillant/concurrent, erreurs sans entrées brutes, découverte/outils/ressources MCP. Dépendances contrôlées avec `pip check`, sans conflit. |
 
-Les 320 appels nominaux de la recette en mémoire sont journalisés dans son dossier ; les neuf événements des transports réels y sont copiés depuis le journal partagé. Les premières recettes restent conservées : la preuve finale ci-dessus inclut aussi le refus d’export vide pour éviter un CSV sans contexte. Les communications entre threads de TestClient se bloquent dans le sandbox, même sur une application FastAPI vide ; les contrôles REST/MCP et socket ont donc été exécutés hors sandbox avec autorisation. Aucun appel à un service LLM ni système métier réel.
+Les 320 appels nominaux de la recette en mémoire sont journalisés dans son dossier ; les neuf événements des transports réels y sont copiés depuis le journal partagé. Les premières recettes restent conservées : la preuve finale ci-dessus inclut aussi le refus d’export vide pour éviter un CSV sans contexte. Les communications entre threads de TestClient se bloquent dans le sandbox, même sur une application FastAPI vide ; les contrôles REST/MCP et socket ont donc été exécutés dans un environnement permettant les connexions locales. Aucun appel à un service LLM ni système métier réel.
 
 ## Couverture M08 à ce stade
 
@@ -47,4 +47,4 @@ Les autres exigences AI restent destinées à la phase 10 ; aucun LLM, RAG ou ag
 .venv/bin/python -m scripts.audit.check_phase09 --replay reports/phase09/20261214T200453894743Z
 ```
 
-Lancer les serveurs séparément ; le serveur stdio attend un client MCP, comme décrit dans le guide. Chaque recette crée un nouveau dossier UTC. Le propriétaire autorise ensuite la publication de phase 09 et la réalisation de phase 10. La publication de phase 10 et le passage en phase 11 restent soumis à une nouvelle validation explicite.
+Lancer les serveurs séparément ; le serveur stdio attend un client MCP, comme décrit dans le guide. Chaque recette crée un nouveau dossier UTC. Les recettes conservent les versions et limites propres à la livraison locale.

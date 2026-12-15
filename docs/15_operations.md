@@ -18,8 +18,8 @@ L’import MLflow utilise un SQLite et un répertoire d’artefacts propres à c
 
 ```bash
 .venv/bin/python -m scripts.operations.runtime \
-  --bundle reports/phase11/bundles/2120995a389abe0b00144574ecd2f0341cc5d249d5ca7938a22016041fa2140a \
-  --bundle-id 2120995a389abe0b00144574ecd2f0341cc5d249d5ca7938a22016041fa2140a \
+  --bundle reports/phase11/bundles/53759d6eaab6bf76d3c3f1c231537de738848ef481f806d300eee9c221498c42 \
+  --bundle-id 53759d6eaab6bf76d3c3f1c231537de738848ef481f806d300eee9c221498c42 \
   --state reports/runtime/phase11-service
 ```
 
@@ -57,6 +57,6 @@ La recette utilise exclusivement le profil Minikube `energy-phase11-20261215`, C
 
 Les recettes écrivent un nouvel emplacement UTC. Le rejeu compare les sources, code, versions et résultats déterministes ; les UUID, temps, fichiers SQLite, noms des segments et couches Docker en sont exclus. Les vingt tables servies sont rapprochées intégralement des CSV canoniques par lecture indépendante. Les journaux sont restaurés et comparés octet pour octet dans chaque recette.
 
-Le workflow GitHub Actions possède uniquement `contents: read`, désactive les télémétries et n’utilise aucune clé. La sélection `not local_data` utilise des fixtures synthétiques et la documentation versionnée ; les tests exigeant les rapports locaux sont exécutés dans la suite complète locale. Ruff contrôle le périmètre de phase 11 et les deux API modifiées. La CI ne publie aucune image et ne déploie rien. Son exécution sur GitHub dépend d’une future publication autorisée par le propriétaire.
+Le workflow GitHub Actions possède uniquement `contents: read`, désactive les télémétries et n’utilise aucune clé. La sélection `not local_data` utilise des fixtures synthétiques et la documentation versionnée ; les tests exigeant les rapports locaux sont exécutés dans la suite complète locale. Ruff contrôle le périmètre de phase 11 et les deux API modifiées. La CI ne publie aucune image et ne déploie rien. Les exécutions GitHub sont référencées dans la clôture finale avec leur commit de livraison.
 
 Références : [MLflow, stockage local SQLite](https://mlflow.org/docs/latest/self-hosting/), [API du registre](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.client.html), [DVC autonome](https://doc.dvc.org/command-reference/init), [configuration du cache](https://doc.dvc.org/command-reference/config).

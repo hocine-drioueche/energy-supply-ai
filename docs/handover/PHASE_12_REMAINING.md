@@ -1,6 +1,6 @@
 # Réserves finales du prototype
 
-La phase 12 clôt la livraison technique, pas la qualification opérationnelle de toutes les exigences. Les huit modules et les 69 exigences restent conservés dans la [matrice](../16_requirements_coverage.md). Le propriétaire a ensuite autorisé explicitement « commit et push » ; la livraison `4e6740a` est publiée sur `origin/main`.
+La phase 12 clôt la livraison technique, pas la qualification opérationnelle de toutes les exigences. Les huit modules et les 69 exigences restent conservés dans la [matrice](../16_requirements_coverage.md). La livraison `4e6740a` est publiée sur `origin/main`.
 
 | Réserve | Situation finale et condition avant extension |
 |---|---|

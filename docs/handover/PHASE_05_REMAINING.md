@@ -17,4 +17,4 @@ Ces limites conservent les huit modules et les 69 exigences. Les réserves de do
 | Disponibilité et droits | Collectes tardives, premières disponibilités historiques inconnues. Sorties, indices dérivés et classeur locaux uniquement. Droits par fournisseur à vérifier avant transfert. |
 | Suite | La tarification publique de phase 06 devra rester distincte de ces coûts fictifs et des coûts réels d’approvisionnement, inconnus. Les simulations ne prouvent pas les marges commerciales de Viteos. |
 
-Aucune action réelle, nomination, transaction ou notification externe n’est déclenchée. Le passage en phase 06 et toute publication du nouveau lot restent soumis aux autorisations explicites du propriétaire.
+Aucune action réelle, nomination, transaction ou notification externe n’est déclenchée. Les résultats restent attachés aux hypothèses et aux limites de cette simulation.

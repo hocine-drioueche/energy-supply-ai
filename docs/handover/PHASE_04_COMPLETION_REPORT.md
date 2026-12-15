@@ -1,6 +1,6 @@
 # Clôture technique — phase 04
 
-**13 décembre 2026 · Modélisation rétrospective livrée avec réserves.** Le propriétaire a autorisé l’exécution intégrale de cette phase. Les huit modules et les 69 exigences restent le périmètre de référence. La phase 05 n’est pas engagée ; aucun portefeuille réel, ordre ou nomination n’est exécuté.
+**13 décembre 2026 · Modélisation rétrospective livrée avec réserves.** Les huit modules et les 69 exigences restent le périmètre de référence. La phase 05 n’est pas engagée ; aucun portefeuille réel, ordre ou nomination n’est exécuté.
 
 ## Livrables et preuves
 
@@ -57,4 +57,4 @@ Le registre conserve six recettes retenues, les références calibrées et les c
 
 L’inférence opérationnelle refuse les modèles non promus et les disponibilités non prouvées. Le mode rétrospectif doit être demandé explicitement ; une demande nécessitant des observations récentes absentes est refusée aussi. Les charges disponibles s’arrêtent au 31.10.2026 : une demande courante de décembre ne devient pas une prévision valide par remplissage des jours manquants.
 
-Les [réserves détaillées](PHASE_04_REMAINING.md) conditionnent les suites. Les [commandes de reproduction](../08_data_workflow.md) permettent construction, rejeu, recette, inférence et réentraînement. Aucun brut ni rapport antérieur n’est remplacé. Les sorties, modèles et données restent locaux et exclus de Git. Aucun commit ni push de phase 04 ; phase 05 non engagée.
+Les [réserves détaillées](PHASE_04_REMAINING.md) conditionnent les suites. Les [commandes de reproduction](../08_data_workflow.md) permettent construction, rejeu, recette, inférence et réentraînement. Aucun brut ni rapport antérieur n’est remplacé. Les sorties, modèles et données restent locaux et exclus de Git. Le code de phase 04 est publié dans `6be619d`.

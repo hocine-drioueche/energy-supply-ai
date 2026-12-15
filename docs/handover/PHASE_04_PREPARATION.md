@@ -1,6 +1,6 @@
 # Préparation de la phase 04 — sans démarrage
 
-Ce dossier est un livrable de la phase 03. Il propose le protocole à utiliser après autorisation de la modélisation, dans les limites du [registre des réserves](PHASE_03_REMAINING.md).
+Ce dossier est un livrable de la phase 03. Il propose le protocole à utiliser pour la modélisation, dans les limites du [registre des réserves](PHASE_03_REMAINING.md).
 
 ## Problèmes séparés
 

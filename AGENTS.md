@@ -2,7 +2,7 @@
 
 Commencer par [l’état du projet](docs/handover/PROJECT_STATE.md), le [contexte](docs/handover/PROJECT_CONTEXT.md) et les [exigences](docs/02_business_requirements.md). Préserver les huit modules et les 69 exigences. Traiter les données de portefeuille comme simulées. Les données publiques nationales et cantonales gardent leur périmètre.
 
-Travailler en français, écrire le code et nommer les variables en anglais. Utiliser .venv/bin/python et .venv/bin/python -m pip. Préserver tous les bruts et rapports antérieurs. Réserver chaque secret à son service et exclure sa valeur des sorties. Conserver localement les cotations Investing et les exports dérivés. Tout commit, push et passage de phase requiert une validation explicite du propriétaire. Proscrire les réinitialisations destructives et les push forcés.
+Travailler en français, écrire le code et nommer les variables en anglais. Rédiger les documents dans la voix de Hocine Drioueche, sans référence aux échanges avec un assistant ni aux accords conversationnels. Utiliser .venv/bin/python et .venv/bin/python -m pip. Préserver tous les bruts et rapports antérieurs. Réserver chaque secret à son service et exclure sa valeur des sorties. Conserver localement les cotations Investing et les exports dérivés. Tout commit, push et passage de phase requiert une validation explicite du propriétaire. Proscrire les réinitialisations destructives et les push forcés.
 
 Suivre les [règles de qualité](docs/handover/QUALITY_STANDARDS.md), le [mode de travail](docs/handover/AUTONOMOUS_WORKFLOW.md) et le [registre des décisions](docs/handover/TECHNICAL_DECISIONS.md). Mettre à jour l’état après chaque lot significatif.
 

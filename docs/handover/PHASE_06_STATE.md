@@ -1,8 +1,8 @@
 # Phase 06 — Tarification publique et factures simulées
 
-Le propriétaire autorise toute la phase 06 après publication de la phase 05 (`f997ada`). Aucun commit/push de phase 06 ni passage en phase 07 sans nouvelle validation.
+La tarification publique prolonge le portefeuille simulé de phase 05 (`f997ada`). Les calculs distinguent barèmes sources, profils fictifs et coûts internes inconnus.
 
-**Clôture technique au 14 décembre 2026 :** les lots ci-dessous sont livrés et la recette du code courant passe. Consulter le [rapport de clôture](PHASE_06_COMPLETION_REPORT.md) et les [réserves](PHASE_06_REMAINING.md). Validation du propriétaire attendue.
+**Clôture technique au 14 décembre 2026 :** les lots ci-dessous sont livrés et la recette du code courant passe. Consulter le [rapport de clôture](PHASE_06_COMPLETION_REPORT.md) et les [réserves](PHASE_06_REMAINING.md).
 
 ## Protocole avant résultats
 

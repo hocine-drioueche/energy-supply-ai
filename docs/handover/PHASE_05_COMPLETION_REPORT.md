@@ -1,6 +1,6 @@
 # Clôture technique — phase 05
 
-**13 décembre 2026 · Portefeuille et risques simulés livrés avec hypothèses documentées.** Après le commit/push de phase 04 (`6be619d`), le propriétaire a autorisé l’exécution intégrale de phase 05. Les huit modules et les 69 exigences restent le périmètre de référence. Aucun contrat réel, transaction ou nomination ; phase 06 non engagée.
+**13 décembre 2026 · Portefeuille et risques simulés livrés avec hypothèses documentées.** Cette phase prolonge la modélisation rétrospective de phase 04 (`6be619d`) avec un portefeuille simulé. Les huit modules et les 69 exigences restent le périmètre de référence. Aucun contrat réel, transaction ou nomination ; phase 06 non engagée.
 
 ## Livrables et preuves
 
@@ -54,4 +54,4 @@ Un rejeu utilise les indices 2025 et une trajectoire de demande réalisée ficti
 | RSK-08–09 | VaR/ES par masse de queue, trois horizons/niveaux, 10 000 trajectoires et graines conservées. |
 | RSK-10 | Quatre stratégies comparées sur mêmes scénarios, neuf stress, hypothèses et convergence. |
 
-Les [réserves](PHASE_05_REMAINING.md) conditionnent l’exploitation : absence de courbe forward et de base horaire, financement, appels de marge, fiscalité, coûts réseau, spreads, liquidité et probabilités de défaut non modélisés. Les prix de contrats, besoins clients et limites de risque de Viteos restent inconnus. Le gaz demeure non qualifié. Aucune transaction ou action réelle, aucun commit/push de phase 05, phase 06 non engagée.
+Les [réserves](PHASE_05_REMAINING.md) conditionnent l’exploitation : absence de courbe forward et de base horaire, financement, appels de marge, fiscalité, coûts réseau, spreads, liquidité et probabilités de défaut non modélisés. Les prix de contrats, besoins clients et limites de risque de Viteos restent inconnus. Le gaz demeure non qualifié. Aucune transaction ou action réelle. Le code de phase 05 est publié dans `f997ada`.

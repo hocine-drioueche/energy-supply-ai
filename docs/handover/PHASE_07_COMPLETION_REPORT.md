@@ -1,6 +1,6 @@
 # Clôture technique de phase 07 — 14 décembre 2026
 
-La phase 07 autorisée est terminée techniquement, avec les [réserves](PHASE_07_REMAINING.md). Le propriétaire a validé sa clôture le 14 décembre 2026. Aucun commit/push ni passage en phase 08 effectué. Les huit modules et les 69 exigences restent inchangés.
+La phase 07 est terminée techniquement, avec les [réserves](PHASE_07_REMAINING.md). La clôture technique date du 14 décembre 2026 ; le code est publié avec la phase 06 dans `e3258ce`. Les huit modules et les 69 exigences restent inchangés.
 
 ## Livrables
 

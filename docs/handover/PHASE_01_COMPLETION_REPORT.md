@@ -1,6 +1,6 @@
 # Rapport de clôture — phase 01
 
-**10 décembre 2026 · Clôture validée par le propriétaire avec la réserve A44.** Le dossier couvre les huit modules et les 69 exigences. La réserve technique principale concerne le prix day-ahead suisse ENTSO-E. Le service a fourni la charge, sa prévision, la production et le flux physique testés.
+**10 décembre 2026 · Clôture documentaire avec la réserve A44.** Le dossier couvre les huit modules et les 69 exigences. La réserve technique principale concerne le prix day-ahead suisse ENTSO-E. Le service a fourni la charge, sa prévision, la production et le flux physique testés.
 
 ## 1. Résumé exécutif
 
@@ -77,7 +77,7 @@ Conserver code, notices autorisées et petits manifestes dans Git après approba
 
 ## 11. Critères de validation
 
-Les quinze familles disposent d’une fiche et d’une évaluation. Catalogue, dictionnaire, règles d’ingestion et de qualité, limitations, droits et stratégie de stockage sont documentés. La préservation du brut est vérifiée. Le critère de qualification du flux de prix A44 est ouvert au niveau de ce produit. Le propriétaire a accepté cette réserve pour la clôture documentaire le 10 décembre 2026. La qualification du flux reste requise avant son utilisation en M03–M05.
+Les quinze familles disposent d’une fiche et d’une évaluation. Catalogue, dictionnaire, règles d’ingestion et de qualité, limitations, droits et stratégie de stockage sont documentés. La préservation du brut est vérifiée. Le critère de qualification du flux de prix A44 est ouvert au niveau de ce produit. Cette réserve accompagne la clôture documentaire du 10 décembre 2026. La qualification du flux reste requise avant son utilisation en M03–M05.
 
 ## 12. Recommandations pour la phase 02
 

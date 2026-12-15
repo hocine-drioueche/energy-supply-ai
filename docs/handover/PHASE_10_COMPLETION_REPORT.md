@@ -1,6 +1,6 @@
 # Clôture technique de phase 10 — 14 décembre 2026
 
-La phase 10 « RAG et agents IA » est terminée techniquement, avec les [réserves](PHASE_10_REMAINING.md), conformément au [protocole](PHASE_10_STATE.md). Le propriétaire valide ensuite sa clôture avec réserves en demandant son commit/push et la phase 11 complète. La phase 09 est publiée dans `1e66893` sur `origin/main`, comme validé. Aucun commit/push de phase 10 ni passage en phase 11 effectué ; huit modules et 69 exigences conservés.
+La phase 10 « RAG et agents IA » est terminée techniquement, avec les [réserves](PHASE_10_REMAINING.md), conformément au [protocole](PHASE_10_STATE.md). La phase 09 est publiée dans `1e66893` et la phase 10 dans `f0bea3f` ; huit modules et 69 exigences conservés.
 
 ## Livrables et périmètre
 
@@ -20,7 +20,7 @@ Le mode local fait référence pour la recette et le rejeu. Les intentions reste
 | Rejeu | [Recette de rejeu](../../reports/phase10/20261214T204858107485Z/report.json) : **96 artefacts identiques**, dont 43 réponses JSON et 43 rapports Markdown, index, graphe, évaluation, schéma et résultats de transport. Quarante-trois empreintes de sources, code et versions enregistrées identiques. UUID, temps, journaux et réponse LLM exclus. |
 | Tests | [Journal final](../../reports/phase10/validation/20261214T204808579256Z/tests.log) : **175 tests réussis**, dont vingt et un nouveaux ; corpus, altérations, citations, plans fermés, absences, refus, fournisseur simulé, journal défaillant, REST, MCP et Streamlit AppTest. `pip check` sans conflit. |
 
-Les contrôles clients et sockets ont été exécutés hors sandbox avec autorisation, selon la contrainte déjà établie en phase 09. Aucun audit de collecte antérieur n’est répété et aucun brut ou rapport antérieur n’est remplacé. Les entrées brutes et questions ne sont pas ajoutées aux journaux ; les UUID du graphe sont reliés aux identifiants des appels MCP.
+Les contrôles clients et sockets utilisent un environnement permettant les connexions locales, selon la contrainte déjà établie en phase 09. Aucun audit de collecte antérieur n’est répété et aucun brut ou rapport antérieur n’est remplacé. Les entrées brutes et questions ne sont pas ajoutées aux journaux ; les UUID du graphe sont reliés aux identifiants des appels MCP.
 
 ## Contrôles OpenAI et limite conservée
 
@@ -58,4 +58,4 @@ La couverture ci-dessus est celle du prototype autorisé ; elle ne lève pas les
 .venv/bin/python -m scripts.audit.check_phase10 --replay reports/phase10/20261214T204812220885Z
 ```
 
-Lancer les serveurs séparément ; le serveur stdio attend un client MCP. Le contrôle distant optionnel utilise `--live-openai`, sans garantie de succès, et reste séparé du rejeu local. Le propriétaire valide ensuite cette clôture avec réserves et autorise la publication de phase 10, puis la phase 11 complète. Publication de phase 11 et passage en phase 12 nécessitent une nouvelle validation explicite.
+Lancer les serveurs séparément ; le serveur stdio attend un client MCP. Le contrôle distant optionnel utilise `--live-openai`, sans garantie de succès, et reste séparé du rejeu local. La publication de phase 10 dans `f0bea3f` conserve ces limites, notamment la non-promotion du mode LLM.

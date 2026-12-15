@@ -1,6 +1,6 @@
 # Phase 09 — API et MCP
 
-Le 14 décembre 2026, le propriétaire demande le commit/push de phase 08, puis la phase suivante « jusqu’au bout ». La phase 08 est publiée sur `origin/main` dans `3ca17e4`. L’autorisation couvre toute la réalisation locale de phase 09, ses tests et sa recette. Aucun commit/push de phase 09 ni passage en phase 10 n’est autorisé par cette instruction.
+Les interfaces API et MCP réutilisent le contrat du dashboard de phase 08, publié dans `3ca17e4`. La recette couvre les calculs, les refus et les transports locaux.
 
 ## Protocole avant résultats
 
@@ -18,4 +18,4 @@ AI-04 et AI-05 sont livrés comme interfaces locales ; AI-08, AI-09 et AI-10 son
 
 ## Recette terminée
 
-La [clôture technique](PHASE_09_COMPLETION_REPORT.md) est validée avec réserves par le propriétaire : vingt tables, 108 pages vérifiées sur chaque interface, quarante exports, 67 artefacts identiques au rejeu et 154 tests réussis. Les cinq outils et deux ressources sont également vérifiés par stdio réel ; le serveur HTTP local a été contrôlé puis arrêté. Le [guide](../13_api_mcp.md) et les [réserves](PHASE_09_REMAINING.md) décrivent l’exploitation locale et les limites conservées. Le propriétaire autorise ensuite le commit/push de phase 09 et le passage en phase 10.
+La [clôture technique](PHASE_09_COMPLETION_REPORT.md) est livrée avec réserves : vingt tables, 108 pages vérifiées sur chaque interface, quarante exports, 67 artefacts identiques au rejeu et 154 tests réussis. Les cinq outils et deux ressources sont également vérifiés par stdio réel ; le serveur HTTP local a été contrôlé puis arrêté. Le [guide](../13_api_mcp.md) et les [réserves](PHASE_09_REMAINING.md) décrivent l’exploitation locale et les limites conservées. Le code de phase 09 est publié dans `1e66893`.

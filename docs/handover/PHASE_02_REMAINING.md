@@ -19,6 +19,6 @@ Ces réserves qualifient les usages des produits livrés. Une archive de pages o
 | SRC-13–14 | Change BNS/BCE, taux croisé et comparaison mensuelle | Conventions de fixing distinctes ; disponibilité attestée par réception locale uniquement. Pas de taux mensuel rétrospectif utilisé comme information connue au début du mois. |
 | SRC-15 | Prix moyens, 27 indices, poids et contributions, autres cellules archivées | Éditions, bases et mesures séparées ; poids manquants conservés ; les contributions ne sont pas additionnées sans hiérarchie. Les conversions s’appliquent aux seules unités qualifiées. |
 
-Toutes les archives et données dérivées sont locales. Vérifier les licences et droits tiers avant tout transfert, export partagé, indexation partagée ou déploiement. Le contrôle Git exclut `data/` et les rapports Investing. L’autorisation de terminer la phase 02 n’autorise pas un commit, un push ou le démarrage de la phase 03.
+Toutes les archives et données dérivées sont locales. Vérifier les licences et droits tiers avant tout transfert, export partagé, indexation partagée ou déploiement. Le contrôle Git exclut `data/` et les rapports Investing.
 
 La phase 02 livre une base locale reproductible et ses contrats d’usage. L’industrialisation de toutes les actualisations, l’ordonnancement, le stockage distant, les modèles et les applications sont des travaux ultérieurs selon la [feuille de route](../09_roadmap.md). Les réserves historiques restent dans le [registre de phase 01](PHASE_01_REMAINING.md).

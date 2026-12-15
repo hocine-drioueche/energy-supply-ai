@@ -1,6 +1,6 @@
 # Clôture technique — phase 03
 
-**13 décembre 2026 · Analyse exploratoire livrée avec réserves méthodologiques.** Le propriétaire a autorisé toute cette phase sans validation intermédiaire. Les huit modules, les 69 exigences et les périmètres national/cantonal sont conservés. La phase 04 n’est pas engagée ; aucun modèle n’est entraîné et aucun portefeuille réel n’est reconstitué.
+**13 décembre 2026 · Analyse exploratoire livrée avec réserves méthodologiques.** Les huit modules, les 69 exigences et les périmètres national/cantonal sont conservés. La phase 04 n’est pas engagée ; aucun modèle n’est entraîné et aucun portefeuille réel n’est reconstitué.
 
 ## Livrables et preuves
 
@@ -41,4 +41,4 @@ La cible principale proposée est l’énergie quotidienne du canton NE, distinc
 
 La température réalisée du jour cible, les flux réalisés contemporains et les publications mensuelles non encore disponibles sont interdits comme prédicteurs opérationnels. Les captures météo ne sont éligibles qu’après sélection à l’instant de décision ; leur historique est actuellement insuffisant. Les importations nettes de gaz ne deviennent pas une cible de consommation finale par simple changement de libellé. [Contrat de préparation](PHASE_04_PREPARATION.md)
 
-Les [réserves de phase 03](PHASE_03_REMAINING.md) reprennent les restrictions de phase 02 : A44, droits Investing, unités de staging, disponibilité historique, statut de la production et dates d’effet tarifaires. Aucun brut ni rapport antérieur n’est remplacé. Les sorties analytiques sont exclues de Git. Aucun commit ni push de phase 03 ; le passage en phase 04 requiert une nouvelle autorisation explicite.
+Les [réserves de phase 03](PHASE_03_REMAINING.md) reprennent les restrictions de phase 02 : A44, droits Investing, unités de staging, disponibilité historique, statut de la production et dates d’effet tarifaires. Aucun brut ni rapport antérieur n’est remplacé. Les sorties analytiques sont exclues de Git. Le code de phase 03 est publié dans `0e8647d`.

@@ -1,6 +1,6 @@
 # Phase 03 — Analyse exploratoire
 
-Le propriétaire autorise le 13 décembre 2026 le démarrage et l’exécution de toute la phase 03 sans validation intermédiaire. Cette autorisation concerne l’analyse exploratoire ; la phase 04 et une nouvelle publication Git restent distinctes.
+L’analyse exploratoire couvre les sources publiques disponibles dans le périmètre des huit modules et des 69 exigences. Les résultats restent rétrospectifs et distincts de la modélisation.
 
 ## Critères de livraison
 
@@ -28,4 +28,4 @@ Les lots sont terminés : 32 tables locales, dix figures PNG/SVG, rapport HTML/M
 
 [Rapport de clôture](PHASE_03_COMPLETION_REPORT.md) · [Rapport visuel local](../../reports/phase03/20261213T165031751961Z/index.html) · [Recette](../../reports/phase03/validation/20261213T165343576820Z/report.json) · [Réserves](PHASE_03_REMAINING.md) · [Préparation de phase 04](PHASE_04_PREPARATION.md)
 
-La phase 03 est livrée techniquement avec les réserves documentées. La phase 04 n’est pas engagée. Les portefeuilles futurs restent simulés et les sorties analytiques demeurent locales. Aucun commit ni push de phase 03.
+La phase 03 est livrée techniquement avec les réserves documentées. Les portefeuilles futurs restent simulés et les sorties analytiques demeurent locales. Le code est publié dans `0e8647d`.

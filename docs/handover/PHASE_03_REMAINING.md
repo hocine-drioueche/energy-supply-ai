@@ -16,4 +16,4 @@ Ces limites conditionnent les travaux suivants ; elles ne retirent aucune des 69
 | Périmètres | Consommation cantonale NE, bloc suisse, importations nettes de gaz, prix nationaux de détail et mix déclaré décrivent des objets distincts. Aucune série n’est présentée comme le portefeuille réel de Viteos. |
 | Reproductibilité et droits | Rejeu bit à bit prouvé dans le même environnement local. Une nouvelle édition, un autre catalogue ou un autre environnement peut produire une autre empreinte. Les sorties restent locales ; droits à vérifier avant toute diffusion. |
 
-Les contrats et métriques de la [préparation de phase 04](PHASE_04_PREPARATION.md) ne constituent ni un modèle entraîné ni une autorisation de démarrer la phase suivante.
+Les contrats et métriques de la [préparation de phase 04](PHASE_04_PREPARATION.md) décrivent le protocole de modélisation ; ils ne constituent pas un modèle entraîné.

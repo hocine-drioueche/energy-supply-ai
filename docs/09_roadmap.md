@@ -16,16 +16,21 @@
 | 11 | MLOps, DevOps et Kubernetes |
 | 12 | Tests, documentation et livraison finale |
 
-Les phases 02 à 08 sont livrées et validées avec leurs réserves. Le 14 décembre 2026, le propriétaire autorise le commit/push de phase 08, puis la réalisation complète de la phase 09 « API et MCP ». La publication de phase 09 et le passage en phase 10 « RAG et agents IA » nécessitent une nouvelle validation. [Clôture de phase 08](handover/PHASE_08_COMPLETION_REPORT.md) · [Réserves de phase 08](handover/PHASE_08_REMAINING.md) · [État courant](handover/PROJECT_STATE.md)
+La feuille de route initiale est achevée jusqu’à la phase 12. Les huit modules et les 69 exigences restent documentés, avec leurs conditions de qualification. Les portefeuilles, factures et GO sont simulés ; les séries publiques conservent leur périmètre.
 
-La phase 08 est publiée dans `3ca17e4` sur `origin/main`. La phase 09 est terminée techniquement : API locale et MCP stdio, 154 tests réussis et 67 artefacts identiques au rejeu. Sa [clôture technique](handover/PHASE_09_COMPLETION_REPORT.md) reste soumise au propriétaire avec ses [réserves](handover/PHASE_09_REMAINING.md). Aucun passage en phase 10 effectué.
+| Livraison | Version publiée | Résultat et réserves |
+|---|---|---|
+| Phase 02 | `1703555` | Préparation et traçabilité des données ; séries qualifiées distinctes du staging. |
+| Phase 03 | `0e8647d` | Analyse exploratoire rétrospective, sans assimilation à un portefeuille réel. |
+| Phase 04 | `6be619d` | Modèles CH/NE, intervalles sous-couvrants et absence de promotion opérationnelle. |
+| Phase 05 | `f997ada` | Portefeuille fictif, scénarios et risques de dépassement de budget. |
+| Phases 06–07 | `e3258ce` | Tarification publique, production publiée, mix et GO simulées ; anomalies conservées. |
+| Phase 08 | `3ca17e4` | Huit vues Streamlit, vingt tables et exports locaux. |
+| Phase 09 | `1e66893` | REST et MCP locaux, calculs déterministes et journaux. |
+| Phase 10 | `f0bea3f` | Corpus local, sept spécialistes, rapports sourcés ; OpenAI optionnel non promu. |
+| Phase 11 | `a8636ac` | MLflow/DVC, journaux et livraison Docker/Kubernetes testée localement. |
+| Phase 12 | `4e6740a` | Livraison finale, 209 tests locaux, 161 tests sans données privées et parcours navigateur. |
 
-Le propriétaire valide ensuite la clôture et la publication de phase 09, ainsi que la réalisation complète de phase 10 « RAG et agents IA ». Publication de phase 10 et passage en phase 11 restent soumis à sa validation explicite.
+La livraison finale vérifie dix artefacts par recette et rejeu. La matrice conserve explicitement les exigences partielles et conditionnelles ; elle ne constitue pas une qualification opérationnelle totale. Aucune nouvelle phase ou promotion automatique n’est définie.
 
-La phase 09 est publiée dans `1e66893`. La phase 10 est terminée techniquement : copilot local, dix-huit documents, sept spécialistes, 175 tests et 96 artefacts locaux identiques au rejeu. Sa [clôture](handover/PHASE_10_COMPLETION_REPORT.md) est soumise au propriétaire avec ses [réserves](handover/PHASE_10_REMAINING.md), notamment la recherche documentaire à 8/10 et la variabilité du mode OpenAI non promu. Aucun passage en phase 11 effectué.
-
-Le propriétaire valide ensuite la phase 10 avec ses réserves, son commit/push et la réalisation complète de phase 11 « MLOps, DevOps et Kubernetes ». Publication de phase 11 et passage en phase 12 nécessitent une nouvelle validation.
-
-La phase 10 est publiée dans `f0bea3f`. La phase 11 est terminée techniquement : MLflow/DVC locaux, surveillance, journaux et livraison Docker/Kubernetes réellement testée sur un cluster isolé, puis arrêté. Les 190 tests passent, dont 142 indépendants des données privées ; trente artefacts sont identiques au rejeu. [Clôture et preuves](handover/PHASE_11_COMPLETION_REPORT.md) · [Réserves](handover/PHASE_11_REMAINING.md). Le propriétaire autorise le commit et le push de phase 11 le 15 décembre 2026 (« ok commit et push »). La phase 12 reste soumise à une nouvelle validation.
-
-La phase 11 est publiée dans `a8636ac`, avec CI distante verte. Le propriétaire autorise ensuite la phase 12 complète, puis précise un périmètre jusqu’au commit : réalisation et commit couverts, push différé. La livraison finale conserve les huit modules et 69 exigences, sans qualification opérationnelle totale : 209 tests locaux, 161 sans données privées, parcours navigateur et téléchargements rapprochés, dix artefacts de livraison vérifiés par recette et rejeu. [Clôture finale](handover/PHASE_12_COMPLETION_REPORT.md) · [Réserves finales](handover/PHASE_12_REMAINING.md) · [Prise en main](17_user_guide.md). Aucune nouvelle phase ou promotion automatique prévue.
+[Clôture finale](handover/PHASE_12_COMPLETION_REPORT.md) · [Réserves finales](handover/PHASE_12_REMAINING.md) · [Matrice des exigences](16_requirements_coverage.md) · [Guide utilisateur](17_user_guide.md) · [État courant](handover/PROJECT_STATE.md)
