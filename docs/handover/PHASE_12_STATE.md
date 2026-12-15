@@ -18,3 +18,9 @@ Les portefeuilles, factures et GO restent simulés ; les séries publiques conse
 ## Résultat de clôture
 
 Réalisation technique achevée : matrice exhaustive, guide utilisateur, diagnostic du clone, archive autonome, parcours navigateur, 209 tests locaux et 161 tests sans données privées réussis. Les dix artefacts de livraison et les preuves antérieures sont vérifiés par la recette et son rejeu. La [clôture](PHASE_12_COMPLETION_REPORT.md) et les [réserves finales](PHASE_12_REMAINING.md) distinguent le prototype livré de sa qualification opérationnelle. Commit autorisé ; push différé selon le dernier périmètre annoncé au propriétaire.
+
+## Publication autorisée et réalisée
+
+Le propriétaire donne ensuite l’instruction explicite « commit et push ». Le commit de livraison `4e6740a` est publié sur `origin/main`. La restriction précédente au seul commit est levée ; les recettes et l’archive de sources de clôture restent attachées à ce commit. Cette note de publication ne change aucun calcul ou contrat métier.
+
+La [CI GitHub de `4e6740a`](https://github.com/hocine-drioueche/energy-supply-ai/actions/runs/49626035430) est réussie : installation, dépendances, Ruff et tests synthétiques. Observation conservée localement dans `reports/phase12/ci/20261215T192228995925Z/report.json`.

@@ -1,6 +1,6 @@
 # Réserves finales du prototype
 
-La phase 12 clôt la livraison technique, pas la qualification opérationnelle de toutes les exigences. Les huit modules et les 69 exigences restent conservés dans la [matrice](../16_requirements_coverage.md). Le propriétaire a autorisé la réalisation et le commit ; le dernier périmètre annoncé s’arrête avant push.
+La phase 12 clôt la livraison technique, pas la qualification opérationnelle de toutes les exigences. Les huit modules et les 69 exigences restent conservés dans la [matrice](../16_requirements_coverage.md). Le propriétaire a ensuite autorisé explicitement « commit et push » ; la livraison `4e6740a` est publiée sur `origin/main`.
 
 | Réserve | Situation finale et condition avant extension |
 |---|---|
@@ -14,7 +14,7 @@ La phase 12 clôt la livraison technique, pas la qualification opérationnelle d
 | Données et droits | Clone et archive ne contiennent pas les données métier. Bruts, modèles, Investing et exports restent locaux. Avant tout transfert, établir les droits par fournisseur ; aucune licence globale de données n’est inférée. |
 | Déploiement | Docker/Kubernetes testés localement en phase 11, sans déploiement public/multiutilisateur ni haute disponibilité. Les corrections de phase 12 concernent l’interface et la livraison ; l’image de phase 11 n’est pas présentée comme une image reconstruite avec le code final. |
 | Tests et navigateurs | Recette Chromium grand écran et viewport mobile 390×844, téléchargements réels et sources rapprochées. Ce contrôle lève l’absence de navigateur des phases 08/10 pour les parcours testés, sans certifier tous les appareils, l’accessibilité ou tous les scénarios. |
-| CI et dépendances | CI distante de phase 11 verte. Phase 12 : sélection sans données et archive autonome testées localement ; CI distante du commit final non exécutée tant que son push est différé. Versions figées sans verrou des distributions par empreinte ; avertissement SQLAlchemy connu dans MLflow. |
+| CI et dépendances | CI distante des phases 11 et 12 réussie ; [recette GitHub du commit de livraison `4e6740a`](https://github.com/hocine-drioueche/energy-supply-ai/actions/runs/49626035430). Sélection sans données et archive autonome également testées localement. Versions figées sans verrou des distributions par empreinte ; avertissement SQLAlchemy connu dans MLflow. |
 | Journaux | Verrou, rotation et restaurations locales testés ; pas de garantie d’inviolabilité ni sauvegarde hors site. Segments conservés sans purge : surveillance d’espace requise. |
 
 Les rapports et bruts antérieurs sont préservés. Les réserves propres aux sources demeurent dans les clôtures de phases 01–11 ; aucune nouvelle collecte ou réinterprétation de ces sources n’a été faite pour donner l’apparence de lever ces réserves. Une extension vers l’exploitation exige qualification des sources, évaluation prospective, revue métier et décision explicite de promotion.

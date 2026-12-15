@@ -42,7 +42,7 @@ Le dashboard propose huit vues et des exports CSV/Excel locaux. L’infrastructu
 
 ## Documentation et preuves
 
-Phase 12 terminée techniquement : 209 tests locaux, 161 tests sans données privées et parcours Chromium des huit vues avec téléchargements rapprochés. Dix artefacts de livraison, dont l’archive des sources, sont vérifiés par recette et rejeu. La CI distante de phase 11 est verte ; celle de phase 12 attend son futur push. Les réserves fonctionnelles et statistiques restent explicites.
+Phase 12 terminée techniquement : 209 tests locaux, 161 tests sans données privées et parcours Chromium des huit vues avec téléchargements rapprochés. Dix artefacts de livraison, dont l’archive des sources, sont vérifiés par recette et rejeu. La livraison `4e6740a` est publiée sur `origin/main`, avec [CI distante réussie](https://github.com/hocine-drioueche/energy-supply-ai/actions/runs/49626035430). Les réserves fonctionnelles et statistiques restent explicites.
 
 - [Guide utilisateur et livraison](docs/17_user_guide.md), [dashboard](docs/12_dashboard.md), [API/MCP](docs/13_api_mcp.md), [copilot](docs/14_copilot.md), [exploitation](docs/15_operations.md).
 - [Architecture](docs/06_architecture.md), [méthodologie](docs/07_methodology.md), [workflow des données](docs/08_data_workflow.md), [dictionnaire](docs/04_data_dictionary.md).
