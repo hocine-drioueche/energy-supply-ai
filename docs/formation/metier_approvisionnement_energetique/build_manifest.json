@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-12-15T20:43:36.772686+00:00",
+  "builder": "scripts/training/build_manual.py",
+  "pdf_layout": "Independent typesetting from the same Markdown manuscript; Word pagination may differ.",
+  "sources": {
+    "00_introduction.md": "d55a142bd6a6de117b16b0a69c1bde42cec0ed69fb20ea9fa8141e1d88cbedf5",
+    "01_fondamentaux.md": "7633c4ae913c4da1bac97b8ea31a3aa32d0c412a28f6817a65ea2a33bfc2b06c",
+    "02_acteurs_suisses.md": "14c7fe019c296d17ddab1d6af8d10a46dadf927ba7efc01f0d10f4d8e15f741d",
+    "03_gaz.md": "86f8cbee50f54a4da50a6d86034e5f7cbd8680d376ee3eeff6e9bb048b7a7347",
+    "04_marches.md": "de3102c9c9d082a9dd5459edd37ed75111cab814c8ad63324e32f1b9f6cec37b",
+    "05_contrats.md": "36a183ecedb1e143004df5cb9c63e67ac7d24b1780134f3f8019a80b49f37c5b",
+    "06_edm.md": "bbfb85de2b25f32b1f7d7b596a9ceb6f3987239b5f3d23da234a8588b9ed23ba",
+    "07_prevision.md": "0af0dca27758f5fb1ff6495e08d0a7f9a0b9827714422d19cfb2f2369eebc0db",
+    "08_operations.md": "ca856a04c3f4cb6771aed0862b70b0d269fa13d8aca94a9dae2bba009d115caf",
+    "09_portefeuille.md": "d79d1cfc88f8ee17e8e2b2643ef33544808725cd852be590d7862e83ea85a967",
+    "10_risques.md": "cee0d7cd6c5b341ff226af0d04a416adba20b69c0b27787b0b1e263bb5a100ab",
+    "11_tarifs.md": "a997dc10f49610589571b001d6aa31fae25c4fca20ced4af51592475cf591524",
+    "12_transition_go.md": "8219e34380509c114dd50ab9deee0872cb4d946951b7e975eca4b459e6075ade",
+    "13_business_analyst.md": "66ae4edd3274d7bd9281a68502e91fa6330d9dbe7527b4ab325e72d61d1382bb",
+    "14_ia_exploitation.md": "05c0a52bbd32d1b7230af755947757ef63623ac8e74e9d55bc560670390465e1",
+    "15_cas_complet.md": "0c7212379bd4e30c6ed4703d42f64df0b21e4a0d5ba4d0516be0c6d47cadc1ed",
+    "16_corriges.md": "e8cbbc5903c745eaaaf4a17461d9d5ffe757e4d5643ce1b9f104d7efb8293546",
+    "17_glossaire.md": "9b46538ba923b976bbc03062a8d7a5f824ea8378dd44d90c391a5c97a1e1c0da",
+    "18_formulaire.md": "3a6dd6176c347ff4132dd681f353e4e9723a7cfe59bba2ccfb03e64525cbc692",
+    "19_correspondance.md": "52f21f683fbbb9faf3acf20b8bb79e5cc68519c99eb2d2a3fd41c318ca4e44be",
+    "20_sources.md": "d9f041f46e844a2ce2e57ad812ebea55378ecee15f2309a9d66fea38fcf0a3a0"
+  },
+  "artifacts": {
+    "Manuel_formation_metier_EnergySupply_AI.docx": {
+      "bytes": 301101,
+      "sha256": "fe415ddd4a5388b2db9953126e518af398890774b15dd46c5b6c9c1b1e146b62"
+    },
+    "Manuel_formation_metier_EnergySupply_AI.pdf": {
+      "bytes": 539365,
+      "sha256": "7223708df98aa2b89e5e7581dc8d00e3e515b505af288d3daf656d351c079d27"
+    }
+  },
+  "dependencies": {
+    "python-docx": "1.2.0",
+    "reportlab": "5.1.3",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pypdf": "7.4.0"
+  }
+}

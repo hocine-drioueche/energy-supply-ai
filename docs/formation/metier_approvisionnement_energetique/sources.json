@@ -1,0 +1,218 @@
+[
+  {
+    "id": "S01",
+    "issuer": "ElCom",
+    "title": "Service universel et marché libre",
+    "url": "https://www.elcom.admin.ch/fr/service-universel-et-marche-libre",
+    "purpose": "Accès au marché et périmètre de l’approvisionnement de base.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S02",
+    "issuer": "ElCom",
+    "title": "FAQ : approvisionnement de base",
+    "url": "https://www.elcom.admin.ch/fr/faq-lapprovisionnement-de-base",
+    "purpose": "Conditions et responsabilités ; vérifier la situation juridique du site.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S03",
+    "issuer": "Swissgrid",
+    "title": "Groupes-bilan",
+    "url": "https://www.swissgrid.ch/fr/home/customers/balance-groups.html",
+    "purpose": "Responsabilités des groupes-bilan et cadre des programmes.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S04",
+    "issuer": "Swissgrid",
+    "title": "Données actuelles du réseau",
+    "url": "https://www.swissgrid.ch/fr/home/operation/grid-data/current-data.html",
+    "purpose": "Fréquence du réseau ; données système distinctes du portefeuille.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S05",
+    "issuer": "OFEN",
+    "title": "Office fédéral de l’énergie",
+    "url": "https://www.bfe.admin.ch/fr",
+    "purpose": "Politique énergétique, statistiques et information publique.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S06",
+    "issuer": "ENTSO-E",
+    "title": "Transparency Platform",
+    "url": "https://www.entsoe.eu/data/transparency-platform/",
+    "purpose": "Publication de données européennes ; distinguer zone et type de série.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S07",
+    "issuer": "Gaznat",
+    "title": "Approvisionnement et réseau gazier",
+    "url": "https://www.gaznat.ch/",
+    "purpose": "Rôle de l’entreprise dans la chaîne gazière régionale.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S08",
+    "issuer": "VOénergies",
+    "title": "Facteur de conversion du gaz",
+    "url": "https://www.voe.ch/faq/quest-ce-que-le-facteur-de-conversion",
+    "purpose": "Passage du volume mesuré à une quantité d’énergie.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S09",
+    "issuer": "ICE",
+    "title": "Dutch TTF Natural Gas Futures",
+    "url": "https://www.ice.com/products/27996665/Dutch-TTF-Natural-Gas-Futures",
+    "purpose": "Spécification d’un produit particulier ; ne pas généraliser à tous les contrats TTF.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S10",
+    "issuer": "ENTSOG",
+    "title": "Balancing Network Code",
+    "url": "https://www.entsog.eu/balancing-nc",
+    "purpose": "Cadre européen d’équilibrage gazier ; périmètre distinct du droit suisse.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S11",
+    "issuer": "EPEX SPOT",
+    "title": "Swiss 15-minute products — communiqué du 5 novembre 2026",
+    "url": "https://www.epexspot.com/sites/default/files/download_center_files/2026-11-05_EPEXSPOT_Press%20Release_Swiss%2015MTU_final_1.pdf",
+    "purpose": "Pas de quinze minutes des enchères suisses : négociation le 3 novembre, livraison le 4 novembre 2026.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S12",
+    "issuer": "EEX",
+    "title": "Power Futures",
+    "url": "https://www.eex.com/en/markets/power/power-futures",
+    "purpose": "Catalogue et caractéristiques de produits ; Base suisse, vérifier disponibilité exacte.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S13",
+    "issuer": "ECC",
+    "title": "Margin methodology",
+    "url": "https://www.ecc.de/en/risk-management/margin-methodology",
+    "purpose": "Appels de marge, garantie et risque de liquidité.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S14",
+    "issuer": "ElCom",
+    "title": "Transparence et intégrité du marché",
+    "url": "https://www.elcom.admin.ch/fr/transparence-et-integrite-du-marche",
+    "purpose": "Périmètre et obligations à qualifier avant toute activité réelle.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S15",
+    "issuer": "Hyndman et Athanasopoulos",
+    "title": "Forecasting: Principles and Practice, 3e édition — boîte à outils",
+    "url": "https://otexts.com/fpp3/toolbox.html",
+    "purpose": "Validation temporelle, références et mesure des erreurs ; manuel ouvert.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S16",
+    "issuer": "OFEN",
+    "title": "Marquage de l’électricité",
+    "url": "https://www.bfe.admin.ch/fr/marquage-courant",
+    "purpose": "Information des consommateurs et évolution du dispositif.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S17",
+    "issuer": "Pronovo",
+    "title": "Garanties d’origine : information",
+    "url": "https://pronovo.ch/fr/garanties-dorigine/information/",
+    "purpose": "Fonction du système des garanties d’origine et distinction avec le flux physique.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S18",
+    "issuer": "OFEN",
+    "title": "Guide du marquage de l’électricité",
+    "url": "https://pubdb.bfe.admin.ch/fr/publication/download/933",
+    "purpose": "Guide consulté, notamment pages 15–17 : comptabilité trimestrielle dès l’année de livraison 2027 ; marquage annuel.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S19",
+    "issuer": "ElCom",
+    "title": "FAQ : tarifs de l’électricité",
+    "url": "https://www.elcom.admin.ch/fr/faq-tarifs-de-lelectricite",
+    "purpose": "Composantes et portée des tarifs de détail.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S20",
+    "issuer": "ElCom",
+    "title": "Structures du tarif et du produit",
+    "url": "https://www.elcom.admin.ch/fr/structures-du-tarif-et-du-produit",
+    "purpose": "Catégories et structure des produits ; éviter une comparaison de périmètres différents.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S21",
+    "issuer": "Viteos",
+    "title": "Tarifs électriques",
+    "url": "https://www.viteos.ch/tarifs-electriques/",
+    "purpose": "Tarifs publics ; ne pas en déduire le coût réel d’approvisionnement.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S22",
+    "issuer": "GHG Protocol",
+    "title": "Scope 2 Guidance",
+    "url": "https://ghgprotocol.org/scope-2-guidance",
+    "purpose": "Méthodes location-based et market-based ; pas de preuve automatique d’émissions évitées.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S23",
+    "issuer": "Swissgrid",
+    "title": "Énergie d’ajustement",
+    "url": "https://www.swissgrid.ch/fr/home/customers/topics/bgm/balance-energy",
+    "purpose": "Règlement des déséquilibres ; les exemples du manuel restent simplifiés.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S24",
+    "issuer": "Swissgrid",
+    "title": "Cadre juridique des groupes-bilan",
+    "url": "https://www.swissgrid.ch/fr/home/customers/topics/legal-system.html",
+    "purpose": "Documents contractuels officiels ; vérifier la version applicable à la livraison.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S25",
+    "issuer": "Acerbi et Tasche",
+    "title": "On the coherence of Expected Shortfall",
+    "url": "https://arxiv.org/abs/cond-mat/0105191",
+    "purpose": "Définition de l’Expected Shortfall ; attention à la masse fractionnaire d’une distribution discrète.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S29",
+    "issuer": "Administration fédérale des contributions",
+    "title": "Taux de la TVA suisse",
+    "url": "https://www.estv.admin.ch/fr/taux-de-la-tva-suisse",
+    "purpose": "Taux normal de 8,1 % à la date de consultation ; base taxable fictive dans l’exercice.",
+    "consulted": "2026-12-15"
+  },
+  {
+    "id": "S30",
+    "issuer": "Viteos",
+    "title": "Tarifs gaz naturel et biogaz",
+    "url": "https://www.viteos.ch/tarifs-gaz-naturel-biogaz/",
+    "purpose": "Tarifs publics ; conserver les désaccords PDF/site identifiés dans le projet.",
+    "consulted": "2026-12-15"
+  }
+]
