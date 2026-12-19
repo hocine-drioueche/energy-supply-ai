@@ -2,6 +2,8 @@
 
 J’ai conçu EnergySupply AI comme un prototype indépendant de Data Science, Business Intelligence, IA et MLOps pour l’approvisionnement énergétique suisse. Le cas d’usage est inspiré de Viteos, sans affiliation officielle ni accès à ses systèmes internes.
 
+Mon parcours professionnel s’inscrit entièrement dans le domaine de la santé, avec plus de treize ans dans le secteur hospitalier en France. Ce projet de portfolio applique mes compétences statistiques et data à un autre domaine métier ; il ne représente pas une expérience professionnelle dans l’énergie.
+
 Les huit modules et les 69 exigences sont conservés dans le [cahier des charges](docs/02_business_requirements.md) et la [matrice de traçabilité](docs/16_requirements_coverage.md). Les portefeuilles, factures et GO sont simulés ; les séries publiques CH/NE gardent leur périmètre. Les modèles et le LLM ne sont pas promus pour l’exploitation.
 
 ## Démarrer

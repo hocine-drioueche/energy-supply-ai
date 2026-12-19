@@ -24,13 +24,15 @@ UNITS = {"temperature_2m": "°C", "relative_humidity_2m": "%", "dew_point_2m": "
          "surface_pressure": "hPa", "cloud_cover": "%", "apparent_temperature": "°C"}
 
 
-def station_params():
+def station_params(*, model=MODEL, days=DAYS):
+    if (model, days) not in ((MODEL, DAYS), ('gfs_global', 10)):
+        raise ValueError('Contrat de prévision inconnu')
     with (ROOT / "reports/audit/meteosuisse/selected_stations.csv").open(newline="") as stream:
         return {r["station_abbr"]: {"latitude": r["station_coordinates_wgs84_lat"],
                                     "longitude": r["station_coordinates_wgs84_lon"],
-                                    "elevation": r["station_height_masl"], "models": MODEL,
+                                    "elevation": r["station_height_masl"], "models": model,
                                     "hourly": ",".join(UNITS), "wind_speed_unit": "ms",
-                                    "forecast_days": DAYS, "timezone": "GMT"}
+                                    "forecast_days": days, "timezone": "GMT"}
                 for r in csv.DictReader(stream)}
 
 
@@ -45,7 +47,11 @@ def decode(station, receipt, raw):
         raise ValueError("Date de récupération UTC requise")
     hourly = data["hourly"]
     times = [datetime.strptime(s, "%Y-%m-%dT%H:%M").replace(tzinfo=UTC) for s in hourly["time"]]
-    if (len(times) != DAYS * 24 or times[0].minute or
+    days = receipt['params']['forecast_days']
+    expected = station_params(model=receipt['params']['models'], days=days)
+    if station not in expected or receipt['params'] != expected[station]:
+        raise ValueError('Contrat de requête inconnu')
+    if (len(times) != days * 24 or times[0].hour or times[0].minute or
             any(b - a != timedelta(hours=1) for a, b in zip(times, times[1:]))):
         raise ValueError(f"{station} : grille horaire incomplète")
     params = receipt["params"]
@@ -67,11 +73,11 @@ def decode(station, receipt, raw):
     columns["run_at"] = pa.nulls(size, type=pa.timestamp("us", tz="UTC"))
     columns["lead_time_hours"] = pa.nulls(size, type=pa.float64())
     columns["future_at_capture"] = [t > acquired for t in times]
-    return pa.table(columns).replace_schema_metadata({"producer": "Open-Meteo / DWD", "license": "CC BY 4.0",
+    return pa.table(columns).replace_schema_metadata({"producer": "Open-Meteo / " + params['models'], "license": "CC BY 4.0",
                                                       "units": json.dumps(UNITS, ensure_ascii=False)})
 
 
-def capture():
+def capture(*, model=MODEL, days=DAYS):
     STORE.mkdir(parents=True, exist_ok=True)
     with requests.Session() as session, TemporaryDirectory(dir=STORE, prefix=".capture-") as temp:
         session.mount("https://", HTTPAdapter(max_retries=Retry(total=2, backoff_factor=1,
@@ -79,7 +85,7 @@ def capture():
         stage = Path(temp) / "batch"
         stage.mkdir()
         receipts = {}
-        for station, params in station_params().items():
+        for station, params in station_params(model=model, days=days).items():
             response = session.get(API, params=params, timeout=(10, 30))
             response.raise_for_status()
             raw = response.content
@@ -105,9 +111,7 @@ def build_archives():
         if path.parent.name != hashlib.sha256(manifest).hexdigest() or receipts.keys() != expected.keys():
             raise ValueError(f"Lot incomplet ou altéré : {path}")
         tables = []
-        for station, params in expected.items():
-            if receipts[station]["params"] != params:
-                raise ValueError(f"Contrat de requête inconnu : {station}")
+        for station in expected:
             tables.append(decode(station, receipts[station], (path.parent / f"{station}.json").read_bytes()))
         table = pa.concat_tables(tables)
         paths.append(publish(table.append_column("capture_id", pa.array([path.parent.name] * len(table))),

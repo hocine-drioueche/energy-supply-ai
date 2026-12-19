@@ -1,0 +1,12 @@
+[Unit]
+Description=Captures météo EnergySupply AI et complément Dashboard local
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/hdrioueche/energy-supply-ai
+ExecStart=/home/hdrioueche/energy-supply-ai/.venv/bin/python -m scripts.ingestion.refresh_sources
+TimeoutStartSec=600
+UMask=0077
+NoNewPrivileges=true

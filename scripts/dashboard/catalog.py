@@ -66,6 +66,8 @@ def contained_path(root, relative):
 
 
 class Repository:
+    datasets = DATASETS
+
     def __init__(self, root=ROOT, config_path=None):
         self.root = Path(root).resolve()
         try:
@@ -92,9 +94,9 @@ class Repository:
             raise EvidenceError(f'Lot canonique de phase {phase} indisponible.') from exc
 
     def evidence(self, key):
-        if key not in DATASETS:
+        if key not in self.datasets:
             raise EvidenceError('Table non autorisée dans le dashboard.')
-        spec = DATASETS[key]
+        spec = self.datasets[key]
         run, manifest = self.manifest(spec.phase)
         relative = f'tables/{spec.table}.csv'
         try:

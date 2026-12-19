@@ -12,9 +12,10 @@ Ouvrir `http://127.0.0.1:8501`. Arrêter le serveur avec Ctrl+C. L’application
 
 | Vue | Usage et filtres |
 |---|---|
-| Vue d’ensemble | Huit modules, périmètres et demande publique CH 2024. |
+| Vue d’ensemble | Huit modules, périmètres et demande publique CH jusqu’au 31 octobre 2026, année récente par défaut. |
 | Données & qualité | CH/NE, période inclusive, jours complets et valeurs absentes, éligibilité des sources. |
-| Prévisions | Cible CH/NE, horizon 1/2/7 jours, modèle et période du test 2025 ; scores de sélection et scores canoniques annuels séparés. |
+| Prévisions | Cible CH/NE, horizon 1/2/7 jours, modèle et monitoring 2026 par défaut ou test 2025 ; scores, dérive et surveillance glissante. |
+| Météo | Observations horaires 2026, captures Open-Meteo datées et évaluation par horizon. |
 | Marchés | Spot CH, stockage gaz européen ou EUR/CHF ; période et unité propres à chaque indicateur. |
 | Court terme simulé | Stratégie et période 2025 ; demande, couverture pondérée, besoins courts et excédents longs séparés. |
 | Portefeuille & risques | Premiers 1/31/365 jours de 2025, niveau de risque et choc fictif ; aucun cumul entre stratégies ou horizons. |
@@ -42,3 +43,18 @@ Les données de portefeuille 2025, factures et GO 2027 sont simulées. Les séri
 ```
 
 Chaque recette écrit un nouveau dossier UTC sous `reports/phase08/`, exclu de Git. Le rejeu exige code, configuration et preuves identiques. Les tests de navigation utilisent Streamlit AppTest ; ils requièrent les lots locaux et ne remplacent pas une inspection visuelle dans un navigateur. Les preuves de livraison sont référencées dans le [rapport de clôture technique](handover/PHASE_08_COMPLETION_REPORT.md).
+
+## Maintenance du 19 décembre 2026
+
+Le [lot de maintenance](handover/MAINTENANCE_2026.md) expose les compléments 2026 dans neuf vues, pour huit modules et 69 exigences. Le contrat historique des vingt tables REST/MCP conserve ses sources. Le Dashboard ajoute les tables fermées de `scripts/dashboard/current.py` ; `config/dashboard_current.json` épingle un lot local immuable. Un clone sans données privées doit reconstruire ce complément.
+
+```bash
+.venv/bin/python -m scripts.dashboard.build_current --activate
+.venv/bin/python -m scripts.ingestion.refresh_sources
+```
+
+La première commande reconstruit les preuves locales sans réseau. La seconde capture Open-Meteo pour trois points, modèle GFS Global sur dix jours, puis active un nouveau complément seulement après réussite des contrôles. Les erreurs conservent le pointeur précédent. Les heures de capture et de validité sont distinctes ; les captures périmées sont signalées. Les dates horaires de la page météo sont en UTC, les horizons des modèles en jours civils Europe/Zurich.
+
+Le minuteur utilisateur `energysupply-refresh.timer` est actif toutes les six heures (00:15, 06:15, 12:15 et 18:15 UTC, avec au plus deux minutes de dispersion). Il dépend du gestionnaire systemd utilisateur et de la disponibilité de la machine ; aucune exécution permanente hors session n’est garantie. Les fichiers sont dans `deploy/systemd/`. Contrôle : `systemctl --user list-timers energysupply-refresh.timer`. Arrêt : `systemctl --user disable --now energysupply-refresh.timer`.
+
+Les options `--sources snb ecb entsoe --capture-only` archivent les API correspondantes sans modifier les séries canoniques ni le Dashboard historique. ENTSO-E utilise exclusivement son secret. Swissgrid, les observations MétéoSuisse, OFS, OFEN, Pronovo et les tarifs ne sont pas actualisés par ce minuteur. Investing reste local et hors collecte automatique.

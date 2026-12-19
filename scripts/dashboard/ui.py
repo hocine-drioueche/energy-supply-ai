@@ -5,11 +5,12 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from scripts.dashboard.catalog import (DATASETS, EvidenceError, Repository, forecast_scores,
+from scripts.dashboard.catalog import (DATASETS, EvidenceError, forecast_scores,
                                        numbers, position_totals, select)
+from scripts.dashboard.current import DashboardRepository as Repository
 from scripts.dashboard.export import export_csv, export_workbook
 
-PAGES = ['Vue d’ensemble', 'Données & qualité', 'Prévisions', 'Marchés',
+PAGES = ['Vue d’ensemble', 'Données & qualité', 'Prévisions', 'Météo', 'Marchés',
          'Court terme simulé', 'Portefeuille & risques', 'Tarifs', 'Énergie verte']
 STRATEGIES = {'unhedged': 'Sans couverture', 'balanced': 'Équilibrée',
               'balanced_fx_hedged': 'Équilibrée avec couverture de change', 'high_cover': 'Couverture élevée'}
@@ -115,7 +116,7 @@ def overview(repo):
     st.subheader('Repères de lecture')
     st.dataframe(pd.DataFrame([
         ['M01 · EDM', 'Séries historiques et qualité', 'Données & qualité'],
-        ['M02 · Prévisions', 'Test rétrospectif 2025, modèles non promus', 'Prévisions'],
+        ['M02 · Prévisions', 'Test 2025 et monitoring 2026, modèles non promus', 'Prévisions et Météo'],
         ['M03 · Marchés', 'Indices publics et contexte européen', 'Marchés'],
         ['M04 · Court terme', 'Positions journalières entièrement fictives', 'Court terme simulé'],
         ['M05 · Risques', 'Budget fictif et risques simulés', 'Portefeuille & risques'],
@@ -124,30 +125,34 @@ def overview(repo):
         ['M08 · Copilot', 'Documentation locale, agents et outils MCP sourcés', 'Application Copilot dédiée'],
     ], columns=['Module', 'Périmètre', 'Vue']), hide_index=True, width='stretch')
     st.subheader('Demande électrique · Suisse')
-    frame = repo.table('demand')
-    selected = select(frame, date_column='date', start='2024-01-01', end='2024-12-31')
+    frame = repo.table('demand_recent')
+    years = sorted(pd.to_datetime(frame.date).dt.year.unique(), reverse=True)
+    year = choice('Année disponible', years, 'overview_year')
+    selected = select(frame, date_column='date', start=f'{year}-01-01', end=f'{year}-12-31')
     data = numbers(selected, 'ch_final_mwh')
     line_chart(data, 'date', [('ch_final_mwh', 'Consommation finale CH')], 'MWh/jour')
-    st.caption('Série publique 2024, calendrier Europe/Zurich. La courbe ne représente pas un portefeuille de clients.')
-    evidence(repo, 'demand', selected, {'scope': 'CH', 'start': '2024-01-01', 'end': '2024-12-31'})
+    st.caption(f"Série publique {year}, du {selected.date.min()} au {selected.date.max()}, calendrier Europe/Zurich. "
+               'Année courante partielle, sans annualisation ; périmètre national.')
+    evidence(repo, 'demand_recent', selected, {'scope': 'CH', 'year': year})
+    st.subheader('Fraîcheur des données disponibles')
+    st.dataframe(repo.table('freshness').drop(columns='__source_record'), hide_index=True, width='stretch')
 
 
 def data_quality(repo):
     st.title('Données & qualité')
     scope = choice('Périmètre public', ['CH', 'NE'], 'demand_scope', {'CH': 'Suisse', 'NE': 'Canton de Neuchâtel'})
-    frame = repo.table('demand')
+    frame = repo.table('demand_recent')
     dates = period(frame, 'date', 'demand_period', recent=True)
     if dates is None:
         return
     selected = select(frame, date_column='date', start=dates[0], end=dates[1])
-    column, samples = ('ch_final_mwh', 'C1_samples') if scope == 'CH' else ('ne_consumption_mwh', 'C36_samples')
-    data = numbers(selected, column, samples, 'expected_samples')
-    complete = (data['calendar_complete'] == 'True') & (data[samples] == data.expected_samples) & data[column].notna()
-    metrics([('Jours sélectionnés', len(data), ''), ('Jours complets', int(complete.sum()), ''),
+    column = 'ch_final_mwh' if scope == 'CH' else 'ne_consumption_mwh'
+    data = numbers(selected, column)
+    metrics([('Jours sélectionnés', len(data), ''), ('Jours avec cible qualifiée', int(data[column].notna().sum()), ''),
              ('Valeurs absentes', int(data[column].isna().sum()), '')])
     st.caption('Les jours incomplets restent dans la table ; aucun total annuel n’est inféré sur une fenêtre partielle.')
     line_chart(data, 'date', [(column, 'Consommation finale' if scope == 'CH' else 'Consommation cantonale')], 'MWh/jour')
-    evidence(repo, 'demand', selected, {'scope': scope, 'start': dates[0], 'end': dates[1], 'displayed_column': column})
+    evidence(repo, 'demand_recent', selected, {'scope': scope, 'start': dates[0], 'end': dates[1], 'displayed_column': column})
     st.subheader('Éligibilité analytique des sources')
     st.dataframe(repo.table('quality').drop(columns='__source_record'), hide_index=True, width='stretch')
     evidence(repo, 'quality')
@@ -156,7 +161,9 @@ def data_quality(repo):
 def forecasts(repo):
     st.title('Prévisions rétrospectives')
     st.warning('Modèles non promus. Les intervalles sous-couvrent ; la disponibilité historique des données n’est pas prouvée.')
-    frame = repo.table('forecast')
+    mode = choice('Période d’évaluation', ['Monitoring 2026', 'Test 2025'], 'forecast_evaluation')
+    prediction_key, metric_key = ('monitor', 'monitor_metrics') if mode == 'Monitoring 2026' else ('forecast', 'forecast_metrics')
+    frame = repo.table(prediction_key)
     target = choice('Cible publique', ['ch', 'ne'], 'forecast_target', {'ch': 'Suisse', 'ne': 'Canton de Neuchâtel'})
     horizon = choice('Horizon en jours civils', ['1', '2', '7'], 'forecast_horizon')
     base = select(frame, equals={'target': target, 'horizon': horizon})
@@ -164,7 +171,7 @@ def forecasts(repo):
     chosen = base.loc[base.is_selected == 'True', 'recipe'].unique()
     recipe = choice('Modèle (choisi avant le test)', recipes, 'forecast_recipe', index=recipes.index(chosen[0]) if len(chosen) else 0)
     base = select(base, equals={'recipe': recipe})
-    dates = period(base, 'delivery_date', 'forecast_period')
+    dates = period(base, 'delivery_date', 'forecast_period_' + prediction_key)
     if dates is None:
         return
     selected = select(base, date_column='delivery_date', start=dates[0], end=dates[1])
@@ -172,7 +179,8 @@ def forecasts(repo):
         st.info('Aucune observation pour cette sélection.')
         return
     scores = forecast_scores(selected)
-    metrics([('MAE de la sélection', scores['mae_mwh'], 'MWh'), ('Biais prévision − observé', scores['bias_mwh'], 'MWh'),
+    metrics([('MAE de la sélection', scores['mae_mwh'], 'MWh'), ('RMSE de la sélection', scores['rmse_mwh'], 'MWh'),
+             ('WAPE', scores['wape_pct'], '%'), ('Biais prévision − observé', scores['bias_mwh'], 'MWh'),
              ('Couverture intervalle nominal 90 %', 100 * scores['empirical_coverage'], '%')])
     data = numbers(selected, 'actual_mwh', 'predicted_mwh', 'lower_90_mwh', 'upper_90_mwh')
     fig = go.Figure()
@@ -186,11 +194,82 @@ def forecasts(repo):
                                  fillcolor='rgba(0,127,117,0.12)', connectgaps=False))
     fig.update_layout(height=390, template='plotly_white', hovermode='x unified', yaxis_title='MWh/jour', legend=dict(orientation='h'))
     st.plotly_chart(fig, width='stretch', config={'displaylogo': False})
-    evidence(repo, 'forecast', selected, {'target': target, 'horizon': horizon, 'recipe': recipe, 'start': dates[0], 'end': dates[1]})
-    canonical = select(repo.table('forecast_metrics'), equals={'target': target, 'horizon': horizon, 'recipe': recipe})
-    with st.expander('Scores canoniques sur toute l’année 2025'):
+    st.caption(f"{len(selected)} couples du {selected.delivery_date.min()} au {selected.delivery_date.max()}. "
+               'Suivi 2026 partiel ; test 2025 conservé séparément, sans nouveau choix de modèle.')
+    evidence(repo, prediction_key, selected, {'target': target, 'horizon': horizon, 'recipe': recipe, 'start': dates[0], 'end': dates[1]})
+    canonical = select(repo.table(metric_key), equals={'target': target, 'horizon': horizon, 'recipe': recipe})
+    with st.expander('Scores canoniques de toute la période disponible · ' + mode):
         st.dataframe(canonical, hide_index=True, width='stretch')
-    evidence(repo, 'forecast_metrics', canonical, {'target': target, 'horizon': horizon, 'recipe': recipe})
+    evidence(repo, metric_key, canonical, {'target': target, 'horizon': horizon, 'recipe': recipe})
+    if prediction_key == 'monitor':
+        st.subheader('Surveillance du modèle retenu avant le test')
+        st.caption('Signaux descriptifs sur fenêtres de 28 jours chevauchantes ; pas des incidents indépendants. '
+                   'La dérive concerne les variables des modèles retenus, quel que soit le modèle affiché ci-dessus.')
+        filters = {'target': target, 'horizon': horizon}
+        for key, time_column in [('monitor_watch', 'delivery_date'), ('monitor_drift', 'month')]:
+            monitored = select(repo.table(key), equals=filters)
+            monitored = select(monitored, date_column=time_column, start=dates[0], end=dates[1])
+            evidence(repo, key, monitored, {**filters, 'start': dates[0], 'end': dates[1]})
+    st.subheader('Qualification des prochaines échéances J+1, J+2 et J+7')
+    st.warning('Qualification opérationnelle bloquée. Les dates de décision et les entrées manquantes sont explicites ; aucun modèle promu.')
+    qualification = select(repo.table('qualification'), equals={'target': target})
+    st.dataframe(qualification.drop(columns='__source_record'), hide_index=True, width='stretch')
+    evidence(repo, 'qualification', qualification, {'target': target})
+
+
+def weather(repo):
+    st.title('Météo · observations et prévisions')
+    st.caption('Observations MétéoSuisse et prévisions Open-Meteo, CC BY 4.0. '
+               'Les stations physiques et les points de grille conservent leurs périmètres.')
+    station = choice('Station de référence', ['NEU', 'CDF', 'BRL'], 'weather_station')
+    variable = choice('Variable météo', ['temperature', 'radiation', 'wind', 'precipitation'], 'weather_variable',
+                      {'temperature': 'Température (°C)', 'radiation': 'Rayonnement (W/m²)',
+                       'wind': 'Vent (m/s)', 'precipitation': 'Précipitations (mm)'})
+    observed_column, predicted_column, unit = {
+        'temperature': ('temperature_C', 'temperature_2m', '°C'),
+        'radiation': ('rayonnement_Wm2', 'shortwave_radiation', 'W/m²'),
+        'wind': ('vent_ms', 'wind_speed_10m', 'm/s'),
+        'precipitation': ('precipitations_mm', 'precipitation', 'mm'),
+    }[variable]
+    st.subheader('Observations horaires · 2026 disponible')
+    observations = select(repo.table('weather_observations'), equals={'station': station})
+    dates = period(observations, 'timestamp', 'weather_observation_period_' + station, recent=True)
+    if dates is None:
+        return
+    # Les bornes du filtre sont des dates UTC inclusives pour cette vue horaire.
+    observations = select(observations, date_column='timestamp', start=pd.Timestamp(dates[0], tz='UTC'),
+                          end=pd.Timestamp(dates[1], tz='UTC') + pd.Timedelta(days=1) - pd.Timedelta(nanoseconds=1))
+    data = numbers(observations, observed_column)
+    line_chart(data, 'timestamp', [(observed_column, 'Observation · ' + station)], unit)
+    st.caption('Horaires UTC. Disponibilité historique inconnue ; valeurs absentes conservées. '
+               'Les conventions de cumul et de mesure restent à qualifier avant comparaison des variables autres que la température.')
+    evidence(repo, 'weather_observations', observations, {'station': station, 'start_utc': dates[0], 'end_utc': dates[1]})
+    st.subheader('Prévisions archivées · capture identifiable')
+    forecasts = select(repo.table('weather_forecasts'), equals={'station': station})
+    captures = forecasts.groupby('capture_id').available_at.max().sort_values(ascending=False)
+    labels = {capture: f'{stamp} · {capture[:10]}' for capture, stamp in captures.items()}
+    capture = choice('Capture disponible en UTC', list(captures.index), 'weather_capture_' + station, labels)
+    forecasts = select(forecasts, equals={'capture_id': capture})
+    data = numbers(forecasts, predicted_column)
+    line_chart(data, 'valid_at', [(predicted_column, 'Prévision · ' + station)], unit)
+    valid_end = pd.to_datetime(forecasts.valid_at, utc=True).max()
+    if valid_end < pd.Timestamp.now(tz='UTC'):
+        st.warning('Cette capture est périmée : sa période de validité est entièrement passée. Actualiser les sources hors du Dashboard.')
+    st.caption(f"Modèle : {', '.join(forecasts.model_name.unique())}. Capture : {forecasts.available_at.max()}. "
+               f"Validité UTC : {forecasts.valid_at.min()} → {forecasts.valid_at.max()}. "
+               'Les heures passées à la capture restent marquées par future_at_capture=False ; run_at inconnu.')
+    evidence(repo, 'weather_forecasts', forecasts, {'station': station, 'capture_id': capture})
+    st.subheader('Évaluation à la décision · J+1/J+2/J+7')
+    evaluation = select(repo.table('weather_evaluation'), equals={'station': station})
+    st.dataframe(evaluation.drop(columns='__source_record'), hide_index=True, width='stretch')
+    evidence(repo, 'weather_evaluation', evaluation, {'station': station})
+    st.subheader('Apport des prévisions météo aux modèles de charge')
+    st.info('Comparaison chronologique de candidats avec et sans température prévue, sur les mêmes jours. '
+            'Au moins 180 jours appariés par cible/horizon/modèle météo, découpage 60/20/20 avec purge ; '
+            'absence de résultat si l’historique est insuffisant. Les anciens modèles restent gelés.')
+    contribution = repo.table('model_weather_evaluation')
+    st.dataframe(contribution.drop(columns='__source_record'), hide_index=True, width='stretch')
+    evidence(repo, 'model_weather_evaluation')
 
 
 def markets(repo):
@@ -359,7 +438,7 @@ def main():
     st.caption('CONSULTATION LOCALE · DONNÉES PUBLIQUES ET SIMULATIONS · AUCUNE TRANSACTION RÉELLE')
     try:
         repo = Repository()
-        view = dict(zip(PAGES, [overview, data_quality, forecasts, markets, short_term, portfolio, tariffs, green]))[page]
+        view = dict(zip(PAGES, [overview, data_quality, forecasts, weather, markets, short_term, portfolio, tariffs, green]))[page]
         view(repo)
     except EvidenceError as exc:
         st.error(str(exc))
