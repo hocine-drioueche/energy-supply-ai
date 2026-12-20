@@ -27,11 +27,11 @@ Sur le poste disposant des preuves, `ready_local` confirme les 45 fichiers du pa
 .venv/bin/python -m streamlit run app/dashboard.py --server.address=127.0.0.1 --server.port=8501
 ```
 
-Ouvrir `http://127.0.0.1:8501`. Les huit vues couvrent synthèse, qualité, prévisions, marchés, court terme fictif, risques, tarifs et énergie verte. Choisir d’abord le périmètre, la période et le scénario ; chaque vue conserve les unités et ses réserves. Les stratégies sont des univers indépendants, pas des composantes à sommer.
+Ouvrir `http://127.0.0.1:8501`. Les neuf vues couvrent synthèse, qualité, prévisions, météo, marchés, court terme fictif, risques, tarifs et énergie verte. Choisir d’abord le périmètre, la période et le scénario ; chaque vue conserve les unités et ses réserves. Les stratégies sont des univers indépendants, pas des composantes à sommer.
 
 Dans « Données, sources et exports locaux », vérifier la population sélectionnée et l’empreinte source. « Télécharger CSV » contient la sélection et la provenance ; « Préparer Excel », puis « Télécharger Excel » produit un classeur local. Les cellules Excel sont textuelles : convertir explicitement les colonnes numériques avant un calcul. Les textes à risque du CSV sont neutralisés pour les tableurs. Conserver ces exports localement.
 
-Les prévisions concernent le test rétrospectif 2025 ; elles ne prédisent pas la demande réelle de demain. Les positions fictives portent sur 2025 et les scénarios GO sur 2027. Une vue vide ne signifie pas une consommation nulle. Le risque porte sur des budgets simulés, sans mesure de liquidation de portefeuille réel. Les tarifs publics ne révèlent pas les coûts réels d’achat.
+Les prévisions distinguent le test rétrospectif 2025 et le monitoring 2026 jusqu’au 31 octobre ; elles ne prédisent pas la demande réelle de demain. Les positions fictives portent sur 2025 et les scénarios GO sur 2027. Une vue vide ne signifie pas une consommation nulle. Le risque porte sur des budgets simulés, sans mesure de liquidation de portefeuille réel. Les tarifs publics ne révèlent pas les coûts réels d’achat.
 
 ## Copilot local
 
@@ -87,3 +87,9 @@ La recette navigateur utilise Chromium via Playwright. Elle requiert l’install
 Les douze clôtures et les réserves sont conservées dans `docs/handover/`. La [clôture finale](handover/PHASE_12_COMPLETION_REPORT.md) donne les résultats consolidés ; les [réserves finales](handover/PHASE_12_REMAINING.md) conditionnent tout usage ultérieur.
 
 Les recettes des phases 10–12 restent attachées aux sources et à la documentation de leur commit de livraison. Une révision documentaire du corpus produit de nouvelles empreintes et un nouveau paquet ; le diagnostic courant et les tests vérifient cette version. Le rejeu exact d’une ancienne recette exige ses documents et configurations historiques, conservés dans les archives locales et le versionnement Git.
+
+## Compléments courants du 20 décembre 2026
+
+Le [lot marchés/Copilot/fraîcheur](handover/MARKET_COPILOT_FRESHNESS_2026.md) donne les sources et contrôles des séries actualisées. La vue Marchés propose par défaut le spot quotidien OFEN ; stockage UE et change quotidien BCE sont également disponibles. Les anciennes vues mensuelles restent séparées. La même section « Fraîcheur des données · dates et périmètres » apparaît dans les deux applications.
+
+Le Copilot local et son API par défaut lisent trente-deux tables vérifiées, dont les douze compléments. Exemples : « Prévisions météo NEU », « Monitoring Neuchâtel horizon 1 en 2026 », « Prix spot en 2026 » et « Fraîcheur des données ». Les anciens services injectés ou paquets historiques gardent leurs vingt tables ; ils ne sont pas assimilés au service courant. Les références du rapport conservent le lot réellement lu. Les captures météo ne sont pas des observations et les scores de suivi ne valent pas qualification opérationnelle.

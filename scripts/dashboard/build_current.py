@@ -11,6 +11,8 @@ import pyarrow.parquet as pq
 
 from scripts.dashboard.catalog import ROOT, EvidenceError, Repository, digest_bytes
 from scripts.dashboard.current import CURRENT_DATASETS, DashboardRepository
+from scripts.dashboard.freshness import describe
+from scripts.ingestion.capture_market import latest as latest_market
 from scripts.forecasting.features import feature_frame
 from scripts.forecasting.weather_validation import (decision_features, evaluate_model_contribution,
                                                     evaluate_weather)
@@ -86,18 +88,27 @@ def build(*, activate=False, now=None):
                                       historical_load_availability_proven=False, promoted=False,
                                       status='blocked_insufficient_recent_history' if not ready else 'blocked_unproven_availability_or_unpromoted_model',
                                       operationally_qualified=False))
-    freshness = []
-    for name, first, last, kind in [
-        ('Swissgrid CH/NE', demand.date.min(), demand.date.max(), 'civil_delivery_date'),
-        ('MétéoSuisse', observations.timestamp.min().isoformat(), observations.timestamp.max().isoformat(), 'observation_utc'),
-        ('Open-Meteo capture', forecasts.available_at.min().isoformat(), forecasts.available_at.max().isoformat(), 'availability_utc'),
-        ('Open-Meteo validité', forecasts.valid_at.min().isoformat(), forecasts.valid_at.max().isoformat(), 'forecast_validity_utc'),
-    ]:
-        freshness.append(dict(source=name, first=first, last=last, date_kind=kind, built_at=now.isoformat()))
+    markets = {}
+    for market in ('spot', 'gas', 'fx'):
+        market_frame, receipt_path = latest_market(market)
+        verified_bytes(receipt_path)
+        verified_bytes(receipt_path.parent / 'data.csv')
+        if pd.to_datetime(market_frame.available_at, utc=True).gt(now).any():
+            raise EvidenceError('Capture marché postérieure à la construction.')
+        markets['market_' + market] = market_frame
+    last_capture = forecasts.groupby('capture_id').available_at.max().idxmax()
+    latest_weather = forecasts.loc[forecasts.capture_id.eq(last_capture)].copy()
     tables = dict(demand_recent=demand, weather_observations=observations, weather_forecasts=forecasts,
                   weather_features=features, weather_evaluation=weather_evaluation,
                   model_weather_evaluation=contribution, qualification=pd.DataFrame(qualification),
-                  freshness=pd.DataFrame(freshness))
+                  weather_latest=latest_weather, **markets)
+    freshness = []
+    for key in ('demand_recent', 'weather_observations', 'weather_latest', 'monitor', 'market_spot', 'market_gas', 'market_fx'):
+        frame = tables[key] if key in tables else pd.read_csv(BytesIO(verified_bytes(
+            source / 'tables/monitor_predictions.csv', source_manifest['artifacts']['tables/monitor_predictions.csv'])))
+        spec = DashboardRepository.datasets[key]
+        freshness.append(dict(dataset=key, source=spec.label, **describe(frame, key, built_at=now.isoformat(), now=now)))
+    tables['freshness'] = pd.DataFrame(freshness)
     run = ROOT / 'reports/maintenance' / datetime.now(UTC).strftime('%Y%m%dT%H%M%S%fZ')
     (run / 'tables').mkdir(parents=True, exist_ok=False)
     for name, frame in tables.items():

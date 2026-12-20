@@ -147,6 +147,11 @@ def select(frame, *, equals=None, date_column=None, start=None, end=None):
     if date_column:
         try:
             dates = pd.to_datetime(selected[date_column], errors='raise')
+            if getattr(dates.dt, 'tz', None) is not None:
+                if start is not None and pd.Timestamp(start).tzinfo is None:
+                    start = pd.Timestamp(start).tz_localize('UTC')
+                if end is not None and pd.Timestamp(end).tzinfo is None:
+                    end = pd.Timestamp(end).tz_localize('UTC') + pd.Timedelta(days=1) - pd.Timedelta(nanoseconds=1)
             if start is not None:
                 selected = selected[dates >= pd.Timestamp(start)]
                 dates = dates.loc[selected.index]

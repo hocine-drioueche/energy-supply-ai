@@ -93,6 +93,10 @@ def json_number(value):
 
 
 class EnergyService:
+    filters = FILTERS
+    dates = DATES
+    datasets = DATASETS
+
     def __init__(self, repository=None, audit=None):
         self.repository = repository or Repository()
         self.audit = audit or AuditLog()
@@ -117,11 +121,11 @@ class EnergyService:
     def selected(self, selection):
         frame, metadata = self.repository.evidence(selection.dataset)
         for column, value in selection.equals.items():
-            if column not in FILTERS[selection.dataset] or value not in set(frame[column]):
+            if column not in self.filters[selection.dataset] or value not in set(frame[column]):
                 raise ValueError('Filtre invalide')
-        if (selection.start or selection.end) and selection.dataset not in DATES:
+        if (selection.start or selection.end) and selection.dataset not in self.dates:
             raise ValueError('Calendrier non autorisé')
-        frame = select(frame, equals=selection.equals, date_column=DATES.get(selection.dataset),
+        frame = select(frame, equals=selection.equals, date_column=self.dates.get(selection.dataset),
                        start=selection.start, end=selection.end)
         ranges = []
         for record in frame['__source_record']:
@@ -137,10 +141,10 @@ class EnergyService:
     def catalog(self):
         datasets = []
         provenance = []
-        for key, spec in DATASETS.items():
+        for key, spec in self.datasets.items():
             frame, meta = self.repository.evidence(key)
             datasets.append(dict(key=key, **asdict(spec), rows=len(frame), columns=list(frame.columns),
-                                 equality_filters=list(FILTERS[key]), date_column=DATES.get(key),
+                                 equality_filters=list(self.filters[key]), date_column=self.dates.get(key),
                                  table_sha256=meta['table_sha256'], manifest_sha256=meta['manifest_sha256']))
             provenance.append(meta)
         return {'datasets': datasets, 'max_page_size': 500, 'max_export_records': 10000,

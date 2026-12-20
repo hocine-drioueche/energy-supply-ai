@@ -6,6 +6,7 @@ import pandas as pd
 
 from scripts.dashboard.catalog import (DATASETS, Dataset, EvidenceError, Repository,
                                        contained_path, digest_bytes)
+from scripts.dashboard.freshness import describe
 
 MONITOR_DATASETS = {
     'monitor': Dataset('04', 'monitor_predictions', 'Suivi des prévisions 2026', 'CH/NE, suivi rétrospectif 2026 partiel', 'MWh/jour', 'Modèles gelés non promus ; disponibilité historique non prouvée.'),
@@ -14,6 +15,10 @@ MONITOR_DATASETS = {
     'monitor_drift': Dataset('04', 'monitor_feature_drift', 'Dérive des variables 2026', 'CH/NE, mois et modèles retenus', 'PSI ; effectifs', 'Petits effectifs, seuils exploratoires ; aucune action automatique.'),
 }
 CURRENT_DATASETS = {
+    'market_spot': Dataset('maintenance', 'market_spot', 'Spot CH quotidien actualisé', 'OFEN, Day Ahead Base Suisse, édition capturée', 'EUR/MWh', 'Prix publié arrondi ; ni futures ni coût de portefeuille. Livraison du lendemain possible, disponibilité historique non prouvée.'),
+    'market_gas': Dataset('maintenance', 'market_gas', 'Stockage gaz UE actualisé', 'OFEN / GIE AGSI, agrégat UE quotidien', '%', 'Ne pas sommer UE et pays membres ; pas une consommation de gaz ni un stock Viteos.'),
+    'market_fx': Dataset('maintenance', 'market_fx', 'Change EUR/CHF actualisé', 'BCE, taux de référence quotidien CHF pour un EUR', 'CHF/EUR', 'Taux BCE de référence, distinct de la série mensuelle BNS et d’un taux exécuté ; jours non publiés non imputés.'),
+    'weather_latest': Dataset('maintenance', 'weather_latest', 'Dernière capture météo', 'Dernier lot complet Open-Meteo, points NEU/CDF/BRL', '°C ; W/m² ; m/s ; mm selon variable', 'Prévisions de grille, pas des observations de station ; disponibilité = capture et initialisation inconnue.'),
     'demand_recent': Dataset('maintenance', 'demand_recent', 'Demande publique disponible', 'Suisse et canton de Neuchâtel, 2015–2026 partielle', 'MWh/jour', 'Agrégats qualifiés de phase 04, calendrier Europe/Zurich ; pas une consommation réelle de Viteos.'),
     'weather_observations': Dataset('maintenance', 'weather_observations', 'Observations MétéoSuisse', 'Stations NEU/CDF/BRL, observations horaires 2026', 'température : °C ; rayonnement : W/m² ; vent : m/s ; précipitations : mm', 'Disponibilité historique inconnue ; ne pas assimiler aux prévisions ni aux points de grille.'),
     'weather_forecasts': Dataset('maintenance', 'weather_forecasts', 'Prévisions Open-Meteo archivées', 'Points de grille proches de NEU/CDF/BRL, captures locales', 'température : °C ; rayonnement : W/m² ; vent : m/s ; précipitations : mm', 'Open-Meteo, DWD/NOAA selon model_name, CC BY 4.0 ; available_at = capture, run_at inconnu. Heures déjà passées à la capture conservées et signalées.'),
@@ -30,7 +35,10 @@ class DashboardRepository(Repository):
 
     def evidence(self, key):
         if key not in CURRENT_DATASETS:
-            return super().evidence(key)
+            frame, metadata = super().evidence(key)
+            date_frame = self.table('monitor') if key == 'monitor_metrics' else frame
+            metadata['freshness'] = describe(date_frame, 'monitor' if key == 'monitor_metrics' else key)
+            return frame, metadata
         spec = CURRENT_DATASETS[key]
         try:
             config_raw = (self.root / 'config/dashboard_current.json').read_bytes()
@@ -57,7 +65,8 @@ class DashboardRepository(Repository):
                                run=config['run'], artifact=relative, table_sha256=digest_bytes(raw),
                                manifest_sha256=config['manifest_sha256'], config_sha256=digest_bytes(config_raw),
                                scope=spec.scope, unit=spec.unit, limitation=spec.limitation,
-                               distribution='local_only_rights_to_confirm', built_at=manifest['built_at'])
+                               distribution='local_only_rights_to_confirm', built_at=manifest['built_at'],
+                               freshness=describe(frame, key, built_at=manifest['built_at']))
         except (OSError, KeyError, TypeError, ValueError) as exc:
             if isinstance(exc, EvidenceError):
                 raise

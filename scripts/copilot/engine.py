@@ -1,5 +1,4 @@
 """Graphe LangGraph borné : garde, plan, spécialiste, MCP, citations et rapport."""
-import asyncio
 from datetime import UTC, datetime
 import json
 import os
@@ -15,9 +14,11 @@ from pydantic import ValidationError
 from app.mcp_server import create_server
 from fastmcp import Client
 from scripts.dashboard.catalog import EvidenceError
-from scripts.interfaces.service import AuditLog, EnergyService, ServiceError
+from scripts.interfaces.service import AuditLog, ServiceError
+from scripts.interfaces.current import CurrentEnergyService
+from scripts.dashboard.freshness import caption as freshness_caption
 from scripts.copilot.corpus import Corpus
-from scripts.copilot.planning import INTENTS, OpenAIPlanner, Plan, Question, blocked, local_plan, tool_request
+from scripts.copilot.planning import OpenAIPlanner, Plan, Question, blocked, local_plan, tool_request
 
 AGENTS = {'edm': 'Spécialiste données et qualité', 'forecast': 'Spécialiste prévisions',
           'markets': 'Spécialiste marchés', 'operations': 'Spécialiste court terme simulé',
@@ -27,7 +28,7 @@ STATUS_TEXT = {
     'human_validation_required': 'Cette action exige une décision humaine hors interface. Aucun outil d’exécution n’est disponible.',
     'sensitive_input_refused': 'La demande semble contenir une information sensible ; elle n’est ni transmise ni conservée.',
     'out_of_scope': 'Cette demande sort du périmètre documentaire et des outils autorisés.',
-    'needs_clarification': 'Précisez le périmètre et les paramètres. Positions : stratégie. Prévisions : cible ch/ne, horizon 1/2/7 et modèle. GO : scénario. Aucune hypothèse implicite ajoutée.',
+    'needs_clarification': 'Précisez le périmètre et les paramètres. Positions : stratégie. Prévisions : cible ch/ne, horizon 1/2/7 et modèle. Suivi 2026 : cible et horizon. Météo : station NEU/CDF/BRL. GO : scénario. Les scores canoniques portent sur toute la période disponible ; une sous-période exige un outil adapté. Aucune hypothèse implicite ajoutée.',
     'no_evidence': 'Aucune preuve pertinente trouvée dans le corpus autorisé. Aucun chiffre ou conclusion n’est inféré.',
     'no_data': 'Aucun enregistrement ne correspond à la sélection. Aucun zéro ni chiffre de substitution n’est produit.',
     'evidence_unavailable': 'Une preuve locale est absente, altérée ou indisponible ; la réponse est suspendue.',
@@ -51,7 +52,7 @@ class Copilot:
     def __init__(self, corpus=None, service=None, audit=None, planner_factory=OpenAIPlanner, transport=None):
         self.corpus = corpus or Corpus()
         self.audit = audit or AuditLog(relative='reports/phase10/traces/events.jsonl')
-        self.service = service or EnergyService()
+        self.service = service or CurrentEnergyService()
         self.planner_factory, self.transport = planner_factory, transport
         graph = StateGraph(State)
         graph.add_node('guard', self.guard)
@@ -86,6 +87,10 @@ class Copilot:
             plan = Plan.model_validate(plan)
             if planner:
                 explicit = local_plan(state['question'].question)
+                if explicit.intent in ('monitor', 'monitor_drift', 'monitor_watch', 'weather_observations',
+                                       'weather_forecast', 'weather_evaluation', 'freshness',
+                                       'spot_recent', 'gas_recent', 'fx_recent') and plan.intent != explicit.intent:
+                    raise ValueError('Intention explicite du complément modifiée.')
                 if explicit.intent == 'document' and plan.intent != 'document':
                     raise ValueError('Demande documentaire transformée en calcul.')
                 if explicit.intent == plan.intent and plan.intent != 'document':
@@ -186,6 +191,8 @@ class Copilot:
                               '```json', json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False), '```', ''])
                 for index, meta in enumerate(tool['provenance'], 1):
                     parts.append(f'[{"D" + str(index)}] {meta["scope"]} · {meta["unit"]}. {meta["limitation"]}')
+                    if 'freshness' in meta:
+                        parts.append('Fraîcheur : ' + freshness_caption(meta['freshness']))
             parts.extend(['', '## Éléments documentaires', ''])
             selected = {quote['chunk_id']: quote['text'] for quote in state.get('quotes', [])}
             for index, item in enumerate(documents, 1):

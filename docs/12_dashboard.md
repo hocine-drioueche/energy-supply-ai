@@ -58,3 +58,7 @@ La première commande reconstruit les preuves locales sans réseau. La seconde c
 Le minuteur utilisateur `energysupply-refresh.timer` est actif toutes les six heures (00:15, 06:15, 12:15 et 18:15 UTC, avec au plus deux minutes de dispersion). Il dépend du gestionnaire systemd utilisateur et de la disponibilité de la machine ; aucune exécution permanente hors session n’est garantie. Les fichiers sont dans `deploy/systemd/`. Contrôle : `systemctl --user list-timers energysupply-refresh.timer`. Arrêt : `systemctl --user disable --now energysupply-refresh.timer`.
 
 Les options `--sources snb ecb entsoe --capture-only` archivent les API correspondantes sans modifier les séries canoniques ni le Dashboard historique. ENTSO-E utilise exclusivement son secret. Swissgrid, les observations MétéoSuisse, OFS, OFEN, Pronovo et les tarifs ne sont pas actualisés par ce minuteur. Investing reste local et hors collecte automatique.
+
+## Marchés et fraîcheur communs au Copilot
+
+La [maintenance du 20 décembre](handover/MARKET_COPILOT_FRESHNESS_2026.md) expose le spot CH quotidien OFEN jusqu’au 19 décembre, le stockage UE et le change de référence BCE jusqu’au 18 décembre, selon les éditions récupérées. Ces dates ne sont pas déduites de la date de construction. Les anciennes vues mensuelles restent accessibles ; le contexte BNS n’est pas raccordé artificiellement à la BCE. Les deux applications partagent l’inventaire de fraîcheur ; le Copilot peut interroger les compléments météo et monitoring avec leurs citations.

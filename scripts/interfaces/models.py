@@ -7,7 +7,10 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 DatasetKey = Literal['demand', 'quality', 'spot', 'gas', 'fx', 'forecast', 'forecast_metrics',
                      'positions', 'budget', 'risk', 'stress', 'electric_tariffs', 'gas_tariffs',
-                     'feed_in', 'tariff_anomalies', 'production', 'mix', 'go', 'go_quarters', 'transition']
+                     'feed_in', 'tariff_anomalies', 'production', 'mix', 'go', 'go_quarters', 'transition',
+                     'monitor', 'monitor_metrics', 'monitor_watch', 'monitor_drift', 'freshness',
+                     'weather_observations', 'weather_latest', 'weather_evaluation', 'qualification',
+                     'market_spot', 'market_gas', 'market_fx']
 Strategy = Literal['unhedged', 'balanced', 'balanced_fx_hedged', 'high_cover']
 Recipe = Literal['persistence', 'seasonal_week', 'ridge_load', 'ridge_weather',
                  'lgb_load', 'lgb_weather', 'lgb_weather_regularized']

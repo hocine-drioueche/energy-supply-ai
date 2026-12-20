@@ -5,10 +5,10 @@ import fcntl
 import json
 
 from scripts.dashboard.build_current import build
-from scripts.ingestion import capture_entsoe_load, capture_fx, open_meteo
+from scripts.ingestion import capture_entsoe_load, capture_fx, capture_market, open_meteo
 from scripts.ingestion.weather_storage import ROOT
 
-JOBS = ('open_meteo', 'snb', 'ecb', 'entsoe')
+JOBS = ('open_meteo', 'snb', 'ecb', 'entsoe', 'market_spot', 'market_gas', 'market_fx')
 
 
 def refresh(jobs, *, rebuild=True):
@@ -25,6 +25,8 @@ def refresh(jobs, *, rebuild=True):
             try:
                 if job == 'open_meteo':
                     paths = [open_meteo.capture(model='gfs_global', days=10)]
+                elif job.startswith('market_'):
+                    paths = [capture_market.capture(job.removeprefix('market_'))]
                 elif job in ('snb', 'ecb'):
                     paths = [capture_fx.capture(job, now.date())]
                 else:

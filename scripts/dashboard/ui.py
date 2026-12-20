@@ -5,9 +5,10 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from scripts.dashboard.catalog import (DATASETS, EvidenceError, forecast_scores,
+from scripts.dashboard.catalog import (EvidenceError, forecast_scores,
                                        numbers, position_totals, select)
 from scripts.dashboard.current import DashboardRepository as Repository
+from scripts.dashboard.freshness import caption as freshness_caption, render as render_freshness
 from scripts.dashboard.export import export_csv, export_workbook
 
 PAGES = ['Vue d’ensemble', 'Données & qualité', 'Prévisions', 'Météo', 'Marchés',
@@ -85,6 +86,8 @@ def evidence(repo, key, frame=None, filters=None):
     selected = original if frame is None else frame
     filters = filters or {}
     st.caption(f"{metadata['scope']} · {metadata['unit']} · {len(selected):,} ligne(s) sélectionnée(s)".replace(',', ' '))
+    if 'freshness' in metadata:
+        st.caption(freshness_caption(metadata['freshness']))
     with st.expander('Données, sources et exports locaux'):
         st.write(metadata['limitation'])
         st.caption('Aperçu limité à 300 lignes. Les téléchargements contiennent toute la sélection. '
@@ -134,8 +137,6 @@ def overview(repo):
     st.caption(f"Série publique {year}, du {selected.date.min()} au {selected.date.max()}, calendrier Europe/Zurich. "
                'Année courante partielle, sans annualisation ; périmètre national.')
     evidence(repo, 'demand_recent', selected, {'scope': 'CH', 'year': year})
-    st.subheader('Fraîcheur des données disponibles')
-    st.dataframe(repo.table('freshness').drop(columns='__source_record'), hide_index=True, width='stretch')
 
 
 def data_quality(repo):
@@ -253,7 +254,7 @@ def weather(repo):
     data = numbers(forecasts, predicted_column)
     line_chart(data, 'valid_at', [(predicted_column, 'Prévision · ' + station)], unit)
     valid_end = pd.to_datetime(forecasts.valid_at, utc=True).max()
-    if valid_end < pd.Timestamp.now(tz='UTC'):
+    if valid_end + pd.Timedelta(hours=1) <= pd.Timestamp.now(tz='UTC'):
         st.warning('Cette capture est périmée : sa période de validité est entièrement passée. Actualiser les sources hors du Dashboard.')
     st.caption(f"Modèle : {', '.join(forecasts.model_name.unique())}. Capture : {forecasts.available_at.max()}. "
                f"Validité UTC : {forecasts.valid_at.min()} → {forecasts.valid_at.max()}. "
@@ -274,20 +275,21 @@ def weather(repo):
 
 def markets(repo):
     st.title('Marchés & contexte')
-    key = choice('Indicateur', ['spot', 'gas', 'fx'], 'market_indicator', {k: DATASETS[k].label for k in ['spot', 'gas', 'fx']})
-    st.info(DATASETS[key].limitation)
+    keys = ['market_spot', 'market_gas', 'market_fx', 'spot', 'gas', 'fx']
+    key = choice('Indicateur', keys, 'market_indicator', {k: repo.datasets[k].label for k in keys})
+    st.info(repo.datasets[key].limitation)
     frame = repo.table(key)
     date_column = 'period_start'
     # La série BNS exportée porte également period_start.
     if date_column not in frame:
         raise EvidenceError('Calendrier mensuel absent.')
-    dates = period(frame, date_column, 'market_period_' + key)
+    dates = period(frame, date_column, 'market_period_' + key, recent=key.startswith('market_'))
     if dates is None:
         return
     selected = select(frame, date_column=date_column, start=dates[0], end=dates[1])
-    value = 'rate' if key == 'fx' else 'mean'
+    value = 'value' if key.startswith('market_') else 'rate' if key == 'fx' else 'mean'
     data = numbers(selected, value)
-    line_chart(data, date_column, [(value, DATASETS[key].label)], DATASETS[key].unit)
+    line_chart(data, date_column, [(value, repo.datasets[key].label)], repo.datasets[key].unit)
     if 'complete' in data:
         st.caption(f"Mois complets : {(data.complete == 'True').sum()} / {len(data)}. Les absences ne sont pas remplacées par zéro.")
     evidence(repo, key, selected, {'start': dates[0], 'end': dates[1]})
@@ -344,7 +346,7 @@ def tariffs(repo):
     st.title('Tarifs & factures fictives')
     st.warning('Tarifs publics de vente, coûts d’approvisionnement inconnus. Deux totaux GC-MT 2026 et le désaccord gaz 2027 PDF/site restent non résolus.')
     key = choice('Simulation tarifaire', ['electric_tariffs', 'gas_tariffs', 'feed_in'], 'tariff_kind',
-                 {key: DATASETS[key].label for key in ('electric_tariffs', 'gas_tariffs', 'feed_in')})
+                 {key: repo.datasets[key].label for key in ('electric_tariffs', 'gas_tariffs', 'feed_in')})
     frame = repo.table(key)
     filters = {}
     if key == 'electric_tariffs':
@@ -438,6 +440,7 @@ def main():
     st.caption('CONSULTATION LOCALE · DONNÉES PUBLIQUES ET SIMULATIONS · AUCUNE TRANSACTION RÉELLE')
     try:
         repo = Repository()
+        render_freshness(repo)
         view = dict(zip(PAGES, [overview, data_quality, forecasts, weather, markets, short_term, portfolio, tariffs, green]))[page]
         view(repo)
     except EvidenceError as exc:

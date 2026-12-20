@@ -49,7 +49,7 @@ def create_server(service=None):
 
     @server.tool(annotations=ANNOTATIONS)
     def list_datasets() -> dict:
-        """Lister les vingt tables autorisées, filtres, unités, périmètres et empreintes vérifiées."""
+        """Lister les tables autorisées du service, filtres, unités, périmètres et empreintes vérifiées."""
         return call('catalog')
 
     @server.tool(annotations=ANNOTATIONS)
